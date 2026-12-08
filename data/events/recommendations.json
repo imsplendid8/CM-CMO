@@ -1,10 +1,10 @@
 {
  "asof": "2026-12-08",
  "counts": {
-  "events": 42,
-  "recommendations": 25,
+  "events": 44,
+  "recommendations": 28,
   "suppressed_cooldown": 0,
-  "unclassified": 130,
+  "unclassified": 205,
   "transitions": 0
  },
  "events": [
@@ -440,6 +440,27 @@
     "driver"
    ],
    "source": "signal"
+  },
+  {
+   "id": "weather-대설",
+   "name": "대설 특보",
+   "type": "기상",
+   "state": "active",
+   "products": [
+    "hrmf",
+    "driver"
+   ],
+   "source": "signal"
+  },
+  {
+   "id": "news-겨울엔-이거지-수도관-터지고-빙판길-꽈당-보험-어디까지",
+   "name": "빙판",
+   "type": "긴급뉴스",
+   "state": "active",
+   "products": [
+    "driver"
+   ],
+   "source": "news"
   }
  ],
  "transitions": [],
@@ -448,7 +469,7 @@
    "fingerprint": "d8ccbe65b9839d49",
    "fact": [
     "시즌: 방학 치과 성수기 (1월, 2월, 7월, 8월)",
-    "뉴스: '임플란트 보철, 부위별 재료 고르는 방법 있을까?' (bokuennews.com 2026-12-04)",
+    "뉴스: '송파구, 중장년 의료급여 수급 장애인 임플란트 시술비 지원' (shinailbo.co.kr 2026-12-08)",
     "검색량: '미래에셋생명' 92,300회/월"
    ],
    "product": "dntl",
@@ -1021,6 +1042,78 @@
    "product_basis": "미확인",
    "review_status": "심의 검토 전 · 운영 후보",
    "confidence": 0.64
+  },
+  {
+   "fingerprint": "437659cd0ca04aab",
+   "fact": [
+    "뉴스: '[겨울엔 이거지] 수도관 터지고 빙판길 꽈당…보험, 어디까지 보장될까' (dailian.co.kr 2026-12-08)",
+    "뉴스: '[겨울엔 이거지] 수도관 터지고 빙판길 꽈당…보험, 어디까지 보장될까' (dailian.co.kr 2026-12-08)",
+    "검색량: '운전자보험' 37,030회/월"
+   ],
+   "product": "driver",
+   "product_name": "운전자보험",
+   "event_id": "news-겨울엔-이거지-수도관-터지고-빙판길-꽈당-보험-어디까지",
+   "event_name": "빙판",
+   "event_type": "긴급뉴스",
+   "event_state": "active",
+   "transition": null,
+   "title": "빙판 운전자보험 대비",
+   "description": "빙판 소식이 이어질 때 벌금 보장(특약)을 운전자보험으로 지금 바로 챙겨 두세요",
+   "content_subhead": "빙판 대비 벌금 보장",
+   "purpose": "시즌 대응",
+   "reason": "빙판(active) 시기의 운전자보험 선제/대비 소구",
+   "data_used": [
+    "clips",
+    "volume"
+   ],
+   "valid_from": "2026-12-08",
+   "valid_to": "2027-01-07",
+   "avoid_phrases": [
+    "끔찍",
+    "참사",
+    "비극",
+    "당신도",
+    "큰일",
+    "불행",
+    "공포",
+    "눈앞의 위험",
+    "지금 안 하면",
+    "이 사고 보고도",
+    "더 늦기 전에 가입",
+    "안 하면 후회",
+    "지금 가입 안 하면",
+    "서둘러 가입",
+    "꼭 가입",
+    "즉시 가입",
+    "사고 전에 가입",
+    "피해 전에 가입",
+    "안 들면 손해",
+    "누구나 가입",
+    "무조건",
+    "반드시",
+    "전액",
+    "100%",
+    "완벽 보장",
+    "모두 보장",
+    "가입 보장",
+    "보험금 확정",
+    "보상 확정",
+    "보장 확정",
+    "즉시 보상",
+    "최대 보장",
+    "최저가",
+    "업계 최고",
+    "가장 저렴",
+    "제일 싸",
+    "필수 보험"
+   ],
+   "channels": [
+    "콘텐츠",
+    "블로그"
+   ],
+   "product_basis": "미확인",
+   "review_status": "심의 검토 전 · 운영 후보",
+   "confidence": 0.6
   },
   {
    "fingerprint": "4f4495c8b5059454",
@@ -1869,7 +1962,7 @@
   {
    "fingerprint": "ecbad2b88c88c3ce",
    "fact": [
-    "기상특보: 강풍 특보 발효(기준 2026-12-07)",
+    "기상특보: 강풍 특보 발효(기준 2026-12-08)",
     "검색량: '운전자보험' 37,030회/월"
    ],
    "product": "driver",
@@ -1884,6 +1977,146 @@
    "content_subhead": "강풍 특보 대비 벌금 보장",
    "purpose": "시즌 대응",
    "reason": "강풍 특보(active) 시기의 운전자보험 선제/대비 소구",
+   "data_used": [
+    "signals",
+    "volume"
+   ],
+   "valid_from": "2026-12-08",
+   "valid_to": "2027-01-07",
+   "avoid_phrases": [
+    "끔찍",
+    "참사",
+    "비극",
+    "당신도",
+    "큰일",
+    "불행",
+    "공포",
+    "눈앞의 위험",
+    "지금 안 하면",
+    "이 사고 보고도",
+    "더 늦기 전에 가입",
+    "안 하면 후회",
+    "지금 가입 안 하면",
+    "서둘러 가입",
+    "꼭 가입",
+    "즉시 가입",
+    "사고 전에 가입",
+    "피해 전에 가입",
+    "안 들면 손해",
+    "누구나 가입",
+    "무조건",
+    "반드시",
+    "전액",
+    "100%",
+    "완벽 보장",
+    "모두 보장",
+    "가입 보장",
+    "보험금 확정",
+    "보상 확정",
+    "보장 확정",
+    "즉시 보상",
+    "최대 보장",
+    "최저가",
+    "업계 최고",
+    "가장 저렴",
+    "제일 싸",
+    "필수 보험"
+   ],
+   "channels": [
+    "검색광고"
+   ],
+   "product_basis": "미확인",
+   "review_status": "심의 검토 전 · 운영 후보",
+   "confidence": 0.5
+  },
+  {
+   "fingerprint": "6f537a8cd21f7968",
+   "fact": [
+    "기상특보: 대설 특보 발효(기준 2026-12-08)",
+    "검색량: '화재' 36,670회/월"
+   ],
+   "product": "hrmf",
+   "product_name": "주택화재보험",
+   "event_id": "weather-대설",
+   "event_name": "대설 특보",
+   "event_type": "기상",
+   "event_state": "active",
+   "transition": null,
+   "title": "대설 특보 주택화재보험 지금 대비",
+   "description": "대설 특보 시기에 필요한 화재손해 보장(특약)을 주택화재보험으로 챙겨 두세요",
+   "content_subhead": "대설 특보 대비 화재손해 보장",
+   "purpose": "시즌 대응",
+   "reason": "대설 특보(active) 시기의 주택화재보험 선제/대비 소구",
+   "data_used": [
+    "signals",
+    "volume"
+   ],
+   "valid_from": "2026-12-08",
+   "valid_to": "2027-01-07",
+   "avoid_phrases": [
+    "끔찍",
+    "참사",
+    "비극",
+    "당신도",
+    "큰일",
+    "불행",
+    "공포",
+    "눈앞의 위험",
+    "지금 안 하면",
+    "이 사고 보고도",
+    "더 늦기 전에 가입",
+    "안 하면 후회",
+    "지금 가입 안 하면",
+    "서둘러 가입",
+    "꼭 가입",
+    "즉시 가입",
+    "사고 전에 가입",
+    "피해 전에 가입",
+    "안 들면 손해",
+    "누구나 가입",
+    "무조건",
+    "반드시",
+    "전액",
+    "100%",
+    "완벽 보장",
+    "모두 보장",
+    "가입 보장",
+    "보험금 확정",
+    "보상 확정",
+    "보장 확정",
+    "즉시 보상",
+    "최대 보장",
+    "최저가",
+    "업계 최고",
+    "가장 저렴",
+    "제일 싸",
+    "필수 보험"
+   ],
+   "channels": [
+    "검색광고"
+   ],
+   "product_basis": "미확인",
+   "review_status": "심의 검토 전 · 운영 후보",
+   "confidence": 0.5
+  },
+  {
+   "fingerprint": "308567a5c3aecde7",
+   "fact": [
+    "기상특보: 대설 특보 발효(기준 2026-12-08)",
+    "검색량: '운전자보험' 37,030회/월"
+   ],
+   "product": "driver",
+   "product_name": "운전자보험",
+   "event_id": "weather-대설",
+   "event_name": "대설 특보",
+   "event_type": "기상",
+   "event_state": "active",
+   "transition": null,
+   "title": "대설 특보 운전자보험 지금 대비",
+   "description": "대설 특보 시기에 필요한 벌금 보장(특약)을 운전자보험으로 미리 챙겨 두세요",
+   "content_subhead": "대설 특보 대비 벌금 보장",
+   "purpose": "시즌 대응",
+   "reason": "대설 특보(active) 시기의 운전자보험 선제/대비 소구",
    "data_used": [
     "signals",
     "volume"
@@ -2221,6 +2454,62 @@
  ],
  "unclassified": [
   {
+   "title": "[보험 NOW] 동양생명·한화생명·교보라이프플래닛생명·현대해상",
+   "src": "wikileaks-kr.org",
+   "date": "2026-12-08",
+   "url": "https://www.wikileaks-kr.org/news/articleView.html?idxno=195926",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[보험·카드24시] 삼성화재, ESG 우수기업 2년 연속 선정 外",
+   "src": "news.dealsitetv.com",
+   "date": "2026-12-08",
+   "url": "https://news.dealsitetv.com/articles/179789",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[오늘의 보험] 교보라이프플래닛생명·현대해상",
+   "src": "financialreview.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.financialreview.co.kr/news/articleView.html?idxno=46966",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "교보라이프플래닛생명, '보험약관등 이해도 평가' 1위 차지",
+   "src": "newsmap.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.newsmap.co.kr/news/articleView.html?idxno=6465",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[신한라이프 인사추적] 천상영 첫 연말 인사… 김근혜 3년 만에 전무·박재우 영업 전면에",
+   "src": "newsclaim.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3085922",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[장애인뉴스] 한국장애인개발원 부산센터, 활동지원사 183명 대상 발달장애 인식개선교육 外",
+   "src": "ibabynews.com",
+   "date": "2026-12-08",
+   "url": "https://www.ibabynews.com/news/articleView.html?idxno=157714",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "교보라플, 보험약관 이해도 평가 1위 달성",
+   "src": "insnews.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.insnews.co.kr/news/articleView.html?idxno=94277",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "송파구, '장애인 무료 치과 진료'를 새해부터 중장년 의료수급",
+   "src": "cnbizm.com",
+   "date": "2026-12-08",
+   "url": "https://www.cnbizm.com/news/articleView.html?idxno=324083",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "“모르면 손해, 이달 말이면 사라진다”…10명 중 7명 놓친다는 ‘이 혜택’",
    "src": "sedaily.com",
    "date": "2026-12-07",
@@ -2253,6 +2542,20 @@
    "src": "doctorstimes.com",
    "date": "2026-12-04",
    "url": "http://www.doctorstimes.com/news/articleView.html?idxno=241410",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[금융家 브리핑] 금융권, 연말 맞아 고객 혜택 확대···이벤트부터 도시락 나눔까지",
+   "src": "smartbizn.com",
+   "date": "2026-12-08",
+   "url": "https://www.smartbizn.com/news/articleView.html?idxno=161832",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "메리츠증권, AI 기반 오픈API 개편…우리은행, 통합 AI 거버넌스 구축 [금융오늘]",
+   "src": "sisaon.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.sisaon.co.kr/news/articleView.html?idxno=206768",
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
@@ -2309,6 +2612,69 @@
    "src": "insightkorea.co.kr",
    "date": "2026-11-30",
    "url": "https://www.insightkorea.co.kr/news/articleView.html?idxno=260048",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "606만명 정보 유출 NHN페이코…AI 해킹 도구 '아르텍스' 흔적 포착",
+   "src": "joongangenews.com",
+   "date": "2026-12-08",
+   "url": "https://www.joongangenews.com/news/articleView.html?idxno=569739",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "페이코 해킹에 AI 도구 '아르텍스' 사용 정황…IP서 관측",
+   "src": "yna.co.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/001/0016486979?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "2026 파크골프 10대 뉴스, 이제는 성장의 방향을 묻다",
+   "src": "geconomy.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.geconomy.co.kr/news/article.html?no=326687",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[Special] 2026 공정거래 분야 리그테이블",
+   "src": "legaltimes.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.legaltimes.co.kr/news/articleView.html?idxno=97440",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "최재구 예산군수 \"2027년 예산 8762억원 편성…민생·미래성장에 집중\"",
+   "src": "newsprime.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.newsprime.co.kr/news/article.html?no=758216",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[친절한 경제] 하루 차이로 보험금 반 토막?…금감원 '보험 약관' 손 본다",
+   "src": "news.sbs.co.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/055/0001408840?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "AI 해킹에 뚫린 한국 \"은행·공장·쇼핑몰 가리지 않았다\"",
+   "src": "econovill.com",
+   "date": "2026-12-08",
+   "url": "https://www.econovill.com/news/articleView.html?idxno=759913",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[Golf ＆] 골프공도 피팅시대…“나한테 맞는 골프공”",
+   "src": "dnews.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612070942531280175",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "지역 경계 허물고 손잡는 지자체들",
+   "src": "seoul.co.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/081/0003706780?sid=102",
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
@@ -2382,6 +2748,27 @@
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
+   "title": "[Biz&Law] 현대해상, 美 보험금 미지급 소송 합의 종료",
+   "src": "the-biz.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.the-biz.co.kr/news/articleView.html?idxno=733005",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[보험 A-Z] 손해보험 가입할 땐 '보험가액' 체크",
+   "src": "1conomynews.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.1conomynews.co.kr/news/articleView.html?idxno=51911",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "메트로신문 12월8일자 한줄뉴스",
+   "src": "metroseoul.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.metroseoul.co.kr/article/20261207500499",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "기상이변·태풍 피해 늘자 손보업계 자동차·주택 보험료 인상 압박 커진다",
    "src": "gokorea.kr",
    "date": "2026-12-07",
@@ -2428,6 +2815,62 @@
    "src": "koreatimes.com",
    "date": "2026-12-04",
    "url": "https://www.koreatimes.com/article/11633979?utm_source=naver",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[DQN] 삼성화재 선두 굳히기…메리츠·DB손보 접전 속 현대해상 약진 [2026 3분기 손해보험사 리그테이블]",
+   "src": "fntimes.com",
+   "date": "2026-12-08",
+   "url": "https://www.fntimes.com/html/view.php?ud=2026120816032084299efc5ce4ae_18",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "안 타면 더 깎고 기존 할인 줄인다…손보사 車보험 '손해율 방어'",
+   "src": "pinpointnews.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512131",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "생보사 텃밭에 ‘깃발’ 꽂은 손보사...KB·메리츠 존재감 키웠다",
+   "src": "ekn.kr",
+   "date": "2026-12-08",
+   "url": "https://www.ekn.kr/web/view.php?key=20261208024309966",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "임기는 끝나는데 현안은 산적…보험협회장 선출 언제쯤",
+   "src": "ftoday.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.ftoday.co.kr/news/articleView.html?idxno=371535",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "“아직 아픈데 치료는 그만?”…자보 ‘8주룰’ 개선 국회 건의",
+   "src": "akomnews.com",
+   "date": "2026-12-08",
+   "url": "https://www.akomnews.com/bbs/board.php?bo_table=news&wr_id=69254",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "한국핀테크지원센터, '제13회 금융회사-핀테크 기업 상호만남' 개최",
+   "src": "e2news.com",
+   "date": "2026-12-08",
+   "url": "http://www.e2news.com/news/articleView.html?idxno=336876",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[단독] 실손 ‘과잉진료’ 심평원이 걸러낸다…보험업법·건보법 연내 동시 발의",
+   "src": "dt.co.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/029/0003063403?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "내년부터 보험약관 대폭 간소화...가입 특약만 담고 지급 기준도 명확히",
+   "src": "greened.kr",
+   "date": "2026-12-08",
+   "url": "https://www.greened.kr/news/articleView.html?idxno=356771",
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
@@ -2557,6 +3000,76 @@
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
+   "title": "“왼쪽 다리 50% 이상 못 써”... 고 최진실 딸 최준희, 꽤 심각한 근황 알렸다",
+   "src": "wikitree.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.wikitree.co.kr/articles/1181430",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "무조건 살만 빼면 된다고?…뱃살 있다면 다르다",
+   "src": "newsis.com",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/003/0014370775?sid=102",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[BOOK소리]난임 진료 30년차 의사가 전하는 솔직한 난임 이야기",
+   "src": "koreahealthlog.com",
+   "date": "2026-12-08",
+   "url": "https://www.koreahealthlog.com/news/articleView.html?idxno=60322",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "체격 대비 허리둘레 크면 체중보다 허리 먼저 줄이는 전략이 효과",
+   "src": "koreahealthlog.com",
+   "date": "2026-12-08",
+   "url": "https://www.koreahealthlog.com/news/articleView.html?idxno=60321",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "한림의료원, ‘복부비만’...“무작정 빼는 살, 사망위험 높인다”",
+   "src": "metroseoul.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.metroseoul.co.kr/article/20261208500502",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "출산 후 신체 회복 위한 산후보약…복용 시 고려할 사항은?",
+   "src": "mdtoday.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.mdtoday.co.kr/news/articleView.html?idxno=630215",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "체중 감량이 능사는 아니다…비만 관리의 '개별화'",
+   "src": "medipana.com",
+   "date": "2026-12-08",
+   "url": "https://www.medipana.com/news/articleView.html?idxno=423657",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "송인옥 베스트오브미 여성의원 대표원장, 신간 ‘난임을 돌보다’ 출간",
+   "src": "donga.com",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/020/0003768181?sid=103",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "무조건 살 빼기보다 뱃살 관리…체중 유지가 더 유리할 수도",
+   "src": "news1.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/421/0009333010?sid=105",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "비만 관리, 체중만 줄이면 될까...허리둘레 중요성 확인",
+   "src": "news2day.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.news2day.co.kr/article/20261208500136",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "드론·러닝·스크린골프까지…일상 파고드는 '이색보험'",
    "src": "pointdaily.co.kr",
    "date": "2026-12-04",
@@ -2617,6 +3130,34 @@
    "src": "weekly.hankooki.com",
    "date": "2026-11-23",
    "url": "https://weekly.hankooki.com/news/articleView.html?idxno=7195254",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "삼성화재, 삼성생명 출신 송상진 영업 수장으로 영입",
+   "src": "press9.kr",
+   "date": "2026-12-08",
+   "url": "http://www.press9.kr/news/articleView.html?idxno=87922",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "보험 들고도 사고로 폐차 땐 수만불 빚더미",
+   "src": "koreadaily.com",
+   "date": "2026-12-08",
+   "url": "https://www.koreadaily.com/article/20261207202407273",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "보험약관, 가입한 특약만 담아 원하는 방식으로",
+   "src": "naeil.com",
+   "date": "2026-12-08",
+   "url": "https://www.naeil.com/news/read/611532?ref=naver",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "불법 유턴한 '어르신 운전 중' 차량…알고 보니 사고 이력 20여건",
+   "src": "newsis.com",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/003/0014369093?sid=102",
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
@@ -2781,6 +3322,55 @@
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
+   "title": "금감원, 보험사 자본의 질 들여다본다…자본증권 만기·금리 공개",
+   "src": "sateconomy.co.kr",
+   "date": "2026-12-08",
+   "url": "https://sateconomy.co.kr/news/view/1065594026887750",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "건강보험 놓고 다른 접근 …NH농협손보 ‘속도 조절’, DB손해보험 ‘잰걸음’",
+   "src": "sisaon.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.sisaon.co.kr/news/articleView.html?idxno=206741",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "메리츠증권 \"DB손해보험·삼성화재 실적 개선 기대…내년 보험주 투자 매력 커진다\"",
+   "src": "pinpointnews.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512169",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "자율주행 실증도시 최대 5곳 내년 초 추가 공모",
+   "src": "biz.heraldcorp.com",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/016/0002734190?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "정부, 자율주행 실증도시 내년 초 추가 공모…이달 로드맵 발표",
+   "src": "news1.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/421/0009333439?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "'빚으로 덩치불린 보험사 쏚아낸다' 금감원, 올해 결산부터 보험사 공시 강화",
+   "src": "fnnews.com",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/014/0005616054?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "N잡 키운 메리츠, 내실은 숙제",
+   "src": "kbanker.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.kbanker.co.kr/news/articleView.html?idxno=226625",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "[업앤다운]보험 주요 10곳 모두 상승…현대해상 8.01%↑",
    "src": "nspna.com",
    "date": "2026-12-07",
@@ -2879,6 +3469,27 @@
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
+   "title": "[신간] 보험금은 저절로 나오지 않는다…40인의 전문가가 알려주는 ‘보상받는 법’",
+   "src": "lec.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.lec.co.kr/news/articleView.html?idxno=753151",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "KB 페이(KB Pay) '리브메이트', 12월 8일 화요일 자 '오늘의 퀴즈' 정답은?…출석체크·출첵플러스도 확인",
+   "src": "bizwnews.com",
+   "date": "2026-12-08",
+   "url": "http://www.bizwnews.com/news/articleView.html?idxno=154402",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "\"아빠 치매라 몰라\" 보험금 꿀꺽?...'신탁 수익자=환자 본인' 검토",
+   "src": "mt.co.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/008/0005451998?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "[4th 인프라] \"금융 마이데이터, 조회 넘어 AI 업무 대행 허용해야\"",
    "src": "4th.kr",
    "date": "2026-12-07",
@@ -2963,6 +3574,41 @@
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
+   "title": "삼성카드, 창사 38년 만에 첫 노조…성과급 기준 공개 요구",
+   "src": "biz.heraldcorp.com",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/016/0002734217?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "삼성화재, ESG기준원 2년 연속 우수기업 선정 및 CDP 기후변화 대응 최고등급",
+   "src": "asiaa.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.asiaa.co.kr/news/articleView.html?idxno=275052",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "삼성화재, ESG 우수기업 2년 연속 선정",
+   "src": "koreareport.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.koreareport.co.kr/news/articleView.html?idxno=55670",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "삼성화재, 2년 연속 ESG 우수기업 선정…CDP 기후평가 ‘A’",
+   "src": "todayeconomic.com",
+   "date": "2026-12-08",
+   "url": "https://www.todayeconomic.com/news/article.html?no=33181",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "삼성화재, 손보업계 최초 2년 연속 'ESG 우수기업' 선정",
+   "src": "kfenews.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.kfenews.co.kr/news/articleView.html?idxno=669629",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "삼성서울병원, 1인 가구 암환자 연구 보고서·지원제도 안내서 발간",
    "src": "medigatenews.com",
    "date": "2026-12-07",
@@ -3002,6 +3648,34 @@
    "src": "newsis.com",
    "date": "2026-12-07",
    "url": "https://n.news.naver.com/mnews/article/003/0014368799?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "현대해상, 빌드업 육아클럽에 사흘간 2500명 방문",
+   "src": "newscape.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.newscape.co.kr/news/articleView.html?idxno=126392",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "현대해상, 판교서 육아클럽 연말행사…가족 2500명 참여",
+   "src": "ftoday.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.ftoday.co.kr/news/articleView.html?idxno=371549",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "현대해상, 빌드업 육아클럽 연말행사 '온 동네가 초대합니다' 성료",
+   "src": "newsmap.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.newsmap.co.kr/news/articleView.html?idxno=6476",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "손보 예보료율 최대 3.3배 인상안... 연말 막판 협상 속 보험업계 반발",
+   "src": "pressman.kr",
+   "date": "2026-12-08",
+   "url": "https://www.pressman.kr/news/articleView.html?idxno=104870",
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
@@ -3054,6 +3728,34 @@
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
+   "title": "보험사 '사업비 예실차' 공개한다…금리·주가 충격도 공시",
+   "src": "pinpointnews.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=512127",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "한화손보, '가족친화기업' 인증 2회 연속 획득",
+   "src": "press9.kr",
+   "date": "2026-12-08",
+   "url": "http://www.press9.kr/news/articleView.html?idxno=87926",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "레드향 보장 확대했는데 폭염에 우박까지…농협손보 기후리스크 현실화",
+   "src": "mt.co.kr",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/008/0005452428?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "보험사 위험관리 공시 강화…금리·주가 민감도까지 공개",
+   "src": "mediapen.com",
+   "date": "2026-12-08",
+   "url": "https://www.mediapen.com/news/view/1143301",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "한화금융, 아부다비금융주간 2년 연속 참가…\"중동 금융시장 공략\"",
    "src": "webeconomy.co.kr",
    "date": "2026-12-07",
@@ -3089,6 +3791,34 @@
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
+   "title": "[단독] KB부동산신탁, 평택물류센터 1000억 소송 1심 패소",
+   "src": "dailybrief.co.kr",
+   "date": "2026-12-08",
+   "url": "https://www.dailybrief.co.kr/news/articleView.html?idxno=7533",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "[뉴스 TOP5] 신협·코오롱모빌리티·에쓰오일",
+   "src": "news.dealsitetv.com",
+   "date": "2026-12-08",
+   "url": "https://news.dealsitetv.com/articles/179787",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "해외주식 거래 2위인데, 수수료는 12위… 메리츠證, 유료화 시험대",
+   "src": "it.chosun.com",
+   "date": "2026-12-08",
+   "url": "https://it.chosun.com/news/articleView.html?idxno=3000000002858",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "'금소법 위반' 해석 1년 4개월…금융위로 넘어간 메리츠 PF 연대보증 제재 연내 결론 날까",
+   "src": "greened.kr",
+   "date": "2026-12-08",
+   "url": "https://www.greened.kr/news/articleView.html?idxno=356755",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
    "title": "[더벨][자본시장 대전환 시동] 전권 쥔 김용범, 개혁 의지 시험대",
    "src": "thebell.co.kr",
    "date": "2026-12-07",
@@ -3107,6 +3837,34 @@
    "src": "e-science.co.kr",
    "date": "2026-12-07",
    "url": "https://www.e-science.co.kr/news/articleView.html?idxno=141676",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "은행장 바꾼 이재근, 비은행도 쇄신할까…KB금융 CEO 9명 인사 촉각",
+   "src": "opinionnews.co.kr",
+   "date": "2026-12-08",
+   "url": "http://www.opinionnews.co.kr/news/articleView.html?idxno=148070",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "무인 로보택시 길 닦는다…국토부 '자율주행 서비스 사업자' 제도화 논의",
+   "src": "imaeil.com",
+   "date": "2026-12-08",
+   "url": "https://n.news.naver.com/mnews/article/088/0001044694?sid=101",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "KB금융 쇄신 바람에 ‘호실적=연임’ 공식 흔들리나⋯비은행 CEO 인사 안갯속",
+   "src": "viva100.com",
+   "date": "2026-12-08",
+   "url": "https://www.viva100.com/article/20261208500846",
+   "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
+  },
+  {
+   "title": "이재근표 KB금융, '원 KB' 본격 시동, 재무·기획 능통한 서강대 출신",
+   "src": "upkoreanews.kr",
+   "date": "2026-12-08",
+   "url": "https://www.upkoreanews.kr/news/articleView.html?idxno=101593",
    "reason": "상품·이벤트 매핑 불가 → 사람 분류 필요"
   },
   {
