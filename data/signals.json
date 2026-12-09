@@ -1,5 +1,5 @@
 {
-  "asof": "2026-12-08",
+  "asof": "2026-12-09",
   "source": "data.go.kr",
   "weather": {
     "active": [
@@ -8,9 +8,9 @@
     ]
   },
   "travel": {
-    "overseas_ratio": 82.2,
-    "period": "2026-12-07",
-    "avg": 73.3,
+    "overseas_ratio": 82.4,
+    "period": "2026-12-08",
+    "avg": 73.4,
     "peak": 100,
     "basis": "최근 7일 평균 vs 90일"
   },
@@ -55,49 +55,18 @@
     ]
   },
   "newreg": {
-    "count": 1011214,
+    "count": null,
     "period": "202610",
-    "mom": -0.01,
-    "net_change": -118,
-    "kind": "stock",
-    "trend": {},
+    "mom": null,
     "source": "stat.molit",
-    "basis": "자동차등록대수현황 시도별(누적·시도 합계)",
-    "status_code": "INFO-000",
-    "message": "정상 처리되었습니다.",
+    "error": "<urlopen error timed out>",
     "request": {
       "protocol": "stat.molit",
       "form_id": "5498",
       "style_num": "2",
       "start_dt": "202605",
       "end_dt": "202610"
-    },
-    "series": [
-      {
-        "period": "202605",
-        "count": 1009593
-      },
-      {
-        "period": "202606",
-        "count": 1010546
-      },
-      {
-        "period": "202607",
-        "count": 1011067
-      },
-      {
-        "period": "202608",
-        "count": 1010781
-      },
-      {
-        "period": "202609",
-        "count": 1011332
-      },
-      {
-        "period": "202610",
-        "count": 1011214
-      }
-    ]
+    }
   },
   "triggers": {
     "hrmf": {
@@ -109,13 +78,10 @@
     },
     "driver": {
       "level": "high",
-      "note": "대설·강풍·한파 특보 → 빙판·사고 위험·운전자보험 관심↑ / 자동차 등록대수(누적, 202610) 1,011,214대 · 전월 대비 -118대 → 운전자보험 잠재 수요 참고",
+      "note": "대설·강풍·한파 특보 → 빙판·사고 위험·운전자보험 관심↑",
       "kinds": [
         "강풍",
         "대설"
-      ],
-      "basis": [
-        "자동차등록대수현황 시도별(누적·시도 합계)"
       ]
     },
     "overseas": {
