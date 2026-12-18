@@ -75,10 +75,10 @@ class TestUiSystem(unittest.TestCase):
         self.assertIn('const DESKTOP_CORE=["eventcal","kw","adcopy","news"]', hub)
         self.assertIn('const MOBILE_TABS=["eventcal","kw","adcopy","news"]', hub)
         self.assertIn('data-act="tools" aria-haspopup="menu" aria-expanded="false"', hub)
-        self.assertIn('class="home-hero"', hub)
-        self.assertIn('class="quick-actions"', hub)
-        self.assertIn('tabindex="0" role="button"', hub)
-        self.assertIn('e.key==="Enter"||e.key===" "', hub)
+        self.assertIn('class="dash-head"', hub)
+        self.assertIn('class="dash-actions"', hub)
+        # 도구 바로가기는 네이티브 <button>이라 키보드 접근이 기본 보장된다
+        self.assertIn('<button data-tool="${t.id}" style="--ac:${t.ac}">', hub)
 
     def test_shared_layer_covers_focus_motion_and_mobile_navigation(self):
         css = self.read("shared/ui-polish.css")

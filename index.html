@@ -207,6 +207,78 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-
 @media(max-width:900px){.debug-panel{width:100%;max-width:100%;}}
 @media(max-width:600px){.debug-panel{width:100%;max-width:100%;}}
 .ktoast.on{opacity:1;}
+
+/* ===== 운영 대시보드(홈) — 데이터 기반 요약: KPI · 메인 상품 보드 · 할 일 · 시즌 · 뉴스 · 경쟁 ===== */
+.dash{max-width:1240px;margin:0 auto;padding:26px 24px 72px}
+.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.dash-head .eyebrow{font-size:10.5px;font-weight:800;color:var(--brand-600);letter-spacing:.08em}
+.dash-head h1{font-size:23px;font-weight:800;letter-spacing:-.035em;margin-top:3px}
+.dash-head p{font-size:12.5px;color:var(--ink-2);margin-top:5px}
+.dash-actions{display:flex;flex-wrap:wrap;gap:6px}
+.dash-actions button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:600 12px var(--sans);cursor:pointer}
+.dash-actions button svg{width:15px;height:15px}
+.dash-actions button:hover{border-color:var(--brand);color:var(--brand-600)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+.pill.ok{background:#e6f5ec;color:#11723b}.pill.warn{background:#fbf1de;color:#8a5906}.pill.bad{background:#fcecec;color:#b4242a}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--sh);min-width:0}
+.kpi .k{font-size:11.5px;font-weight:700;color:var(--muted)}
+.kpi .v{font-size:25px;font-weight:800;letter-spacing:-.03em;margin-top:5px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:12px;font-weight:700;color:var(--muted);margin-left:3px}
+.kpi .s{font-size:11px;color:var(--ink-2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up{color:#11723b}.down{color:#b4242a}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:16px 18px;box-shadow:var(--sh);min-width:0}
+.panel h2{font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.panel h2 .more{font-size:11px;font-weight:700;color:var(--brand-600);background:none;border:0;cursor:pointer;font-family:inherit}
+.panel .empty{font-size:12px;color:var(--muted);padding:6px 0}
+.row2{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.pboard{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--sh);min-width:0;display:flex;flex-direction:column;gap:9px}
+.pcard .t{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.pcard .t b{font-size:13.5px;font-weight:800}
+.pcard .kw{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .num{font-size:21px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pcard .num small{font-size:11px;font-weight:700;margin-left:4px}
+.spark{width:100%;height:38px;display:block}
+.season{display:flex;gap:2px;align-items:flex-end;height:26px}
+.season i{flex:1;background:var(--line);border-radius:2px 2px 0 0;min-height:2px}
+.season i.now{background:var(--brand)}.season i.peak{background:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.pcard .meta{font-size:11px;color:var(--ink-2);line-height:1.55}
+.pcard .meta b{color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line-2)}
+.chip.active{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.chip.emerging{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}.chip.upcoming{background:#f1effc;color:#5b3fb0;border-color:#ddd6f6}
+.todo{list-style:none;display:flex;flex-direction:column;gap:8px}
+.todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line-2);border-radius:11px;background:var(--surface-2)}
+.todo .tag{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--brand-50);color:var(--brand-600)}
+.todo .tag.sig{background:#fcecec;color:#b4242a}.todo .tag.evt{background:#eaf2fe;color:#1d4fa3}
+.todo .body2{min-width:0;flex:1}
+.todo .body2 b{display:block;font-size:12.5px;font-weight:700;line-height:1.45}
+.todo .body2 small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.todo button{flex:0 0 auto;font:700 11px var(--sans);color:var(--brand-600);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 8px;cursor:pointer}
+.news{list-style:none;display:flex;flex-direction:column}
+.news li{padding:9px 0;border-top:1px solid var(--line-2)}.news li:first-child{border-top:0;padding-top:2px}
+.news a{font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.45}.news a:hover{color:var(--brand-600)}
+.news small{display:block;font-size:10.5px;color:var(--muted);margin-top:3px}
+.comp{display:flex;flex-direction:column;gap:9px}
+.comp .ci{font-size:11.5px;color:var(--ink-2);line-height:1.55;padding-bottom:9px;border-bottom:1px solid var(--line-2)}
+.comp .ci:last-child{border-bottom:0;padding-bottom:0}
+.comp .ci b{color:var(--ink)}
+.sigs{display:flex;flex-direction:column;gap:8px}
+.sigs .si{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
+.sigs .si span{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.tools-mini button{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 12.5px var(--sans);cursor:pointer;text-align:left}
+.tools-mini button:hover{border-color:color-mix(in srgb,var(--ac) 50%,var(--line))}
+.tools-mini .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 13%,transparent);color:var(--ac);flex:0 0 auto}
+.tools-mini .ic svg{width:17px;height:17px}
+.tools-mini small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:1px}
+.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2),var(--line-2),var(--surface-2));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+@media(max-width:1080px){.pboard{grid-template-columns:repeat(2,1fr)}.row3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.dash{padding:18px 14px 90px}.kpis{grid-template-columns:1fr 1fr}.row2,.row3{grid-template-columns:1fr}.dash-head h1{font-size:20px}.kpi .v{font-size:21px}}
+@media(max-width:420px){.pboard{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="shared/ui-polish.css">
 <script src="shared/ui-icons.js" defer></script>
@@ -351,6 +423,8 @@ function loadDataHealth(){
     .then(data=>{
       const items=HEALTH_SOURCES.map((s,i)=>healthItem(s,data[i]));
       const label={healthy:"정상",partial:"일부 실패",stale:"갱신 필요",missing:"누락",unknown:"확인 불가"};
+      const bad=items.filter(x=>x.state!=="healthy").length,pill=document.getElementById("freshPill");
+      if(pill){pill.className="pill "+(bad===0?"ok":bad<=2?"warn":"bad");pill.textContent=bad===0?"데이터 모두 최신":`데이터 ${bad}건 확인 필요`;}
       box.innerHTML=`<h2>데이터 상태</h2><p>각 산출물의 출처·기준일·부분 오류를 현재 시점에서 다시 확인합니다.</p><div class="health-grid">${items.map(x=>`<div class="health-item" title="${esc(x.detail)}"><div class="row"><b>${esc(x.name)}</b><span class="health-state ${x.state}">${label[x.state]}</span></div><small>${esc(x.date)} · ${esc(x.detail)}</small></div>`).join("")}</div>`;
     });
 }
@@ -433,25 +507,130 @@ function openSheet(){closeToolMenu();renderSheet();loadUsage("usageSheet");docum
 function closeSheet(){document.getElementById("sheetMask").classList.remove("on");document.getElementById("sheet").classList.remove("on");}
 function toggleSheet(){document.getElementById("sheet").classList.contains("on")?closeSheet():openSheet();}
 function renderHome(){
-  home.innerHTML=`<div class="home-wrap">
-    <section class="home-hero" aria-labelledby="homeTitle"><div><div class="home-eyebrow">CM SEARCH OPERATIONS · 2026</div><h1 id="homeTitle">검색 마케팅<br>운영실</h1><p>연간 플랜과 검색 수요를 확인하고, 실제 SERP 흐름을 SA 소재와 파워콘텐츠 발행안에 연결합니다.</p></div>
-      <div class="quick-actions" aria-label="빠른 시작"><button data-tool="eventcal">${ICON.eventcal}<span>이번 달 운영 플랜</span></button><button data-tool="kw">${ICON.kw}<span>신규·급상승 키워드</span></button><button data-tool="adcopy">${ICON.adcopy}<span>SA 소재 검토</span></button><button data-tool="materiallab">${ICON.materiallab}<span>소재제작소</span></button></div></section>
+  const now=new Date(),wd="일월화수목금토"[now.getDay()];
+  home.innerHTML=`<div class="dash">
+    <div class="dash-head"><div><div class="eyebrow">LONG-TERM CM · SEARCH OPERATIONS</div><h1 id="homeTitle">오늘의 운영 대시보드</h1>
+      <p>${now.getMonth()+1}월 ${now.getDate()}일(${wd}) · 수요 신호 → 경쟁 변화 → 소재 후보를 한 화면에서 <span class="pill" id="freshPill">데이터 확인 중</span></p></div>
+      <div class="dash-actions"><button data-tool="eventcal">${ICON.eventcal}연간플랜</button><button data-tool="kw">${ICON.kw}키워드</button><button data-tool="adcopy">${ICON.adcopy}SA 소재</button><button data-tool="power">${ICON.power}파워콘텐츠</button></div></div>
+    <div class="kpis" id="dKpis">${'<div class="kpi"><div class="skel"></div></div>'.repeat(4)}</div>
+    <div class="pboard" id="dBoard"></div>
+    <div class="row2"><section class="panel"><h2>지금 할 일 <button class="more" data-tool="adcopy">소재 만들기 →</button></h2><ul class="todo" id="dTodo"><li><div class="skel" style="width:100%"></div></li></ul></section>
+      <section class="panel"><h2>뉴스 하이라이트 <button class="more" data-tool="news">전체 →</button></h2><ul class="news" id="dNews"></ul></section></div>
+    <div class="row3"><section class="panel"><h2>시즌·이벤트 레이더 <button class="more" data-tool="eventcal">캘린더 →</button></h2><div id="dSeason"></div></section>
+      <section class="panel"><h2>경쟁 광고 변화 <button class="more" data-tool="serp">SERP →</button></h2><div class="comp" id="dComp"></div></section>
+      <section class="panel"><h2>수요 신호</h2><div class="sigs" id="dSig"></div></section></div>
     <div id="usageBox"></div>
-    <section class="workflow" aria-labelledby="workflowTitle"><h2 id="workflowTitle">운영 흐름</h2><p>수요 발견부터 경쟁 검토, 소재 제작까지 같은 기준월로 이어집니다.</p>
-      <div class="workflow-steps">
-        <div class="workflow-step"><h3>발견</h3><div class="workflow-links"><button data-tool="kw">키워드</button><button data-tool="news">뉴스</button><button data-tool="eventcal">시즌·이벤트</button></div></div>
-        <div class="workflow-step"><h3>검토</h3><div class="workflow-links"><button data-tool="serp">경쟁 소재</button><button data-tool="seo">SEO</button></div></div>
-        <div class="workflow-step"><h3>제작·검수</h3><div class="workflow-links"><button data-tool="adcopy">SA 소재 제작</button><button data-tool="power">파워콘텐츠 제작</button><button data-tool="materiallab">소재제작소 검수</button></div></div>
-      </div></section>
     <section class="data-health" id="dataHealth" aria-live="polite"><h2>데이터 상태</h2><p>최신성·출처·부분 오류를 확인하는 중입니다.</p></section>
-    <div class="grid">${TOOLS.map(t=>`<div class="card" data-tool="${t.id}" style="--ac:${t.ac}" tabindex="0" role="button" aria-label="${esc(t.name)} 열기">
-      <div class="card-top"><div class="ico">${ICON[t.id]||t.icon}</div><span class="card-kicker">${esc(t.tag)}</span></div><h2>${esc(t.name)}</h2>
-      <div class="desc">${esc(t.desc)}</div>
-      <div class="go">열기 →</div></div>`).join("")}</div>
-    <div class="foot"><b>연결 구조</b> · 모니터링은 13개 마스터를, 키워드·소재 생성은 다이렉트 홈을 제외한 12개 보험종목을 사용합니다. · <a href="${WIKI}" target="_blank" rel="noopener noreferrer">운영 위키</a><br>
-    자료 기준일은 각 화면에서 확인하세요. 광고 문구는 심의 후 사용합니다.</div>
+    <section class="panel" style="margin-top:12px"><h2>전체 도구</h2><div class="tools-mini">${TOOLS.map(t=>`<button data-tool="${t.id}" style="--ac:${t.ac}"><span class="ic">${ICON[t.id]||esc(t.icon)}</span><span>${esc(t.name)}<small>${esc(t.tag)}</small></span></button>`).join("")}</div></section>
+    <div class="foot">메인 상품은 상품 마스터의 <b>main</b> 목록 기준. 검색량은 네이버 검색광고 키워드도구 월간 실측(PC+모바일), 경쟁 광고는 공개 SERP 관측, 뉴스는 공개 기사 기반 자체 요약입니다. 광고 문구는 심의 후 사용하세요. · <a href="${WIKI}" target="_blank" rel="noopener noreferrer">운영 위키</a></div>
   </div>`;
   loadDataHealth();
+  loadDashboard();
+}
+const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json"};
+const dnorm=s=>String(s||"").replace(/\s/g,"").toLowerCase();
+const fmt=n=>Number(n||0).toLocaleString("ko-KR");
+const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"#";
+function pct(a,b){return b?Math.round((a-b)/b*1000)/10:null}
+function delta(p){if(p==null)return "";const cls=p>0?"up":p<0?"down":"";return `<small class="${cls}">${p>0?"▲":p<0?"▼":"·"} ${Math.abs(p)}%</small>`}
+function headKeyword(p,months,history){
+  // 상품 대표 검색어(serpKw)가 실측에 있으면 그것, 없으면 최근 달 최대 검색량 키워드
+  const last=(history.snapshots||{})[months[months.length-1]]||{},kws=((last.products||{})[p.key]||{}).keywords||{};
+  const exact=Object.keys(kws).find(k=>dnorm(k)===dnorm(p.serpKw));
+  if(exact)return exact;
+  const stem=dnorm(p.name).replace("보험","");
+  const cand=Object.entries(kws).filter(([k])=>dnorm(k).includes(stem)).sort((a,b)=>(b[1].total||0)-(a[1].total||0))[0];
+  return cand?cand[0]:null;
+}
+function sparkline(vals){
+  const v=vals.map(x=>x==null?null:Number(x)),nums=v.filter(x=>x!=null);if(nums.length<2)return '<svg class="spark"></svg>';
+  const w=200,h=38,mx=Math.max(...nums),mn=Math.min(...nums),rng=mx-mn||1;
+  const pts=v.map((x,i)=>x==null?null:[i*(w/(v.length-1)),h-4-((x-mn)/rng)*(h-8)]).filter(Boolean);
+  const line=pts.map((q,i)=>(i?"L":"M")+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ");
+  const last=pts[pts.length-1];
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${line} L${w} ${h} L0 ${h} Z" fill="color-mix(in srgb,var(--brand) 12%,transparent)" stroke="none"/><path d="${line}" fill="none" stroke="var(--brand)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="var(--brand)"/></svg>`;
+}
+function loadDashboard(){
+  const keys=Object.keys(DASH_FILES);
+  Promise.all(keys.map(k=>fetch(DASH_FILES[k],{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null))).then(arr=>{
+    const D={};keys.forEach((k,i)=>D[k]=arr[i]||{});
+    try{drawDashboard(D);}catch(e){window.DEBUG?.error?.("[Dashboard] "+e.message,{stack:e.stack});const b=document.getElementById("dBoard");if(b)b.innerHTML=`<div class="panel"><div class="empty">대시보드 요약을 그리지 못했습니다(${esc(e.message)}). 도구는 위 메뉴에서 바로 열 수 있습니다.</div></div>`;}
+  });
+}
+function drawDashboard(D){
+  const products=(D.products.products||[]),byKey=Object.fromEntries(products.map(p=>[p.key,p]));
+  const main=(D.products.main||[]).map(k=>byKey[k]).filter(Boolean);
+  const months=Object.keys((D.history.snapshots)||{}).sort();
+  const month=new Date().getMonth()+1;
+  const recos=(D.reco.recommendations||[]).slice().sort((a,b)=>(b.confidence||0)-(a.confidence||0));
+  const triggers=Object.entries(D.signals.triggers||{}).filter(([k,t])=>t&&typeof t==="object"&&!k.endsWith("_issue"));
+  const adsP=(D.ads.products||{});
+  const nameOf=k=>(byKey[k]||{}).name||k;
+
+  // ── 메인 상품 보드 ──
+  let sumNow=0,sumPrev=0;
+  const cards=main.map(p=>{
+    const kw=headKeyword(p,months,D.history);
+    const series=months.map(m=>{const k=((((D.history.snapshots[m]||{}).products||{})[p.key]||{}).keywords||{});const hit=kw&&Object.entries(k).find(([x])=>dnorm(x)===dnorm(kw));return hit?hit[1].total:null;});
+    const cur=series[series.length-1],prev=series[series.length-2];
+    if(cur!=null)sumNow+=cur; if(prev!=null)sumPrev+=prev;
+    const tr=((D.trends.products||{})[p.key])||{},tm=tr.months||[],peaks=tr.peakMonths||[];
+    const seasonNow=((D.seasonal.seasonal||{})[p.key]||[]).filter(w=>(w.m||[]).includes(month)).map(w=>w.tag);
+    const diff=(adsP[p.key]||{}).monthly_diff||{};
+    const top=recos.find(r=>r.product===p.key);
+    return `<div class="pcard"><div class="t"><b>${esc(p.name)}</b>${cur!=null&&prev!=null?delta(pct(cur,prev)):'<span class="pill">실측 없음</span>'}</div>
+      <div><div class="num">${cur!=null?fmt(cur):"—"}<small style="color:var(--muted)">회/월</small></div><div class="kw">대표 검색어 · ${esc(kw||p.serpKw)}</div></div>
+      ${sparkline(series)}
+      <div><div class="season" title="데이터랩 월별 검색 추세(진한 칸=이번 달)">${tm.map((v,i)=>`<i class="${i+1===month?"now":peaks.includes(i+1)?"peak":""}" style="height:${Math.max(8,Math.round(v))}%"></i>`).join("")||'<span class="kw">추세 없음</span>'}</div><div class="kw">1월 ─ 계절성 ─ 12월${peaks.length?` · 성수기 ${peaks.join("·")}월`:""}</div></div>
+      <div class="meta">${seasonNow.length?`<b>이번 달</b> ${esc(seasonNow.join(" · "))}<br>`:""}${(diff.new_brands||[]).length?`<b>신규 경쟁</b> ${esc(diff.new_brands.slice(0,2).join(", "))}<br>`:""}${(diff.rising_angles||[]).length?`<b>뜨는 소구</b> ${esc(diff.rising_angles.slice(0,3).join(", "))}<br>`:""}${top?`<b>추천 소재</b> ${esc(top.title)}`:""}</div></div>`;
+  });
+  document.getElementById("dBoard").innerHTML=cards.join("")||'<div class="panel"><div class="empty">메인 상품 데이터가 없습니다.</div></div>';
+
+  // ── KPI ──
+  const newBrands=Object.values(adsP).reduce((n,a)=>n+(((a.monthly_diff||{}).new_brands)||[]).length,0);
+  const adsAsof=D.ads.asof||"";
+  const highs=triggers.filter(([,t])=>t.level==="high").length;
+  const trans=(D.reco.transitions||[]).length;
+  const kpi=(k,v,s)=>`<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  document.getElementById("dKpis").innerHTML=[
+    kpi("메인 상품 대표 검색량",`${fmt(sumNow)}<small>회/월</small> ${sumPrev?delta(pct(sumNow,sumPrev)):""}`,`${esc(months[months.length-1]||"")} 실측 · ${main.map(p=>esc(p.name.replace("보험",""))).join("·")}`),
+    kpi("수요 신호",`${triggers.length}<small>건</small>`,highs?`급등 ${highs}건 · ${esc(triggers.filter(([,t])=>t.level==="high").map(([k])=>nameOf(k)).join(", "))}`:"급등 신호 없음"),
+    kpi("경쟁 광고 신규 브랜드",`${newBrands}<small>곳</small>`,`주간 SERP 관측${adsAsof?` · ${esc(adsAsof)}`:""}`),
+    kpi("소재 후보",`${recos.length}<small>건</small>`,`이벤트 상태 전환 ${trans}건 · 심의 전 후보`),
+  ].join("");
+
+  // ── 지금 할 일 ──
+  const todos=[];
+  triggers.filter(([,t])=>t.level==="high").forEach(([k,t])=>todos.push({tag:"신호",cls:"sig",title:`${nameOf(k)} — ${String(t.note||"").split("→")[0].trim()||"수요 급등"}`,sub:"근거 확인 후 소재·랜딩·입찰 조정 검토",tool:"kw"}));
+  (D.reco.transitions||[]).slice(0,2).forEach(tr=>{const ev=(D.reco.events||[]).find(e=>e.id===tr.event_id);if(ev)todos.push({tag:"이벤트",cls:"evt",title:`${ev.name} — ${tr.from} → ${tr.to}`,sub:(ev.products||[]).map(nameOf).join(", "),tool:"eventcal"});});
+  const mainKeys=new Set(main.map(p=>p.key));
+  recos.filter(r=>mainKeys.has(r.product)).concat(recos.filter(r=>!mainKeys.has(r.product))).slice(0,Math.max(0,6-todos.length)).forEach(r=>todos.push({tag:r.product_name||nameOf(r.product),cls:"",title:r.title,sub:r.description,tool:"adcopy"}));
+  document.getElementById("dTodo").innerHTML=todos.length?todos.map(t=>`<li><span class="tag ${t.cls}">${esc(t.tag)}</span><div class="body2"><b>${esc(t.title)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:""}</div><button data-tool="${t.tool}">열기</button></li>`).join(""):'<li><div class="body2"><b>새 신호·후보 없음</b><small>정기 점검만 진행하세요.</small></div></li>';
+
+  // ── 뉴스 하이라이트(보험 관련 기사만, 점수순) ──
+  const rel=/보험|손보|손해|생보|보장|특약|금융당국|금감원/;
+  const stories=(D.brief.stories||[]).filter(s=>rel.test(`${s.title} ${s.what||""}`)).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,5);
+  document.getElementById("dNews").innerHTML=stories.length?stories.map(s=>`<li><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">[${esc(s.tag||"")}] ${esc(s.title)}</a><small>${esc(s.source||"")} · ${esc(s.date||"")}${s.why?` · ${esc(s.why)}`:""}</small></li>`).join(""):'<li class="empty">관련 뉴스가 없습니다.</li>';
+
+  // ── 시즌·이벤트 레이더 ──
+  const order={active:0,emerging:1,upcoming:2};
+  const evs=(D.reco.events||[]).filter(e=>e.state in order).sort((a,b)=>order[a.state]-order[b.state]).slice(0,14);
+  const label={active:"진행",emerging:"임박",upcoming:"예정"};
+  document.getElementById("dSeason").innerHTML=evs.length?`<div class="chips">${evs.map(e=>`<span class="chip ${e.state}" title="${esc((e.products||[]).map(nameOf).join(", "))}">${label[e.state]} · ${esc(e.name)}</span>`).join("")}</div>`:'<div class="empty">진행·임박 이벤트가 없습니다.</div>';
+
+  // ── 경쟁 광고 변화(메인 우선, 변화 있는 상품만) ──
+  const compKeys=[...main.map(p=>p.key),...Object.keys(adsP).filter(k=>!mainKeys.has(k))];
+  const comp=compKeys.map(k=>[k,(adsP[k]||{}).monthly_diff||{}]).filter(([,d])=>(d.new_brands||[]).length||(d.rising_angles||[]).length).slice(0,4);
+  document.getElementById("dComp").innerHTML=comp.length?comp.map(([k,d])=>`<div class="ci"><b>${esc(nameOf(k))}</b>${(d.new_brands||[]).length?` · 신규 <b>${esc(d.new_brands.join(", "))}</b>`:""}${(d.rising_angles||[]).length?`<br>뜨는 소구 ${esc(d.rising_angles.join(", "))}`:""}${(d.declining_angles||[]).length?` · 줄어든 소구 ${esc(d.declining_angles.slice(0,3).join(", "))}`:""}</div>`).join(""):'<div class="empty">이번 주 눈에 띄는 변화가 없습니다.</div>';
+
+  // ── 수요 신호(출국·등록대수·기상) ──
+  const sg=D.signals||{},ex=sg.exit_tour||{},nr=sg.newreg||{},we=sg.weather||{};
+  const per=p=>p?String(p).replace(/^(\d{4})(\d{2}).*/,"$1.$2"):"";
+  const rows=[];
+  rows.push(["출국 국민",ex.outbound_count?`${fmt(ex.outbound_count)}명 · ${per(ex.period)}${ex.trend&&ex.trend.growth_3m!=null?` · 3개월 ${ex.trend.growth_3m>0?"+":""}${ex.trend.growth_3m}%`:""}`:(ex.error?"확인 필요":"—")]);
+  rows.push(["자동차 등록대수",nr.count?`${fmt(nr.count)}대 · ${per(nr.period)}${nr.net_change!=null?` · 전월 ${nr.net_change>0?"+":""}${fmt(nr.net_change)}`:""}`:(nr.error?"집계 확인 중":"—")]);
+  rows.push(["기상 특보",(we.active||[]).length?`${we.active.length}건 발효`:(we.error?"확인 불가":"발효 없음")]);
+  document.getElementById("dSig").innerHTML=rows.map(([a,b])=>`<div class="si"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")+`<div class="kw" style="font-size:10.5px;color:var(--muted)">기준 ${esc(sg.asof||"")} · 공공데이터</div>`;
 }
 function show(id,sub){                                  // sub = 툴 내부 딥링크(#해시) 선택
   closeToolMenu();

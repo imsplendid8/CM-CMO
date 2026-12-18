@@ -6,7 +6,11 @@ _최종 갱신: 2026-10-08_
 
 Modooflow는 13개 보험상품의 SEO·키워드·뉴스·SERP·시즌·광고소재 업무를 잇는 GitHub Pages 기반 부서용 대시보드다. 현재 단계는 **제품화 중인 팀 도구**이며, 사용자 인증·서버 저장·완전한 단일 App Shell은 아직 없다.
 
-## 지금 먼저 볼 것 (2026-10)
+## 지금 먼저 볼 것 (2026-12)
+
+- **허브 개편(12/18)**: 홈이 도구 바로가기에서 데이터 기반 운영 대시보드로 바뀜. 공개 데이터 파일(volume-history·trends·signals·events/recommendations·briefing·serp/ad_analysis·seasonal)만 읽고 화면에서 집계한다. 메인 상품은 `data/products.json`의 `main`.
+
+## 2026-10 기록
 
 - **설정 위치·누락 점검**: `docs/운영-설정-체크리스트.md` — 워커 Secret·KV·Cron, GitHub Secrets, data.go.kr 활용신청. 누락은 헬스 체크(`worker-config`)가 이슈+텔레그램으로 알림.
 - **정시 발송**: 워커 Cron(`*/5`) + `GH_DISPATCH_TOKEN`이 06:30~14:00 KST에 workflow_dispatch. 토큰이 없으면 GitHub cron 예비 실행이 1~3시간 늦게 발송하고 브리프 맨 위에 경고.
