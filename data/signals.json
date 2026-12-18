@@ -1,15 +1,14 @@
 {
-  "asof": "2026-12-17",
+  "asof": "2026-12-18",
   "source": "data.go.kr",
   "weather": {
-    "active": [
-      "대설"
-    ]
+    "active": [],
+    "error": "<urlopen error timed out>"
   },
   "travel": {
-    "overseas_ratio": 80.3,
-    "period": "2026-12-16",
-    "avg": 74.1,
+    "overseas_ratio": 80.5,
+    "period": "2026-12-17",
+    "avg": 74.4,
     "peak": 100,
     "basis": "최근 7일 평균 vs 90일"
   },
@@ -54,68 +53,20 @@
     ]
   },
   "newreg": {
-    "count": 1011214,
+    "count": null,
     "period": "202610",
-    "mom": -0.01,
-    "net_change": -118,
-    "kind": "stock",
-    "trend": {},
+    "mom": null,
     "source": "stat.molit",
-    "basis": "자동차등록대수현황 시도별(누적·시도 합계)",
-    "status_code": "INFO-000",
-    "message": "정상 처리되었습니다.",
+    "error": "<urlopen error timed out>",
     "request": {
       "protocol": "stat.molit",
       "form_id": "5498",
       "style_num": "2",
       "start_dt": "202605",
       "end_dt": "202610"
-    },
-    "series": [
-      {
-        "period": "202605",
-        "count": 1009593
-      },
-      {
-        "period": "202606",
-        "count": 1010546
-      },
-      {
-        "period": "202607",
-        "count": 1011067
-      },
-      {
-        "period": "202608",
-        "count": 1010781
-      },
-      {
-        "period": "202609",
-        "count": 1011332
-      },
-      {
-        "period": "202610",
-        "count": 1011214
-      }
-    ]
+    }
   },
   "triggers": {
-    "hrmf": {
-      "level": "high",
-      "note": "기상특보 발효 → 한파·대설 → 동파·난방화재 담보 수요",
-      "kinds": [
-        "대설"
-      ]
-    },
-    "driver": {
-      "level": "high",
-      "note": "대설·강풍·한파 특보 → 빙판·사고 위험·운전자보험 관심↑ / 자동차 등록대수(누적, 202610) 1,011,214대 · 전월 대비 -118대 → 운전자보험 잠재 수요 참고",
-      "kinds": [
-        "대설"
-      ],
-      "basis": [
-        "자동차등록대수현황 시도별(누적·시도 합계)"
-      ]
-    },
     "overseas": {
       "level": "high",
       "note": "출국 국민 242만 명(202607 · 3개월 +11.3%) → 해외여행보험 출국수요 대응",
