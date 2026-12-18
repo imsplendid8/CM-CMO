@@ -47,8 +47,20 @@ jobs:
             if (!fs.existsSync(path)) return;
             const health = JSON.parse(fs.readFileSync(path, 'utf8'));
             const failed = (health.items || []).filter(item => item.state && item.state !== 'healthy');
-            if (!failed.length) return;
-            const title = `자동화 실패 이력 · ${health.asof}`;
+            // 같은 문제로 실행마다 새 이슈를 만들지 않는다(2026-11 #40~#56 17건 누적) —
+            // 열린 '자동화 실패 이력' 이슈가 있으면 실패 목록이 바뀔 때만 댓글을 달고, 모두 정상이면 닫는다.
+            const { owner, repo } = context.repo;
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: 'dashboard-summary', per_page: 50 }))
+              .data.filter(i => !i.pull_request && i.title.startsWith('자동화 실패 이력'));
+            const keep = open[0];
+            const signature = failed.map(item => `${item.name}:${item.state}`).sort().join('|');
+            if (!failed.length) {
+              for (const issue of open) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: `✔ ${health.asof} 점검에서 모든 자동화가 정상입니다 — 자동으로 닫습니다.` });
+                await github.rest.issues.update({ owner, repo, issue_number: issue.number, state: 'closed', state_reason: 'completed' });
+              }
+              return;
+            }
             const body = [
               `자동화 상태 점검에서 실패 항목이 감지되었습니다.`,
               ``,
@@ -58,15 +70,21 @@ jobs:
               `## 실패 항목`,
               ...failed.map(item => `- ${item.name}: ${item.state}${item.date ? ` (${item.date})` : ""}`),
               ``,
-              `## 워크플로`,
-              `- run_id: ${context.runId}`,
-              `- run_attempt: ${context.runAttempt}`,
-              `- workflow: ${context.workflow}`,
+              `<!-- signature:${signature} -->`,
+              `run_id ${context.runId} · ${context.workflow}`,
             ].join('\n');
+            if (keep) {
+              const last = (await github.rest.issues.listComments({ owner, repo, issue_number: keep.number, per_page: 100 })).data.pop();
+              const lastText = (last && last.body) || keep.body || '';
+              if (!lastText.includes(`<!-- signature:${signature} -->`)) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: keep.number, body });
+              }
+              return;
+            }
             await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title,
+              owner,
+              repo,
+              title: '자동화 실패 이력',
               body,
               labels: ['automation', 'failure', 'dashboard-summary']
             });

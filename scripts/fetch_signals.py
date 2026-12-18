@@ -45,7 +45,7 @@ CAR_NEWREG_STYLE_NUM = os.environ.get("CAR_NEWREG_STYLE_NUM", "").strip()
 CAR_NEWREG_START_DT = os.environ.get("CAR_NEWREG_START_DT", "").strip()
 CAR_NEWREG_END_DT = os.environ.get("CAR_NEWREG_END_DT", "").strip()
 CAR_NEWREG_PAGE_NO = os.environ.get("CAR_NEWREG_PAGE_NO", "1").strip()
-CAR_NEWREG_NUM_OF_ROWS = os.environ.get("CAR_NEWREG_NUM_OF_ROWS", "100").strip()
+CAR_NEWREG_NUM_OF_ROWS = os.environ.get("CAR_NEWREG_NUM_OF_ROWS", "1000").strip()   # 17개 시도 × 6개월(+소계 행)이 100행을 넘는다
 CAR_NEWREG_EXTRA_PARAMS = os.environ.get("CAR_NEWREG_EXTRA_PARAMS", "").strip()
 MOJ_EXIT_API_KEY = os.environ.get("MOJ_EXIT_API_KEY", "").strip()
 TODAY = datetime.date.today().isoformat()
@@ -219,8 +219,40 @@ def _get_moj_uuid(yyyymm):
         "202602": "7d4fe470-583b-4267-aa34-fb0c59815173", "202603": "f455e751-c6e5-4f36-8f98-d382777fcb74",
         "202604": "c11e9dd2-70ff-4536-9985-c2303cbfe139", "202605": "b48544c9-6bde-4dbe-b5cb-f876b9944da8",
         "202606": "a801d1da-69b8-42db-b277-d18a4c1d3a17", "202607": "ba5ccde7-6417-41e7-9364-faddb188d213",
+        "202608": "28f5faae-4c32-4a9a-a986-c415e43a5657", "202609": "7ad875e4-98e6-4b22-9e74-acd88a2ec798",
+        "202610": "b3e15895-8a31-49d6-b93c-f2dd50da54c4",
     }
-    return uuid_map.get(yyyymm)
+    # 2026-10 실측: 이 표가 7월에서 멈춰 출국 통계가 4개월째 갱신되지 않았다 → 공개 OpenAPI 명세에서 새 달 주소를 찾는다.
+    return _moj_uuid_index().get(yyyymm) or uuid_map.get(yyyymm)
+
+
+MOJ_OAS_URL = "https://infuser.odcloud.kr/oas/docs?namespace=15099985/v1"
+_MOJ_INDEX = None
+
+
+def _moj_uuid_index(opener=None):
+    """공공데이터포털이 공개하는 데이터셋 명세(paths)에서 '…월별 출입국자 현황_YYYYMMDD' → uddi UUID 표를 만든다.
+
+    키 없이 열리는 공개 문서다. 실패하면 빈 표를 돌려 위의 고정 표로 대체한다(한 번만 조회).
+    """
+    global _MOJ_INDEX
+    if _MOJ_INDEX is not None and opener is None:
+        return _MOJ_INDEX
+    index = {}
+    try:
+        with (opener or urllib.request.urlopen)(MOJ_OAS_URL, timeout=20) as r:
+            spec = json.loads(r.read().decode("utf-8"))
+        for path, ops in (spec.get("paths") or {}).items():
+            m_uuid = re.search(r"uddi:([0-9a-f-]{36})", path)
+            summary = str(((ops or {}).get("get") or {}).get("summary") or "")
+            m_date = re.search(r"_(20\d{2})(\d{2})\d{2}\s*$", summary)
+            if m_uuid and m_date and "월별 출입국자" in summary:
+                index[m_date.group(1) + m_date.group(2)] = m_uuid.group(1)
+    except Exception:
+        index = {}
+    if opener is None:
+        _MOJ_INDEX = index
+    return index
 
 def fetch_exit_entry_stats():
     """법무부 출입국심사월별 통계(data.go.kr).
@@ -547,19 +579,25 @@ def _extract_molit_series(payload):
 
 _TOTAL_WORDS = ("계", "합계", "총계", "전국", "소계")
 # 2026-10 실측 오류: 합계 행·합계 열까지 더해 1억 674만 대(실제의 약 4배)로 표시됨 → 합계가 있으면 합계만 쓴다.
+STOCK_SANE_MIN = 15_000_000   # 전국 누적 등록대수 정상 범위(2026년 약 2,600만 대)
 STOCK_SANE_MAX = 40_000_000
 
 
 def _molit_form_stock(payload):
-    """통계누리 '자동차등록대수현황' formList(행=시도×월, 열='차종>용도') → 월별 전국 등록대수(누적).
+    """통계누리 '자동차등록대수현황' formList(행=시도×월[×세부], 열='차종>용도') → 월별 전국 등록대수(누적).
 
-    - 열: '총계>계'·'계>계'처럼 차종 자리가 합계인 열이 있으면 그 열만, 없으면 차종별 '>계' 열을 더한다.
-    - 행: 시도 값이 '계·합계·전국'인 행이 있으면 그 행만, 없으면 시도 행을 더한다.
+    2026-10~12 실측 오류 두 번: ① 합계 행·열까지 더해 4배(1억 674만), ② 시도별 소계 행을 '전국 합계'로 오인해
+    마지막 시도 값만 남음(101만). 그래서
+    - 행 값: '총계>계'처럼 차종 자리가 합계인 열이 있으면 그 열만, 없으면 차종별 '>계' 열의 합
+    - 지역 열: 값이 행마다 가장 다양한 문자열 열(시도명 등). 그 값이 '계·합계·전국'인 행만 전국 합계로 쓴다
+    - 전국 합계 행이 없으면 지역별 최대값(세부 행이 있어도 지역 소계가 가장 큼)을 합친다
+    - 결과가 1,500만~4,000만 대를 벗어나면 버린다(오집계를 숫자로 보여 주지 않음)
     """
     data = payload.get("result_data") if isinstance(payload, dict) else None
     rows = data.get("formList") if isinstance(data, dict) else None
     if not isinstance(rows, list):
         return [], ""
+    rows = [r for r in rows if isinstance(r, dict)]
 
     def row_total(row):
         cols = {str(k): _coerce_float(v) for k, v in row.items() if str(k).endswith(">계")}
@@ -567,26 +605,29 @@ def _molit_form_stock(payload):
         grand = [v for k, v in cols.items() if k.split(">")[0].strip() in _TOTAL_WORDS]
         return grand[0] if grand else (sum(cols.values()) if cols else None)
 
-    def is_total_row(row):
-        return any(isinstance(v, str) and v.strip() in _TOTAL_WORDS for k, v in row.items() if k != "date")
+    text_keys = {}
+    for row in rows:
+        for k, v in row.items():
+            if k != "date" and isinstance(v, str) and v.strip() and _coerce_float(v) is None:
+                text_keys.setdefault(k, set()).add(v.strip())
+    region_key = max(text_keys, key=lambda k: len(text_keys[k])) if text_keys else None
 
     by_month = {}
     for row in rows:
-        if not isinstance(row, dict):
-            continue
         period = re.sub(r"[^0-9]", "", str(row.get("date") or ""))[:6]
         value = row_total(row)
         if len(period) != 6 or value is None:
             continue
-        slot = by_month.setdefault(period, {"total": None, "parts": 0})
-        if is_total_row(row):
-            slot["total"] = value
+        region = str(row.get(region_key) or "").strip() if region_key else ""
+        slot = by_month.setdefault(period, {"total": None, "regions": {}})
+        if region in _TOTAL_WORDS:
+            slot["total"] = max(slot["total"] or 0, value)
         else:
-            slot["parts"] += value
+            slot["regions"][region] = max(slot["regions"].get(region, 0), value)
     series = []
     for period, slot in sorted(by_month.items()):
-        count = slot["total"] if slot["total"] is not None else slot["parts"]
-        if 0 < count <= STOCK_SANE_MAX:
+        count = slot["total"] if slot["total"] is not None else sum(slot["regions"].values())
+        if STOCK_SANE_MIN <= count <= STOCK_SANE_MAX:
             series.append({"period": period, "count": int(count)})
     return series, str(data.get("formName") or "")
 
@@ -764,6 +805,12 @@ def fetch_car_newreg():
                 payload = {"raw": text[:2000]}
         status, message = _extract_status(payload)
         stock_series, form_name = ([], "") if data_go else _molit_form_stock(payload)
+        if form_name and not stock_series:
+            # 등록대수 표는 받았지만 전국 합계가 정상 범위를 벗어남 → 엉뚱한 숫자를 신호로 쓰지 않는다
+            return {"count": None, "period": end_dt or TODAY, "mom": None, "kind": "stock", "source": "stat.molit",
+                    "error": f"자동차 등록대수 집계 이상(전국 합계가 {STOCK_SANE_MIN // 10000:,}만~{STOCK_SANE_MAX // 10000:,}만 대 밖) — 응답 구조 확인 필요",
+                    "status_code": status, "message": message, "raw_hint": str(payload)[:600],
+                    "request": {"protocol": "stat.molit", "form_id": CAR_NEWREG_FORM_ID or None, "style_num": CAR_NEWREG_STYLE_NUM or None, "start_dt": start_dt, "end_dt": end_dt}}
         series = stock_series or _extract_molit_series(payload)
         latest = series[-1] if series else None
         # 월별 표(series)를 못 찾으면 응답의 '숫자처럼 보이는 첫 값'으로 메우지 않는다.

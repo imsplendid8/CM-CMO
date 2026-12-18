@@ -86,16 +86,16 @@ class TestFetchSignals(unittest.TestCase):
         fetch_signals.CAR_NEWREG_START_DT = "202606"
         fetch_signals.CAR_NEWREG_END_DT = "202607"
         body = json.dumps({"result_status": {"status_code": "INFO-000"}, "result_data": {"formName": "자동차등록대수현황 시도별", "formList": [
-            {"date": "202606", "시도명": "서울", "승용>계": 1000, "승용>자가용": 900, "화물>계": 100},
-            {"date": "202606", "시도명": "부산", "승용>계": 500, "화물>계": 50},
-            {"date": "202607", "시도명": "서울", "승용>계": 1010, "승용>자가용": 905, "화물>계": 101},
-            {"date": "202607", "시도명": "부산", "승용>계": 503, "화물>계": 50},
+            {"date": "202606", "시도명": "서울", "승용>계": 10_000_000, "승용>자가용": 9_000_000, "화물>계": 1_000_000},
+            {"date": "202606", "시도명": "부산", "승용>계": 5_000_000, "화물>계": 500_000},
+            {"date": "202607", "시도명": "서울", "승용>계": 10_010_000, "승용>자가용": 9_050_000, "화물>계": 1_001_000},
+            {"date": "202607", "시도명": "부산", "승용>계": 5_003_000, "화물>계": 500_000},
         ]}}, ensure_ascii=False)
         with patch.object(fetch_signals.urllib.request, "urlopen", return_value=_Response(body)):
             result = fetch_signals.fetch_car_newreg()
         self.assertEqual(result["kind"], "stock")
-        self.assertEqual(result["count"], 1664)   # '>계' 열만, 시도 합산(용도별 중복 제외)
-        self.assertEqual(result["net_change"], 14)
+        self.assertEqual(result["count"], 16_514_000)   # '>계' 열만, 시도 합산(용도별 중복 제외)
+        self.assertEqual(result["net_change"], 14_000)
         self.assertEqual(result["period"], "202607")
         note = fetch_signals.build_triggers({}, {}, None, result)["driver"]["note"]
         self.assertIn("등록대수(누적", note)
@@ -120,6 +120,47 @@ class TestFetchSignals(unittest.TestCase):
             result = fetch_signals.fetch_car_newreg()
         self.assertEqual(result["count"], 26015000)
         self.assertEqual(result["net_change"], 15000)
+
+    def test_stat_molit_stock_ignores_region_subtotal_rows(self):
+        # 2026-12 실측 101만 대: 시도마다 '구분=계' 소계 행이 있어 마지막 시도 값만 남던 문제
+        fetch_signals.CAR_NEWREG_API_URL = "http://stat.molit.go.kr/portal/openapi/service/rest/getList.do"
+        fetch_signals.CAR_NEWREG_KEY = "key"
+        fetch_signals.CAR_NEWREG_FORM_ID = "5498"
+        fetch_signals.CAR_NEWREG_STYLE_NUM = "2"
+        fetch_signals.CAR_NEWREG_EXTRA_PARAMS = ""
+        fetch_signals.CAR_NEWREG_START_DT = "202610"
+        fetch_signals.CAR_NEWREG_END_DT = "202610"
+        rows = []
+        for sido, n in (("서울", 3_200_000), ("경기", 6_400_000), ("부산", 1_500_000), ("인천", 1_700_000), ("대구", 1_200_000), ("제주", 1_011_214)):
+            rows += [{"date": "202610", "시도명": sido, "구분": "계", "총계>계": n},
+                     {"date": "202610", "시도명": sido, "구분": "자가용", "총계>계": n - 100_000}]
+        body = json.dumps({"result_data": {"formName": "자동차등록대수현황 시도별", "formList": rows}}, ensure_ascii=False)
+        with patch.object(fetch_signals.urllib.request, "urlopen", return_value=_Response(body)):
+            result = fetch_signals.fetch_car_newreg()
+        self.assertEqual(result["count"], 15_011_214)
+
+    def test_stat_molit_stock_out_of_range_is_error_not_number(self):
+        fetch_signals.CAR_NEWREG_API_URL = "http://stat.molit.go.kr/portal/openapi/service/rest/getList.do"
+        fetch_signals.CAR_NEWREG_KEY = "key"
+        fetch_signals.CAR_NEWREG_FORM_ID = "5498"
+        fetch_signals.CAR_NEWREG_STYLE_NUM = "2"
+        fetch_signals.CAR_NEWREG_EXTRA_PARAMS = ""
+        fetch_signals.CAR_NEWREG_START_DT = "202610"
+        fetch_signals.CAR_NEWREG_END_DT = "202610"
+        body = json.dumps({"result_data": {"formName": "자동차등록대수현황 시도별",
+                                           "formList": [{"date": "202610", "시도명": "제주", "총계>계": 1_011_214}]}}, ensure_ascii=False)
+        with patch.object(fetch_signals.urllib.request, "urlopen", return_value=_Response(body)):
+            result = fetch_signals.fetch_car_newreg()
+        self.assertIsNone(result["count"])
+        self.assertIn("집계 이상", result["error"])
+        self.assertNotIn("driver", fetch_signals.build_triggers({}, {}, None, result))
+
+    def test_moj_uuid_index_from_public_spec(self):
+        spec = {"paths": {
+            "/15099985/v1/uddi:28f5faae-4c32-4a9a-a986-c415e43a5657": {"get": {"summary": "법무부_2(출입국심사)월별 출입국자 현황_20260831"}},
+            "/15099985/v1/uddi:11111111-2222-3333-4444-555555555555": {"get": {"summary": "다른 데이터_20261130"}}}}
+        idx = fetch_signals._moj_uuid_index(opener=lambda url, timeout=20: _Response(json.dumps(spec, ensure_ascii=False)))
+        self.assertEqual(idx, {"202608": "28f5faae-4c32-4a9a-a986-c415e43a5657"})
 
     def test_stat_molit_url_still_requires_form_style(self):
         fetch_signals.CAR_NEWREG_API_URL = "http://stat.molit.go.kr/portal/openapi/service/rest/getList.do"
