@@ -583,14 +583,44 @@ STOCK_SANE_MIN = 15_000_000   # 전국 누적 등록대수 정상 범위(2026년
 STOCK_SANE_MAX = 40_000_000
 
 
+def _molit_fetch_rest(payload, params, max_pages=6):
+    """formList가 한 페이지(numOfRows)를 꽉 채우면 다음 페이지를 이어 받는다.
+
+    2026-12 실측: 시군구 행(월 약 270행) × 6개월 = 1,600행 > 1,000행 → 잘린 합계가 1,500만 미만으로 떨어졌다.
+    """
+    data = payload.get("result_data") if isinstance(payload, dict) else None
+    rows = data.get("formList") if isinstance(data, dict) else None
+    try:
+        size = int(params.get("numOfRows") or 0)
+        page = int(params.get("pageNo") or 1)
+    except ValueError:
+        return payload
+    if not isinstance(rows, list) or size <= 0:
+        return payload
+    last = rows
+    while len(last) >= size and page < max_pages:
+        page += 1
+        url = CAR_NEWREG_API_URL + "?" + urllib.parse.urlencode({**params, "pageNo": str(page)}, safe="%")
+        try:
+            with urllib.request.urlopen(url, timeout=20) as r:
+                nxt = json.loads(r.read().decode("utf-8", errors="ignore"))
+        except Exception:  # noqa: BLE001 — 다음 페이지 실패는 합계 범위 검사가 걸러낸다
+            break
+        last = ((nxt or {}).get("result_data") or {}).get("formList") or []
+        if not isinstance(last, list) or not last:
+            break
+        rows.extend(r for r in last if isinstance(r, dict))
+    return payload
+
+
 def _molit_form_stock(payload):
     """통계누리 '자동차등록대수현황' formList(행=시도×월[×세부], 열='차종>용도') → 월별 전국 등록대수(누적).
 
     2026-10~12 실측 오류 두 번: ① 합계 행·열까지 더해 4배(1억 674만), ② 시도별 소계 행을 '전국 합계'로 오인해
     마지막 시도 값만 남음(101만). 그래서
     - 행 값: '총계>계'처럼 차종 자리가 합계인 열이 있으면 그 열만, 없으면 차종별 '>계' 열의 합
-    - 지역 열: 값이 행마다 가장 다양한 문자열 열(시도명 등). 그 값이 '계·합계·전국'인 행만 전국 합계로 쓴다
-    - 전국 합계 행이 없으면 지역별 최대값(세부 행이 있어도 지역 소계가 가장 큼)을 합친다
+    - 행 구분: 텍스트 열 값 경로(시도명·시군구 …). 전부 합계어면 전국, 일부면 소계(시도별), 없으면 최하위 행
+    - 전국 행 > 시도 소계 합 > 최하위 행 합 순으로 쓴다(③ 2026-12: 시군구 행 × 6개월이 1,000행을 넘어 잘림 → 페이지 이어 받기)
     - 결과가 1,500만~4,000만 대를 벗어나면 버린다(오집계를 숫자로 보여 주지 않음)
     """
     data = payload.get("result_data") if isinstance(payload, dict) else None
@@ -610,7 +640,11 @@ def _molit_form_stock(payload):
         for k, v in row.items():
             if k != "date" and isinstance(v, str) and v.strip() and _coerce_float(v) is None:
                 text_keys.setdefault(k, set()).add(v.strip())
-    region_key = max(text_keys, key=lambda k: len(text_keys[k])) if text_keys else None
+    # 텍스트 열(시도명·시군구·구분 …)의 값 경로로 행을 구분한다. 시군구 이름은 시도마다 겹치므로(중구·동구) 경로 전체를 쓴다.
+    #  - 모든 값이 '계·합계·전국' → 전국 합계 행
+    #  - 일부만 합계어 → 소계 행(예: 시도=서울·시군구=계). 같은 모양의 소계끼리 더한다(키가 가장 많은 모양 = 시도별)
+    #  - 합계어 없음 → 최하위 행. 소계가 없을 때만 더한다
+    levels = sorted(text_keys)
 
     by_month = {}
     for row in rows:
@@ -618,15 +652,25 @@ def _molit_form_stock(payload):
         value = row_total(row)
         if len(period) != 6 or value is None:
             continue
-        region = str(row.get(region_key) or "").strip() if region_key else ""
-        slot = by_month.setdefault(period, {"total": None, "regions": {}})
-        if region in _TOTAL_WORDS:
+        path = tuple(str(row.get(k) or "").strip() for k in levels)
+        flags = tuple(x in _TOTAL_WORDS for x in path)
+        slot = by_month.setdefault(period, {"total": None, "sub": {}, "leaf": {}})
+        if path and all(flags):
             slot["total"] = max(slot["total"] or 0, value)
+        elif any(flags):
+            shape = slot["sub"].setdefault(flags, {})
+            key = tuple(x for x, f in zip(path, flags) if not f)
+            shape[key] = max(shape.get(key, 0), value)
         else:
-            slot["regions"][region] = max(slot["regions"].get(region, 0), value)
+            slot["leaf"][path] = max(slot["leaf"].get(path, 0), value)
     series = []
     for period, slot in sorted(by_month.items()):
-        count = slot["total"] if slot["total"] is not None else sum(slot["regions"].values())
+        if slot["total"] is not None:
+            count = slot["total"]
+        elif slot["sub"]:
+            count = sum(max(slot["sub"].values(), key=len).values())
+        else:
+            count = sum(slot["leaf"].values())
         if STOCK_SANE_MIN <= count <= STOCK_SANE_MAX:
             series.append({"period": period, "count": int(count)})
     return series, str(data.get("formName") or "")
@@ -803,6 +847,8 @@ def fetch_car_newreg():
                 payload = {elem.tag: elem.text for elem in root.iter() if elem.text}
             except Exception:
                 payload = {"raw": text[:2000]}
+        if not data_go:
+            _molit_fetch_rest(payload, params)
         status, message = _extract_status(payload)
         stock_series, form_name = ([], "") if data_go else _molit_form_stock(payload)
         if form_name and not stock_series:

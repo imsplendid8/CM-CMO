@@ -139,6 +139,49 @@ class TestFetchSignals(unittest.TestCase):
             result = fetch_signals.fetch_car_newreg()
         self.assertEqual(result["count"], 15_011_214)
 
+    def _molit_env(self, rows_per_page=None):
+        fetch_signals.CAR_NEWREG_API_URL = "http://stat.molit.go.kr/portal/openapi/service/rest/getList.do"
+        fetch_signals.CAR_NEWREG_KEY = "key"
+        fetch_signals.CAR_NEWREG_FORM_ID = "5498"
+        fetch_signals.CAR_NEWREG_STYLE_NUM = "2"
+        fetch_signals.CAR_NEWREG_EXTRA_PARAMS = ""
+        fetch_signals.CAR_NEWREG_START_DT = "202610"
+        fetch_signals.CAR_NEWREG_END_DT = "202610"
+        if rows_per_page:
+            orig = fetch_signals.CAR_NEWREG_NUM_OF_ROWS
+            fetch_signals.CAR_NEWREG_NUM_OF_ROWS = str(rows_per_page)
+            self.addCleanup(setattr, fetch_signals, "CAR_NEWREG_NUM_OF_ROWS", orig)
+
+    @staticmethod
+    def _district_rows():
+        # 2026-12 실측 구조: 시도명 × 시군구 행(소계 없음). '중구'는 서울·부산·인천에 모두 있다
+        rows = []
+        for sido, gus in (("서울", (("강남구", 2_500_000), ("중구", 700_000))),
+                          ("부산", (("중구", 1_000_000), ("해운대구", 500_000))),
+                          ("인천", (("중구", 1_700_000),)), ("경기", (("수원시", 6_400_000),)),
+                          ("대구", (("중구", 1_200_000),)), ("제주", (("제주시", 1_011_214),))):
+            rows += [{"date": "202610", "시도명": sido, "시군구": gu, "총계>계": n} for gu, n in gus]
+        return rows
+
+    def test_stat_molit_stock_district_rows_with_duplicate_names(self):
+        self._molit_env()
+        body = json.dumps({"result_data": {"formName": "자동차등록대수현황 시도별", "formList": self._district_rows()}},
+                          ensure_ascii=False)
+        with patch.object(fetch_signals.urllib.request, "urlopen", return_value=_Response(body)):
+            result = fetch_signals.fetch_car_newreg()
+        self.assertEqual(result["count"], 15_011_214)
+
+    def test_stat_molit_stock_fetches_following_pages(self):
+        self._molit_env(rows_per_page=3)
+        rows = self._district_rows()
+        pages = [rows[i:i + 3] for i in range(0, len(rows), 3)]  # 3·3·2행 → 마지막 페이지가 덜 차면 멈춘다
+        bodies = [_Response(json.dumps({"result_data": {"formName": "자동차등록대수현황 시도별", "formList": pg}},
+                                       ensure_ascii=False)) for pg in pages]
+        with patch.object(fetch_signals.urllib.request, "urlopen", side_effect=bodies) as op:
+            result = fetch_signals.fetch_car_newreg()
+        self.assertEqual(op.call_count, len(pages))
+        self.assertEqual(result["count"], 15_011_214)
+
     def test_stat_molit_stock_out_of_range_is_error_not_number(self):
         fetch_signals.CAR_NEWREG_API_URL = "http://stat.molit.go.kr/portal/openapi/service/rest/getList.do"
         fetch_signals.CAR_NEWREG_KEY = "key"
