@@ -66,7 +66,11 @@ CHANNEL_BY_TYPE = {
     "휴가": ["검색광고", "블로그"], "명절": ["검색광고", "블로그"], "개학": ["검색광고"],
     "대회": ["브랜드검색", "검색광고"], "지역행사": ["검색광고"], "캠페인일": ["검색광고", "카드뉴스"],
     "계절": ["검색광고"], "기상": ["검색광고"], "긴급뉴스": ["콘텐츠", "블로그"],
+    "트렌드": ["검색광고", "콘텐츠"],
 }
+
+# 트렌드 레이더 상태 중 추천을 만드는 것(평탄·관찰은 대시보드에만)
+RADAR_ACTIVE = ("신규 부상", "급등")
 
 # 상태 → 추천 목적/유효기간 정책
 PURPOSE_BY_STATE = {
@@ -112,6 +116,7 @@ def load_bundle(root=ROOT):
         "volume": (_load(root, "data/volume.json", {}) or {}).get("products", {}),
         "history": (_load(root, "data/events/copy_history.json", {}) or {}).get("used", []),
         "state_history": (_load(root, "data/events/state_history.json", {}) or {}).get("entries", []),
+        "radar": (_load(root, "data/trends/radar.json", {}) or {}).get("items", []),
     }
 
 
@@ -224,6 +229,17 @@ def build_events(bundle, today):
         events.append({"id": f"news-{_slug(it.get('t', ''))}", "type": "긴급뉴스", "name": topic,
                        "products": [pk], "keywords": [topic], "source": "news",
                        "state": "active", "news": it})
+
+    # 5) 트렌드 레이더(trend_radar.py) — 검색 급등·신규 부상이 확인된 업계 이슈만, 매핑된 상품·담보로
+    for it in bundle.get("radar", []) or []:
+        if it.get("status") not in RADAR_ACTIVE or not it.get("products"):
+            continue
+        pks = [p["key"] for p in it["products"][:2] if p.get("key")]
+        events.append({"id": f"trend-{_slug(it.get('term', ''))}", "type": "트렌드",
+                       "name": it.get("term", ""), "products": pks,
+                       "keywords": [it.get("term", ""), *(it.get("related") or [])[:4]],
+                       "coverage": it.get("coverage", ""), "source": "trend",
+                       "state": "active", "trend": it})
     return events
 
 
@@ -311,6 +327,16 @@ def gather_facts(ev, product_key, bundle):
         n = ev.get("news", {})
         facts.append(f"뉴스: '{n.get('t','')[:40]}' ({n.get('src','')} {n.get('date','')})")
         used.append("clips")
+    elif ev["source"] == "trend":
+        t = ev.get("trend", {})
+        dl = t.get("datalab") or {}
+        facts.append(f"트렌드: '{t.get('term','')}' {t.get('status','')} · 기사 {t.get('articles_14d',0)}건/14일"
+                     + (f" · 검색지수 {dl.get('latest')}(기준 {dl.get('baseline')})" if dl.get("latest") is not None else ""))
+        if (t.get("searchad") or {}).get("volume"):
+            facts.append(f"검색량: '{t['searchad'].get('keyword','')}' {t['searchad']['volume']:,}회/월")
+        if not t.get("coverage"):
+            facts.append("담보 미매핑 — 자사 판매 담보인지 상품자료로 먼저 확인")
+        used += ["trend_radar", "clips"]
     # 관련 뉴스(키워드 매칭)
     for it in _clip_items(bundle):
         if _kw_hit(it.get("t", ""), ev.get("keywords", [])):
@@ -331,17 +357,33 @@ def _pname(bundle, key):
     return bundle.get("products", {}).get(key, {}).get("name", key)
 
 
+def _rider(ev, product_key):
+    """이벤트에 맞는 중심 담보 — season_hints(시즌·이슈→담보) 우선, 트렌드는 매핑된 담보, 없으면 상품 대표 담보."""
+    if ev.get("type") == "트렌드":      # 신규 이슈는 레이더가 정확히 매핑한 담보만 쓴다(인접 담보로 단정 금지)
+        return ev.get("coverage", "")
+    terms = coverage_terms.load().get("terms", {}).get(product_key or "", [])
+    hit = coverage_terms.coverage_for(product_key or "", ev.get("name", ""), *(ev.get("keywords") or []))
+    if hit:
+        return hit
+    return terms[0] if terms else ""
+
+
 def _copy(ev, product_name, state, product_key=None):
     """상태·유형별 SA 추천 문구(제목·설명·소제목). 안내형('확인해 두세요·점검 안내')이 아니라 고객 혜택으로 쓴다.
 
     설명은 42~45자 · 담보명 바로 뒤 (특약) — coverage_terms.fit_sa(에이전트와 공용). 공포·압박·담보 단정 없음.
     """
     ename = ev["name"]
-    terms = coverage_terms.load().get("terms", {}).get(product_key or "", [])
-    hint = " ".join([ename, *(ev.get("keywords") or [])])
-    rider = next((t for t in terms if t.replace("손해", "").replace("비용", "") in hint), terms[0] if terms else "")
+    rider = _rider(ev, product_key)
     focus = f"{rider} 보장" if rider else "필요한 보장"
-    if ev["type"] == "긴급뉴스":
+    if ev["type"] == "트렌드":
+        title = f"{ename} {product_name} 대비"
+        desc = coverage_terms.fit_sa([
+            f"요즘 관심 높은 {ename} 관련 {focus}을 {product_name}으로 {{pad}}챙겨 두세요",
+            f"요즘 관심 높은 {ename} 관련 {focus}을 {{pad}}챙겨 두세요",
+        ], product_key or "")
+        sub = f"{ename} 관심 증가 · {focus}"
+    elif ev["type"] == "긴급뉴스":
         title = f"{ename} {product_name} 대비"
         desc = coverage_terms.fit_sa([
             f"{ename} 소식이 이어질 때 {focus}을 {product_name}으로 {{pad}}챙겨 두세요",
@@ -432,7 +474,7 @@ def _valid_window(ev, today, state):
 
 def _confidence(used, state):
     base = 0.1 + 0.3 * ("clips" in used) + 0.2 * ("signals" in used) + \
-        0.2 * ("seasonal" in used or "calendar" in used) + 0.2 * ("volume" in used)
+        0.2 * ("seasonal" in used or "calendar" in used or "trend_radar" in used) + 0.2 * ("volume" in used)
     if state in ("ended",):
         base *= 0.4
     if state in ("cooling", "upcoming"):
@@ -472,6 +514,7 @@ def make_reco(ev, product_key, bundle, today, transition=None):
         "transition": transition,
         "title": title, "description": desc, "content_subhead": sub,
         "purpose": purpose,
+        "coverage": _rider(ev, product_key),
         "reason": reason,
         "data_used": used,
         "valid_from": vf, "valid_to": vt,

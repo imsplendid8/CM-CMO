@@ -268,6 +268,15 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-
 .sigs{display:flex;flex-direction:column;gap:8px}
 .sigs .si{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
 .sigs .si span{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radar{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.radar .ri{border:1px solid var(--line-2);border-radius:12px;background:var(--surface-2);padding:11px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.radar .ri .t{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.radar .ri .t b{font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.radar .ri small{font-size:11px;color:var(--ink-2);line-height:1.5}
+.radar .ri a{font-size:11px;color:var(--muted);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.radar .ri a:hover{color:var(--brand-600)}
+.rs{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--surface);color:var(--ink-2);border:1px solid var(--line-2)}
+.rs.hot{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.rs.new{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.rs.up{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}
+.radar-note{font-size:10.5px;color:var(--muted);margin-top:8px}
 .tools-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .tools-mini button{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 12.5px var(--sans);cursor:pointer;text-align:left}
 .tools-mini button:hover{border-color:color-mix(in srgb,var(--ac) 50%,var(--line))}
@@ -516,6 +525,7 @@ function renderHome(){
     <div class="pboard" id="dBoard"></div>
     <div class="row2"><section class="panel"><h2>지금 할 일 <button class="more" data-tool="adcopy">소재 만들기 →</button></h2><ul class="todo" id="dTodo"><li><div class="skel" style="width:100%"></div></li></ul></section>
       <section class="panel"><h2>뉴스 하이라이트 <button class="more" data-tool="news">전체 →</button></h2><ul class="news" id="dNews"></ul></section></div>
+    <section class="panel" style="margin-bottom:12px"><h2>업계 트렌드 레이더 <span class="pill" id="dRadarAsof"></span></h2><div class="radar" id="dRadar"></div><div class="radar-note">출시·배타적사용권·신담보 헤드라인과 검색광고 연관검색어에서 발견 → 네이버 데이터랩 주간 지수로 확인. 담보·판매 여부는 상품자료로 확인.</div></section>
     <div class="row3"><section class="panel"><h2>시즌·이벤트 레이더 <button class="more" data-tool="eventcal">캘린더 →</button></h2><div id="dSeason"></div></section>
       <section class="panel"><h2>경쟁 광고 변화 <button class="more" data-tool="serp">SERP →</button></h2><div class="comp" id="dComp"></div></section>
       <section class="panel"><h2>수요 신호</h2><div class="sigs" id="dSig"></div></section></div>
@@ -527,7 +537,7 @@ function renderHome(){
   loadDataHealth();
   loadDashboard();
 }
-const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json"};
+const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json",radar:"data/trends/radar.json"};
 const dnorm=s=>String(s||"").replace(/\s/g,"").toLowerCase();
 const fmt=n=>Number(n||0).toLocaleString("ko-KR");
 const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"#";
@@ -566,6 +576,7 @@ function drawDashboard(D){
   const triggers=Object.entries(D.signals.triggers||{}).filter(([k,t])=>t&&typeof t==="object"&&!k.endsWith("_issue"));
   const adsP=(D.ads.products||{});
   const nameOf=k=>(byKey[k]||{}).name||k;
+  const radarItems=(D.radar.items||[]),radarHot=radarItems.filter(it=>it.status==="신규 부상"||it.status==="급등");
 
   // ── 메인 상품 보드 ──
   let sumNow=0,sumPrev=0;
@@ -602,9 +613,10 @@ function drawDashboard(D){
   // ── 지금 할 일 ──
   const todos=[];
   triggers.filter(([,t])=>t.level==="high").forEach(([k,t])=>todos.push({tag:"신호",cls:"sig",title:`${nameOf(k)} — ${String(t.note||"").split("→")[0].trim()||"수요 급등"}`,sub:"근거 확인 후 소재·랜딩·입찰 조정 검토",tool:"kw"}));
+  radarHot.slice(0,2).forEach(it=>todos.push({tag:"트렌드",cls:"sig",title:`${it.term} — ${it.status}${it.datalab?` (검색지수 ${it.datalab.latest}, 기준 ${it.datalab.baseline})`:""}`,sub:`${(it.products||[]).map(p=>p.name).join(", ")||"상품 미매핑"} · ${it.coverage||"신규 담보 후보 — 자사 담보 확인"}`,tool:"news"}));
   (D.reco.transitions||[]).slice(0,2).forEach(tr=>{const ev=(D.reco.events||[]).find(e=>e.id===tr.event_id);if(ev)todos.push({tag:"이벤트",cls:"evt",title:`${ev.name} — ${tr.from} → ${tr.to}`,sub:(ev.products||[]).map(nameOf).join(", "),tool:"eventcal"});});
   const mainKeys=new Set(main.map(p=>p.key));
-  recos.filter(r=>mainKeys.has(r.product)).concat(recos.filter(r=>!mainKeys.has(r.product))).slice(0,Math.max(0,6-todos.length)).forEach(r=>todos.push({tag:r.product_name||nameOf(r.product),cls:"",title:r.title,sub:r.description,tool:"adcopy"}));
+  recos.filter(r=>mainKeys.has(r.product)).concat(recos.filter(r=>!mainKeys.has(r.product))).slice(0,Math.max(0,6-todos.length)).forEach(r=>todos.push({tag:r.product_name||nameOf(r.product),cls:"",title:r.title,sub:`${r.coverage?`담보 ${r.coverage} · `:""}${r.description}`,tool:"adcopy"}));
   document.getElementById("dTodo").innerHTML=todos.length?todos.map(t=>`<li><span class="tag ${t.cls}">${esc(t.tag)}</span><div class="body2"><b>${esc(t.title)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:""}</div><button data-tool="${t.tool}">열기</button></li>`).join(""):'<li><div class="body2"><b>새 신호·후보 없음</b><small>정기 점검만 진행하세요.</small></div></li>';
 
   // ── 뉴스 하이라이트(보험 관련 기사만, 점수순) ──
@@ -616,7 +628,8 @@ function drawDashboard(D){
   const order={active:0,emerging:1,upcoming:2};
   const evs=(D.reco.events||[]).filter(e=>e.state in order).sort((a,b)=>order[a.state]-order[b.state]).slice(0,14);
   const label={active:"진행",emerging:"임박",upcoming:"예정"};
-  document.getElementById("dSeason").innerHTML=evs.length?`<div class="chips">${evs.map(e=>`<span class="chip ${e.state}" title="${esc((e.products||[]).map(nameOf).join(", "))}">${label[e.state]} · ${esc(e.name)}</span>`).join("")}</div>`:'<div class="empty">진행·임박 이벤트가 없습니다.</div>';
+  const covOf=id=>[...new Set(recos.filter(r=>r.event_id===id&&r.coverage).map(r=>r.coverage))].slice(0,2).join("·");
+  document.getElementById("dSeason").innerHTML=evs.length?`<div class="chips">${evs.map(e=>{const c=covOf(e.id);return `<span class="chip ${e.state}" title="${esc((e.products||[]).map(nameOf).join(", "))}${c?` · 담보 ${esc(c)}`:""}">${label[e.state]} · ${esc(e.name)}${c?` <b>· ${esc(c)}</b>`:""}</span>`;}).join("")}</div>`:'<div class="empty">진행·임박 이벤트가 없습니다.</div>';
 
   // ── 경쟁 광고 변화(메인 우선, 변화 있는 상품만) ──
   const compKeys=[...main.map(p=>p.key),...Object.keys(adsP).filter(k=>!mainKeys.has(k))];
@@ -631,6 +644,21 @@ function drawDashboard(D){
   rows.push(["자동차 등록대수",nr.count?`${fmt(nr.count)}대 · ${per(nr.period)}${nr.net_change!=null?` · 전월 ${nr.net_change>0?"+":""}${fmt(nr.net_change)}`:""}`:(nr.error?"집계 확인 중":"—")]);
   rows.push(["기상 특보",(we.active||[]).length?`${we.active.length}건 발효`:(we.error?"확인 불가":"발효 없음")]);
   document.getElementById("dSig").innerHTML=rows.map(([a,b])=>`<div class="si"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")+`<div class="kw" style="font-size:10.5px;color:var(--muted)">기준 ${esc(sg.asof||"")} · 공공데이터</div>`;
+
+  // ── 업계 트렌드 레이더(신규 부상·급등·상승 우선, 그다음 관찰) ──
+  const rcls={"신규 부상":"new","급등":"hot","상승":"up"};
+  const shown=radarItems.filter(it=>it.status!=="검색 없음").slice(0,6);
+  document.getElementById("dRadarAsof").textContent=D.radar.asof?`기준 ${D.radar.asof}`:"수집 전";
+  document.getElementById("dRadar").innerHTML=shown.length?shown.map(it=>{
+    const dl=it.datalab||{},sa=it.searchad||{},ev=(it.evidence||[])[0];
+    const prod=(it.products||[]).slice(0,2).map(p=>p.name).join(", ")||"상품 미매핑";
+    const cov=it.coverage?`담보 ${it.coverage}`:it.adjacent_coverage?`인접 담보 ${it.adjacent_coverage}`:"신규 담보 후보";
+    return `<div class="ri"><div class="t"><b>${esc(it.term)}</b><span class="rs ${rcls[it.status]||""}">${esc(it.status)}</span></div>
+      ${dl.series?sparkline(dl.series.map(p=>p.ratio)):""}
+      <small>${esc(prod)} · ${esc(cov)}</small>
+      <small>${it.channel==="검색"?`연관검색어 ${esc(it.kind||"")}`:`기사 ${fmt(it.articles_14d)}건/14일`}${dl.latest!=null?` · 지수 ${esc(dl.latest)}(기준 ${esc(dl.baseline)})`:""}${sa.volume?` · 월 ${fmt(sa.volume)}회`:""}</small>
+      ${ev?`<a href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener noreferrer">${esc(ev.t)} · ${esc(ev.src)}</a>`:""}</div>`;
+  }).join(""):'<div class="empty">급등·신규 이슈가 없습니다(관찰 후보는 매일 누적 중).</div>';
 }
 function show(id,sub){                                  // sub = 툴 내부 딥링크(#해시) 선택
   closeToolMenu();

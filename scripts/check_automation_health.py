@@ -29,6 +29,7 @@ KST = timezone(timedelta(hours=9))
 AUTOMATIONS = [
     ("뉴스 클리핑",     "data/clips/index.json", "updated", 2),   # news-clip: 하루 2회
     ("수요 신호",       "data/signals.json",     "asof",    2),   # signals: 매일
+    ("트렌드 레이더",   "data/trends/radar.json", "asof",   2),   # trend-radar: 매일
     ("실측 검색량",     "data/volume.json",      "asof",    9),   # searchad: 주간
     ("데이터랩 트렌드", "data/trends.json",      "asof",    35),  # trends: 월간
     ("SERP 캡쳐",       "serp/manifest.json",    "asof",    9),   # serp-capture: 주간

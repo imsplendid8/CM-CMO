@@ -9,6 +9,8 @@ Modooflow는 13개 보험상품의 SEO·키워드·뉴스·SERP·시즌·광고�
 ## 지금 먼저 볼 것 (2026-12)
 
 - **허브 개편(12/18)**: 홈이 도구 바로가기에서 데이터 기반 운영 대시보드로 바뀜. 공개 데이터 파일(volume-history·trends·signals·events/recommendations·briefing·serp/ad_analysis·seasonal)만 읽고 화면에서 집계한다. 메인 상품은 `data/products.json`의 `main`.
+- **업계 트렌드 레이더(12/19)**: `scripts/trend_radar.py` + `trend-radar.yml`(매일 07:05 KST). 출시·배타적사용권·신담보 **헤드라인**에서 담보 후보어 추출 + 검색광고 연관검색어(상품 13종 시드) 신규·급증 → 데이터랩 주간 지수로 확인(신규 부상/급등/상승) → 검색광고 검색량 → 상품·담보 매핑 → `data/trends/radar.json`. 대시보드 패널·`event_engine` '트렌드' 이벤트로 연결. 백테스트: 산후조리원 특약은 **10-27 실행이면 급등**(지수 100, 기준 1.9) — 정점(11-23)보다 4주 빠름(`tests/test_trend_radar.py`). 검색 채널은 웜업 7일 뒤(12/26~)부터 후보를 낸다. 텔레그램은 저장소 Variable `TREND_ALERT_SEND=1`로 옵트인(수신자 `TREND_TELEGRAM_CHAT_IDS` 또는 기본 브리프 수신자).
+- **담보 단위 시즌 매핑**: `data/adcopy/coverage-terms.json`의 `season_hints`(시즌·이슈 키워드→담보) + `coverage_terms.coverage_for()`. 이벤트 추천이 시즌에 맞는 담보를 고르고(장마→풍수재, 동파→급배수시설누수손해, 귀성→형사합의금, 결항→항공기지연비용) 추천에 `coverage` 필드를 남긴다. 트렌드 이슈는 정확히 일치하는 기존 담보만 쓰고, 없으면 '필요한 보장'으로 두고 '담보 미매핑'을 근거에 표시.
 
 ## 2026-10 기록
 
@@ -82,6 +84,7 @@ Modooflow는 13개 보험상품의 SEO·키워드·뉴스·SERP·시즌·광고�
 | `signals.yml` | 수요 신호 | 데이터 신선도에 포함 |
 | `news-clip.yml` | 뉴스 클리핑 | 데이터 신선도에 포함 |
 | `automation-status.yml` | 5종 상태 읽기 전용 점검 | 2026-08-19 수동 실행 성공, healthy 5/5 |
+| `trend-radar.yml` | 업계 트렌드 레이더(뉴스·검색광고 발견→데이터랩 확인) | 2026-12-19 추가 |
 | `event-reco.yml` | 이벤트 추천·상태 저널 재생성 | 2026-08-19 수동 실행 성공, main 갱신 |
 | `daily-brief.yml` | Telegram 브리프 | 최근 예약 실행 성공; 수동 발송 금지 |
 | `daily-email.yml` | 이메일 브리프 | 예약 실행 |

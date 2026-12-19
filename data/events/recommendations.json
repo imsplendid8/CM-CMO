@@ -1,11 +1,11 @@
 {
- "asof": "2026-12-18",
+ "asof": "2026-12-19",
  "counts": {
   "events": 41,
   "recommendations": 24,
   "suppressed_cooldown": 0,
   "unclassified": 235,
-  "transitions": 3
+  "transitions": 0
  },
  "events": [
   {
@@ -432,29 +432,10 @@
    "source": "seasonal"
   }
  ],
- "transitions": [
-  {
-   "event_id": "news-AXA손보-해외여행보험-항공편-결항-식중독까지-보장",
-   "from": "active",
-   "to": "lifted",
-   "kind": "lifted"
-  },
-  {
-   "event_id": "news-악사손보-연말-해외여행-항공-결항-현지-사고-미리-대비해야",
-   "from": "active",
-   "to": "lifted",
-   "kind": "lifted"
-  },
-  {
-   "event_id": "weather-대설",
-   "from": "active",
-   "to": "lifted",
-   "kind": "lifted"
-  }
- ],
+ "transitions": [],
  "recommendations": [
   {
-   "fingerprint": "d8ccbe65b9839d49",
+   "fingerprint": "e5f3433c9285c25b",
    "fact": [
     "시즌: 방학 치과 성수기 (1월, 2월, 7월, 8월)",
     "뉴스: '새해 달라지는 병원비⋯노인 임플란트 건강보험 적용·외래 300회 초과분 ' (kormedi.com 2026-12-18)",
@@ -468,17 +449,18 @@
    "event_state": "emerging",
    "transition": null,
    "title": "방학 치과 성수기 치아보험 미리 대비",
-   "description": "방학 치과 성수기 시기에 필요한 임플란트 보장(특약)을 치아보험으로 챙겨 두세요",
-   "content_subhead": "방학 치과 성수기 대비 임플란트 보장",
+   "description": "방학 치과 성수기 시기에 필요한 보존치료 보장(특약)을 치아보험으로 챙겨 두세요",
+   "content_subhead": "방학 치과 성수기 대비 보존치료 보장",
    "purpose": "대비 안내",
+   "coverage": "보존치료",
    "reason": "방학 치과 성수기(emerging) 시기의 치아보험 선제/대비 소구",
    "data_used": [
     "clips",
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -543,14 +525,15 @@
    "description": "신년 건강계획 시기에 필요한 입원비 보장(특약)을 유병자 간편보험으로 챙겨 두세요",
    "content_subhead": "신년 건강계획 대비 입원비 보장",
    "purpose": "대비 안내",
+   "coverage": "입원비",
    "reason": "신년 건강계획(emerging) 시기의 유병자 간편보험 선제/대비 소구",
    "data_used": [
     "clips",
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -615,14 +598,15 @@
    "description": "연말정산·보장 점검 시기에 필요한 입원비 보장(특약)을 미리 챙겨 두면 든든해요",
    "content_subhead": "연말정산·보장 점검 대비 입원비 보장",
    "purpose": "시즌 대응",
+   "coverage": "입원비",
    "reason": "연말정산·보장 점검(active) 시기의 유병자 간편보험 선제/대비 소구",
    "data_used": [
     "clips",
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -670,7 +654,7 @@
    "confidence": 0.8
   },
   {
-   "fingerprint": "c73a909a468acb24",
+   "fingerprint": "cd726ed61e0080f8",
    "fact": [
     "예정: 설 연휴 2027-02-15~2027-02-17",
     "뉴스: '삼성전자, 美 5위 주택 건설사 뚫었다…2029년까지 가전 독점 공급' (megaeconomy.co.kr 2026-12-16)",
@@ -684,9 +668,10 @@
    "event_state": "upcoming",
    "transition": null,
    "title": "설 연휴 운전자보험 미리 준비",
-   "description": "설 연휴 시기에 필요한 벌금 보장(특약)을 운전자보험으로 지금 바로 챙겨 두세요",
-   "content_subhead": "설 연휴 대비 벌금 보장",
+   "description": "설 연휴 시기에 필요한 형사합의금 보장(특약)을 운전자보험으로 미리 챙겨 두세요",
+   "content_subhead": "설 연휴 대비 형사합의금 보장",
    "purpose": "선제 예고",
+   "coverage": "형사합의금",
    "reason": "설 연휴(upcoming) 시기의 운전자보험 선제/대비 소구",
    "data_used": [
     "calendar",
@@ -760,6 +745,7 @@
    "description": "설 연휴 시기에 필요한 해외의료비 보장(특약)을 해외여행보험으로 챙겨 두세요",
    "content_subhead": "설 연휴 대비 해외의료비 보장",
    "purpose": "선제 예고",
+   "coverage": "해외의료비",
    "reason": "설 연휴(upcoming) 시기의 해외여행보험 선제/대비 소구",
    "data_used": [
     "calendar",
@@ -816,7 +802,7 @@
    "confidence": 0.64
   },
   {
-   "fingerprint": "cec48443e857b3e9",
+   "fingerprint": "5c8b64d0e364bb2c",
    "fact": [
     "시즌: 명절 장거리 운전 (2월, 9월, 10월)",
     "뉴스: '운전자보험 특약 개편 앞두고 비교 수요 증가… 플랜비보험, 보험사별 보장' (economist.co.kr 2026-12-16)",
@@ -830,17 +816,18 @@
    "event_state": "upcoming",
    "transition": null,
    "title": "명절 장거리 운전 운전자보험 미리 준비",
-   "description": "명절 장거리 운전 시기에 필요한 벌금 보장(특약)을 운전자보험으로 챙겨 두세요",
-   "content_subhead": "명절 장거리 운전 대비 벌금 보장",
+   "description": "명절 장거리 운전 시기에 필요한 형사합의금 보장(특약)을 챙겨 두면 든든해요",
+   "content_subhead": "명절 장거리 운전 대비 형사합의금 보장",
    "purpose": "선제 예고",
+   "coverage": "형사합의금",
    "reason": "명절 장거리 운전(upcoming) 시기의 운전자보험 선제/대비 소구",
    "data_used": [
     "clips",
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -904,12 +891,13 @@
    "description": "연말 건강검진 시즌 시기에 필요한 암진단비 보장(특약)을 암보험으로 챙겨 두세요",
    "content_subhead": "연말 건강검진 시즌 대비 암진단비 보장",
    "purpose": "시즌 대응",
+   "coverage": "암진단비",
    "reason": "연말 건강검진 시즌(active) 시기의 암보험 선제/대비 소구",
    "data_used": [
     "calendar",
     "volume"
    ],
-   "valid_from": "2026-12-18",
+   "valid_from": "2026-12-19",
    "valid_to": "2026-12-27",
    "avoid_phrases": [
     "끔찍",
@@ -975,12 +963,13 @@
    "description": "연말 건강검진 시즌 시기에 필요한 여성암진단비 보장(특약)을 챙겨 두면 든든해요",
    "content_subhead": "연말 건강검진 시즌 대비 여성암진단비 보장",
    "purpose": "시즌 대응",
+   "coverage": "여성암진단비",
    "reason": "연말 건강검진 시즌(active) 시기의 여성건강보험 선제/대비 소구",
    "data_used": [
     "calendar",
     "volume"
    ],
-   "valid_from": "2026-12-18",
+   "valid_from": "2026-12-19",
    "valid_to": "2026-12-27",
    "avoid_phrases": [
     "끔찍",
@@ -1030,7 +1019,7 @@
    "confidence": 0.5
   },
   {
-   "fingerprint": "d068750c9f45b68a",
+   "fingerprint": "491a5e4436d03214",
    "fact": [
     "예정: 연말 건강검진 시즌 2026-11-01~2026-12-20",
     "검색량: '미래에셋생명' 90,400회/월"
@@ -1043,15 +1032,16 @@
    "event_state": "active",
    "transition": null,
    "title": "연말 건강검진 시즌 치아보험 지금 대비",
-   "description": "연말 건강검진 시즌 시기에 필요한 임플란트 보장(특약)을 치아보험으로 챙겨 두세요",
-   "content_subhead": "연말 건강검진 시즌 대비 임플란트 보장",
+   "description": "연말 건강검진 시즌 시기에 필요한 스케일링 보장(특약)을 치아보험으로 챙겨 두세요",
+   "content_subhead": "연말 건강검진 시즌 대비 스케일링 보장",
    "purpose": "시즌 대응",
+   "coverage": "스케일링",
    "reason": "연말 건강검진 시즌(active) 시기의 치아보험 선제/대비 소구",
    "data_used": [
     "calendar",
     "volume"
    ],
-   "valid_from": "2026-12-18",
+   "valid_from": "2026-12-19",
    "valid_to": "2026-12-27",
    "avoid_phrases": [
     "끔찍",
@@ -1117,12 +1107,13 @@
    "description": "연말 건강검진 시즌 시기에 필요한 입원비 보장(특약)을 미리 챙겨 두면 든든해요",
    "content_subhead": "연말 건강검진 시즌 대비 입원비 보장",
    "purpose": "시즌 대응",
+   "coverage": "입원비",
    "reason": "연말 건강검진 시즌(active) 시기의 유병자 간편보험 선제/대비 소구",
    "data_used": [
     "calendar",
     "volume"
    ],
-   "valid_from": "2026-12-18",
+   "valid_from": "2026-12-19",
    "valid_to": "2026-12-27",
    "avoid_phrases": [
     "끔찍",
@@ -1188,12 +1179,13 @@
    "description": "신년 보험 점검 시기에 필요한 암진단비 보장(특약)을 암보험으로 챙겨 두세요",
    "content_subhead": "신년 보험 점검 대비 암진단비 보장",
    "purpose": "대비 안내",
+   "coverage": "암진단비",
    "reason": "신년 보험 점검(emerging) 시기의 암보험 선제/대비 소구",
    "data_used": [
     "calendar",
     "volume"
    ],
-   "valid_from": "2026-12-18",
+   "valid_from": "2026-12-19",
    "valid_to": "2027-02-07",
    "avoid_phrases": [
     "끔찍",
@@ -1259,12 +1251,13 @@
    "description": "신년 보험 점검 시기에 필요한 입원비 보장(특약)을 미리 챙겨 두면 든든해요",
    "content_subhead": "신년 보험 점검 대비 입원비 보장",
    "purpose": "대비 안내",
+   "coverage": "입원비",
    "reason": "신년 보험 점검(emerging) 시기의 유병자 간편보험 선제/대비 소구",
    "data_used": [
     "calendar",
     "volume"
    ],
-   "valid_from": "2026-12-18",
+   "valid_from": "2026-12-19",
    "valid_to": "2027-02-07",
    "avoid_phrases": [
     "끔찍",
@@ -1330,13 +1323,14 @@
    "description": "겨울 난방화재·동파 시기에 필요한 화재손해 보장(특약)을 챙겨 두면 든든해요",
    "content_subhead": "겨울 난방화재·동파 대비 화재손해 보장",
    "purpose": "시즌 대응",
+   "coverage": "화재손해",
    "reason": "겨울 난방화재·동파(active) 시기의 주택화재보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1384,7 +1378,7 @@
    "confidence": 0.5
   },
   {
-   "fingerprint": "e8b3fee719405ea4",
+   "fingerprint": "a6c3bc92aeb8d032",
    "fact": [
     "시즌: 겨울 스크린골프 (12월, 1월, 2월)",
     "검색량: '홀인원보험' 9,040회/월"
@@ -1397,16 +1391,17 @@
    "event_state": "active",
    "transition": null,
    "title": "겨울 스크린골프 골프보험 지금 대비",
-   "description": "겨울 스크린골프 시기에 필요한 홀인원비용 보장(특약)을 골프보험으로 챙겨 두세요",
-   "content_subhead": "겨울 스크린골프 대비 홀인원비용 보장",
+   "description": "겨울 스크린골프 시기에 필요한 스크린홀인원비용 보장(특약)을 챙겨 두면 든든해요",
+   "content_subhead": "겨울 스크린골프 대비 스크린홀인원비용 보장",
    "purpose": "시즌 대응",
+   "coverage": "스크린홀인원비용",
    "reason": "겨울 스크린골프(active) 시기의 골프보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1470,13 +1465,14 @@
    "description": "신년 건강계획 시기에 필요한 암진단비 보장(특약)을 암보험으로 미리 챙겨 두세요",
    "content_subhead": "신년 건강계획 대비 암진단비 보장",
    "purpose": "대비 안내",
+   "coverage": "암진단비",
    "reason": "신년 건강계획(emerging) 시기의 암보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1540,13 +1536,14 @@
    "description": "연말정산 소득공제 시기에 필요한 암진단비 보장(특약)을 암보험으로 챙겨 두세요",
    "content_subhead": "연말정산 소득공제 대비 암진단비 보장",
    "purpose": "시즌 대응",
+   "coverage": "암진단비",
    "reason": "연말정산 소득공제(active) 시기의 암보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1594,7 +1591,7 @@
    "confidence": 0.5
   },
   {
-   "fingerprint": "9ea7d186ff736031",
+   "fingerprint": "2b95e6a65a04da80",
    "fact": [
     "시즌: 겨울 빙판·눈길 (정확 기간 12-01~02-10)",
     "검색량: '운전자보험' 36,890회/월"
@@ -1607,16 +1604,17 @@
    "event_state": "active",
    "transition": null,
    "title": "겨울 빙판·눈길 운전자보험 지금 대비",
-   "description": "겨울 빙판·눈길 시기에 필요한 벌금 보장(특약)을 운전자보험으로 챙겨 두세요",
-   "content_subhead": "겨울 빙판·눈길 대비 벌금 보장",
+   "description": "겨울 빙판·눈길 시기에 필요한 형사합의금 보장(특약)을 운전자보험으로 챙겨 두세요",
+   "content_subhead": "겨울 빙판·눈길 대비 형사합의금 보장",
    "purpose": "시즌 대응",
+   "coverage": "형사합의금",
    "reason": "겨울 빙판·눈길(active) 시기의 운전자보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1680,13 +1678,14 @@
    "description": "연말 건강검진 시기에 필요한 여성암진단비 보장(특약)을 미리 챙겨 두면 든든해요",
    "content_subhead": "연말 건강검진 대비 여성암진단비 보장",
    "purpose": "시즌 대응",
+   "coverage": "여성암진단비",
    "reason": "연말 건강검진(active) 시기의 여성건강보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1734,7 +1733,7 @@
    "confidence": 0.5
   },
   {
-   "fingerprint": "7b0bcf5ce2bc7412",
+   "fingerprint": "d26c8105ab0e9337",
    "fact": [
     "시즌: 신년 가족계획 (1월)",
     "검색량: '태아보험' 24,130회/월"
@@ -1747,16 +1746,17 @@
    "event_state": "emerging",
    "transition": null,
    "title": "신년 가족계획 임신·출산(태아)보험 미리 대비",
-   "description": "신년 가족계획 시기에 필요한 선천이상 보장(특약)을 미리 챙겨 두면 든든해요",
-   "content_subhead": "신년 가족계획 대비 선천이상 보장",
+   "description": "신년 가족계획 시기에 필요한 임신출산질환 보장(특약)을 미리 챙겨 두면 든든해요",
+   "content_subhead": "신년 가족계획 대비 임신출산질환 보장",
    "purpose": "대비 안내",
+   "coverage": "임신출산질환",
    "reason": "신년 가족계획(emerging) 시기의 임신·출산(태아)보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1820,13 +1820,14 @@
    "description": "겨울·설 연휴 여행 시기에 필요한 해외의료비 보장(특약)을 챙겨 두면 든든해요",
    "content_subhead": "겨울·설 연휴 여행 대비 해외의료비 보장",
    "purpose": "대비 안내",
+   "coverage": "해외의료비",
    "reason": "겨울·설 연휴 여행(emerging) 시기의 해외여행보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1890,13 +1891,14 @@
    "description": "연말 행사·공연 시기에 필요한 행사배상책임 보장(특약)을 챙겨 두면 든든해요",
    "content_subhead": "연말 행사·공연 대비 행사배상책임 보장",
    "purpose": "시즌 대응",
+   "coverage": "행사배상책임",
    "reason": "연말 행사·공연(active) 시기의 행사배상책임보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -1960,13 +1962,14 @@
    "description": "가을 최성수기 시기에 필요한 홀인원비용 보장(특약)을 골프보험으로 챙겨 두세요",
    "content_subhead": "가을 최성수기 대비 홀인원비용 보장",
    "purpose": "마무리 안내",
+   "coverage": "홀인원비용",
    "reason": "가을 최성수기(cooling) 시기의 골프보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -2030,13 +2033,14 @@
    "description": "봄학기 유학·어학연수 출국 시기에 필요한 해외의료비 보장(특약)을 챙겨 두세요",
    "content_subhead": "봄학기 유학·어학연수 출국 대비 해외의료비 보장",
    "purpose": "선제 예고",
+   "coverage": "해외의료비",
    "reason": "봄학기 유학·어학연수 출국(upcoming) 시기의 해외장기체류보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",
@@ -2100,13 +2104,14 @@
    "description": "가을 골프 성수기 시기에 필요한 홀인원비용 보장(특약)을 챙겨 두면 든든해요",
    "content_subhead": "가을 골프 성수기 대비 홀인원비용 보장",
    "purpose": "마무리 안내",
+   "coverage": "홀인원비용",
    "reason": "가을 골프 성수기(cooling) 시기의 홀인원보험 선제/대비 소구",
    "data_used": [
     "seasonal",
     "volume"
    ],
-   "valid_from": "2026-12-18",
-   "valid_to": "2027-01-17",
+   "valid_from": "2026-12-19",
+   "valid_to": "2027-01-18",
    "avoid_phrases": [
     "끔찍",
     "참사",

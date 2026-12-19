@@ -108,3 +108,26 @@ def fit_sa(options, product_key, minimum=SA_TEXT_MIN, maximum=SA_TEXT_MAX, root=
         if len(slim) <= maximum:
             return slim
     return shortest[:maximum]
+
+
+def coverage_for(product_key, *texts, root=ROOT):
+    """시즌·이슈 텍스트에 맞는 담보명 — season_hints 매칭 수가 가장 많은 담보, 없으면 담보명 직접 언급, 없으면 ''.
+
+    예) hrmf + '장마·집중호우' → 풍수재, golf + '가을 골프 시즌' → 홀인원비용.
+    """
+    cfg = load(root)
+    hay = " ".join(str(t or "") for t in texts)
+    if not hay.strip():
+        return ""
+    best, best_n = "", 0
+    for term, hints in (cfg.get("season_hints", {}).get(product_key) or {}).items():
+        n = sum(1 for h in hints if h and h in hay)
+        if n > best_n:
+            best, best_n = term, n
+    if best:
+        return best
+    for term in sorted(cfg.get("terms", {}).get(product_key, []), key=len, reverse=True):
+        core = term.replace("손해", "").replace("비용", "")
+        if term in hay or (len(core) >= 2 and core in hay):
+            return term
+    return ""

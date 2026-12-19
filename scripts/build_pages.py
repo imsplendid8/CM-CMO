@@ -23,6 +23,7 @@ PUBLIC_DATA = (
     "data/adcopy/material-feedback-rules.json",
     "data/seo/site-observations.json",
     "data/events/recommendations.json",
+    "data/trends/radar.json",
     "data/seo/faq-opportunities.json",
     "data/adcopy/powercontent-title-opportunities.json",
     "data/adcopy/powercontent-history.json",

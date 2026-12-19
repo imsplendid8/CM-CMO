@@ -92,16 +92,16 @@ class TestAutomationHealth(unittest.TestCase):
 
     def test_stale_health_json_does_not_force_all_ok(self):
         # 오래된 automation_health.json(모두 정상 주장)이 있어도 무시되고,
-        # 실제 소스(일부 stale/missing) 기준으로 계산돼 '정상 5건'이 뜨지 않는다.
+        # 실제 소스(일부 stale/missing) 기준으로 계산돼 '정상 99건'이 뜨지 않는다.
         with tempfile.TemporaryDirectory() as tmp:
             make_repo(tmp, overrides={"data/signals.json": "2026-01-01"},
                       omit=("data/trends.json",))
             with open(os.path.join(tmp, "data", "automation_health.json"), "w", encoding="utf-8") as f:
-                json.dump({"summary": {"healthy": 5, "stale": 0, "missing": 0},
+                json.dump({"summary": {"healthy": 99, "stale": 0, "missing": 0},
                            "note": "오래된 요약(모두 정상)"}, f, ensure_ascii=False)
             h = cah.compute_health(NOW, base_dir=tmp)
             text = "\n".join(cah.format_lines(h))
-            self.assertNotIn("정상 5건", text)
+            self.assertNotIn("정상 99건", text)
             self.assertNotIn("5종 정상", text)
             self.assertLess(h["summary"]["healthy"], len(cah.AUTOMATIONS))
             self.assertGreaterEqual(h["summary"]["stale"] + h["summary"]["missing"], 1)
