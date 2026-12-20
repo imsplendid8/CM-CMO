@@ -276,6 +276,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-
 .radar .ri a{font-size:11px;color:var(--muted);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.radar .ri a:hover{color:var(--brand-600)}
 .rs{flex:0 0 auto;font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;background:var(--surface);color:var(--ink-2);border:1px solid var(--line-2)}
 .rs.hot{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.rs.new{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.rs.up{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}
+.heat{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.heat .hr{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start}
+.heat .hr>b{font-size:12px;font-weight:800;padding-top:4px}
+.hc{display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink-2);margin:0 5px 5px 0}
+.hc small{font-size:10px;font-weight:800}
+.hc.s0{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.hc.s1{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.hc.s2{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}.hc.s4{opacity:.75}
 .radar-note{font-size:10.5px;color:var(--muted);margin-top:8px}
 .tools-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .tools-mini button{display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 12.5px var(--sans);cursor:pointer;text-align:left}
@@ -525,7 +531,8 @@ function renderHome(){
     <div class="pboard" id="dBoard"></div>
     <div class="row2"><section class="panel"><h2>지금 할 일 <button class="more" data-tool="adcopy">소재 만들기 →</button></h2><ul class="todo" id="dTodo"><li><div class="skel" style="width:100%"></div></li></ul></section>
       <section class="panel"><h2>뉴스 하이라이트 <button class="more" data-tool="news">전체 →</button></h2><ul class="news" id="dNews"></ul></section></div>
-    <section class="panel" style="margin-bottom:12px"><h2>업계 트렌드 레이더 <span class="pill" id="dRadarAsof"></span></h2><div class="radar" id="dRadar"></div><div class="radar-note">출시·배타적사용권·신담보 헤드라인과 검색광고 연관검색어에서 발견 → 네이버 데이터랩 주간 지수로 확인. 담보·판매 여부는 상품자료로 확인.</div></section>
+    <section class="panel" style="margin-bottom:12px"><h2>업계 트렌드 레이더 <span class="pill" id="dRadarAsof"></span></h2><div class="radar" id="dRadar"></div><div class="radar-note" id="dRadarNote">출시·배타적사용권·신담보 헤드라인과 검색광고 연관검색어에서 발견 → 네이버 데이터랩 주간 지수로 확인. 담보·판매 여부는 상품자료로 확인.</div></section>
+    <section class="panel" style="margin-bottom:12px"><h2>담보별 수요 <span class="pill" id="dDemandAsof"></span></h2><div class="heat" id="dHeat"></div><div class="radar" id="dDemand"></div><div class="radar-note">네이버 데이터랩 일간 지수 · 최근 7일 vs 직전 4주. 작년 같은 시기에도 오른 상승은 '시즌 상승', 그 흐름을 넘어선 상승만 '예상 밖 급상승'. 키워드는 검색광고 연관검색어를 담보별로 정제(경쟁사·담당 외 상품 제외).</div></section>
     <div class="row3"><section class="panel"><h2>시즌·이벤트 레이더 <button class="more" data-tool="eventcal">캘린더 →</button></h2><div id="dSeason"></div></section>
       <section class="panel"><h2>경쟁 광고 변화 <button class="more" data-tool="serp">SERP →</button></h2><div class="comp" id="dComp"></div></section>
       <section class="panel"><h2>수요 신호</h2><div class="sigs" id="dSig"></div></section></div>
@@ -537,7 +544,7 @@ function renderHome(){
   loadDataHealth();
   loadDashboard();
 }
-const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json",radar:"data/trends/radar.json"};
+const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json",radar:"data/trends/radar.json",demand:"data/trends/coverage-demand.json",cmap:"data/keywords/coverage-map.json"};
 const dnorm=s=>String(s||"").replace(/\s/g,"").toLowerCase();
 const fmt=n=>Number(n||0).toLocaleString("ko-KR");
 const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"#";
@@ -659,6 +666,25 @@ function drawDashboard(D){
       <small>${it.channel==="검색"?`연관검색어 ${esc(it.kind||"")}`:`기사 ${fmt(it.articles_14d)}건/14일`}${dl.latest!=null?` · 지수 ${esc(dl.latest)}(기준 ${esc(dl.baseline)})`:""}${sa.volume?` · 월 ${fmt(sa.volume)}회`:""}</small>
       ${ev?`<a href="${esc(safeUrl(ev.url))}" target="_blank" rel="noopener noreferrer">${esc(ev.t)} · ${esc(ev.src)}</a>`:""}</div>`;
   }).join(""):'<div class="empty">급등·신규 이슈가 없습니다(관찰 후보는 매일 누적 중).</div>';
+
+  // ── 담보별 수요(메인 상품 히트 행 + 급상승 카드) ──
+  const dItems=(D.demand.items||[]),sIdx={"예상 밖 급상승":0,"시즌 상승":1,"상승":2,"평탄":3,"하락":4};
+  document.getElementById("dDemandAsof").textContent=D.demand.asof?`기준 ${D.demand.asof}`:"수집 전";
+  const pct2=v=>v==null?"":`${v>0?"+":""}${Math.round(v)}%`;
+  const heatKeys=[...main.map(p=>p.key),...Object.keys((D.cmap.products)||{}).filter(k=>!mainKeys.has(k))].filter(k=>dItems.some(i=>i.product===k)).slice(0,6);
+  document.getElementById("dHeat").innerHTML=heatKeys.map(k=>{
+    const rows=dItems.filter(i=>i.product===k&&i.tier==="담보").sort((a,b)=>(b.volume||0)-(a.volume||0));
+    const all=dItems.find(i=>i.product===k&&i.tier==="상품");
+    return `<div class="hr"><b>${esc(nameOf(k))}${all?` <small style="color:var(--muted);font-weight:700">${esc(pct2(all.change_pct))}</small>`:""}</b><div>${rows.map(i=>`<span class="hc ${i.low_volume||i.status==="검색 없음"?"s4":`s${sIdx[i.status]??3}`}" title="${esc(i.status)} · 기대 대비 ${esc(i.surprise??"-")}배 · 월 ${fmt(i.volume)}회 · ${esc((i.keywords||[]).slice(0,4).join(", "))}">${esc(i.coverage)} <small>${esc(i.low_volume||i.status==="검색 없음"?"표본 적음":pct2(i.change_pct))}</small></span>`).join("")||'<span class="kw">담보 묶음 없음</span>'}</div></div>`;
+  }).join("")||'<div class="empty">담보별 수요 데이터 수집 전입니다.</div>';
+  const hot0=dItems.filter(i=>!i.low_volume&&sIdx[i.status]<=2);
+  const hot=hot0.filter(i=>!(i.tier==="키워드"&&hot0.some(j=>j.tier==="담보"&&j.product===i.product&&j.coverage===i.coverage&&j.status===i.status))).slice(0,6);
+  const dcls={"예상 밖 급상승":"hot","시즌 상승":"new","상승":"up"};
+  document.getElementById("dDemand").innerHTML=hot.length?hot.map(i=>`<div class="ri"><div class="t"><b>${esc(i.tier==="키워드"?i.term:i.coverage)}</b><span class="rs ${dcls[i.status]||""}">${esc(i.status)}</span></div>
+      ${sparkline(i.weekly||[])}
+      <small>${esc(i.product_name)} · ${esc(i.tier==="키워드"?`키워드 · ${i.coverage}`:i.tier==="상품"?"상품 전체":"담보")}</small>
+      <small>최근 7일 ${esc(pct2(i.change_pct)||"신규")} · 작년 같은 시기 ${esc(pct2((i.season_factor-1)*100))} · 기대 대비 ${esc(i.surprise??"-")}배</small>
+      <small style="color:var(--muted)">${esc((i.keywords||[]).slice(0,4).join(" · "))}${i.volume?` · 월 ${fmt(i.volume)}회`:""}</small></div>`).join(""):'<div class="empty">상승 중인 담보가 없습니다.</div>';
 }
 function show(id,sub){                                  // sub = 툴 내부 딥링크(#해시) 선택
   closeToolMenu();

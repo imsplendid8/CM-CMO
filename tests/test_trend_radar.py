@@ -110,7 +110,7 @@ class TestMappingAndRun(unittest.TestCase):
         top, cov, adj = tr.map_products("산후조리원", arts, PRODUCTS)
         self.assertEqual(top[0]["key"], "woman")
         self.assertEqual(cov, "", "신규 담보는 기존 담보명으로 단정하지 않는다")
-        self.assertEqual(adj, "임신출산질환")
+        self.assertEqual(adj, "", "산후조리원은 임신출산질환 담보가 아니다 — 인접 담보로도 붙이지 않음")
 
     def test_known_coverage_term_maps_exactly(self):
         top, cov, _ = tr.map_products("풍수재", [{"t": "주택화재보험 풍수재 특약", "d": ""}], PRODUCTS)
