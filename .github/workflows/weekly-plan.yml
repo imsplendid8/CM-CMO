@@ -1,0 +1,65 @@
+name: Weekly Plan
+
+# 이번 주 소재 플랜(매주 월요일) — scripts/weekly_plan.py + scripts/review_weekly_plan.mjs
+#  · 담보별 수요(06:50)·경쟁 소구(월 06:35) 뒤에 우선순위 = 수요 × 경쟁 공백 × 시즌 × 자사 담보
+#  · 담보마다 키워드·소구 방향·SA 후보(42~45자·(특약))·파워콘텐츠 주제 → SA 후보 1차 자동 검수
+#  · 텔레그램 요약은 기본 발송, 저장소 Variable WEEKLY_PLAN_SEND=0 이면 끈다
+on:
+  schedule:
+    - cron: "15 22 * * 0"   # 매주 월요일 07:15 KST (UTC 일 22:15) — 경쟁 소구·담보별 수요 뒤, 오전 브리프(08:00) 전
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "텔레그램 실제 발송(true) / dry-run(false)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cm-cmo-data-writers   # 커밋 워크플로 공유 레인 → main 동시 push 직렬화
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+      - name: Build weekly plan + review SA candidates
+        run: |
+          git pull --rebase origin main   # 같은 레인 앞선 작업(경쟁 소구·담보별 수요)의 커밋을 반영
+          echo "## 📋 이번 주 소재 플랜 ($(TZ=Asia/Seoul date '+%F %H:%M') KST)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/weekly_plan.py | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/review_weekly_plan.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Telegram summary
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TREND_TELEGRAM_CHAT_IDS: ${{ secrets.TREND_TELEGRAM_CHAT_IDS }}
+          TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEEKLY_PLAN_SEND: ${{ github.event_name == 'workflow_dispatch' && (inputs.send && '1' || '0') || (vars.WEEKLY_PLAN_SEND || '1') }}
+        run: python3 scripts/weekly_plan.py --telegram
+      - name: Commit weekly plan
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/plans/weekly-plan.json
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "chore(plan): 이번 주 소재 플랜 $(date +%F)"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              echo "push 재시도 $i (main 갱신 감지)"; sleep $((i*5))
+              [ "$i" = 3 ] && { echo "::error::main push 실패 — 재시도 소진, 수동 확인 필요"; exit 1; }
+            done
+          fi

@@ -32,6 +32,7 @@ AUTOMATIONS = [
     ("트렌드 레이더",   "data/trends/radar.json", "asof",   2),   # trend-radar: 매일
     ("담보별 수요",     "data/trends/coverage-demand.json", "asof", 2),  # coverage-demand: 매일
     ("경쟁사 담보 소구", "data/trends/competitor-coverage.json", "generated", 5),  # competitor-coverage: 월·목
+    ("이번 주 소재 플랜", "data/plans/weekly-plan.json", "generated", 9),  # weekly-plan: 매주 월
     ("실측 검색량",     "data/volume.json",      "asof",    9),   # searchad: 주간
     ("데이터랩 트렌드", "data/trends.json",      "asof",    35),  # trends: 월간
     ("SERP 캡쳐",       "serp/manifest.json",    "asof",    9),   # serp-capture: 주간

@@ -284,6 +284,11 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-
 .hc em{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--surface);border:1px solid var(--line-2);color:var(--muted)}
 .hc em.gap{background:#e8f6ee;color:#17693b;border-color:#bfe5cd}.hc em.sat{background:#f1f1f4;color:#5b5b66}
 .radar .ri .cl{font-size:11px;line-height:1.55;color:var(--ink-2)}.radar .ri .cl b{font-weight:800;color:var(--ink)}
+.hc.p0{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.hc.p1{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.hc.p2{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}
+.plan .ri .sa{border-top:1px dashed var(--line-2);padding-top:6px;display:flex;flex-direction:column;gap:4px}
+.plan .ri .sa div{font-size:11.5px;line-height:1.5;color:var(--ink)}.plan .ri .sa i{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;margin-left:4px;background:var(--surface);border:1px solid var(--line-2);color:var(--muted)}
+.plan .ri .sa i.bad{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.plan .ri .sa i.ok{background:#e8f6ee;color:#17693b;border-color:#bfe5cd}
+.plan .fx{display:flex;gap:4px;flex-wrap:wrap}.plan .fx span{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2)}
 .hc.s0{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.hc.s1{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.hc.s2{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}.hc.s4{opacity:.75}
 .radar-note{font-size:10.5px;color:var(--muted);margin-top:8px}
 .tools-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
@@ -300,6 +305,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-
 </style>
 <link rel="stylesheet" href="shared/ui-polish.css">
 <script src="shared/ui-icons.js" defer></script>
+<script src="shared/zip-store.js"></script>
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("mf_theme")||"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}</script>
 </head>
 <body>
@@ -534,6 +540,7 @@ function renderHome(){
     <div class="pboard" id="dBoard"></div>
     <div class="row2"><section class="panel"><h2>지금 할 일 <button class="more" data-tool="adcopy">소재 만들기 →</button></h2><ul class="todo" id="dTodo"><li><div class="skel" style="width:100%"></div></li></ul></section>
       <section class="panel"><h2>뉴스 하이라이트 <button class="more" data-tool="news">전체 →</button></h2><ul class="news" id="dNews"></ul></section></div>
+    <section class="panel plan" style="margin-bottom:12px"><h2>이번 주 소재 플랜 <span class="pill" id="dPlanWeek"></span><button class="more" id="dPlanXlsx" type="button">엑셀 받기 ↓</button></h2><div class="heat" id="dPlanHeat"></div><div class="radar" id="dPlan"></div><div class="radar-note">우선순위 = 수요(담보별 수요·트렌드 레이더) × 경쟁 공백(경쟁 소구) × 시즌 적합 × 자사 담보, 메인 상품 가산. SA 후보는 설명 42~45자·담보명 뒤 (특약) 기준이며 자동 검수 결과는 심의 승인이 아닙니다 — 최신 상품자료·약관·준법감시인·손해보험협회 심의 후 집행. 검색량·입찰가는 광고 플랫폼에서 확정.</div></section>
     <section class="panel" style="margin-bottom:12px"><h2>업계 트렌드 레이더 <span class="pill" id="dRadarAsof"></span></h2><div class="radar" id="dRadar"></div><div class="radar-note" id="dRadarNote">출시·배타적사용권·신담보 헤드라인과 검색광고 연관검색어에서 발견 → 네이버 데이터랩 주간 지수로 확인. 담보·판매 여부는 상품자료로 확인.</div></section>
     <section class="panel" style="margin-bottom:12px"><h2>담보별 수요 <span class="pill" id="dDemandAsof"></span></h2><div class="heat" id="dHeat"></div><div class="radar" id="dDemand"></div><div class="radar-note">네이버 데이터랩 일간 지수 · 최근 7일 vs 직전 4주. 작년 같은 시기에도 오른 상승은 '시즌 상승', 그 흐름을 넘어선 상승만 '예상 밖 급상승'. 키워드는 검색광고 연관검색어를 담보별로 정제(경쟁사·담당 외 상품 제외).</div></section>
     <section class="panel" style="margin-bottom:12px"><h2>경쟁 소구 · 담보별 <span class="pill" id="dCovAsof"></span></h2><div class="radar" id="dCov"></div><div class="radar-note">월·목 네이버 PC·모바일 파워링크(상품 대표어 + 담보 상위 키워드)를 담보 사전으로 분류. 공백 = 검색 수요는 있는데 그 담보를 미는 경쟁사가 1곳 이하 · 포화 = 3곳 이상이 밀고 광고주 4곳 중 1곳 이상. 경쟁 문구는 판단 근거로만 쓰고 복제하지 않는다.</div></section>
@@ -548,7 +555,7 @@ function renderHome(){
   loadDataHealth();
   loadDashboard();
 }
-const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json",radar:"data/trends/radar.json",demand:"data/trends/coverage-demand.json",cmap:"data/keywords/coverage-map.json",comp:"data/trends/competitor-coverage.json"};
+const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json",radar:"data/trends/radar.json",demand:"data/trends/coverage-demand.json",cmap:"data/keywords/coverage-map.json",comp:"data/trends/competitor-coverage.json",plan:"data/plans/weekly-plan.json"};
 const dnorm=s=>String(s||"").replace(/\s/g,"").toLowerCase();
 const fmt=n=>Number(n||0).toLocaleString("ko-KR");
 const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"#";
@@ -712,6 +719,50 @@ function drawDashboard(D){
     }else lines.push('<small>주간 비교는 다음 수집부터</small>');
     return `<div class="ri"><div class="t"><b>${esc(p.name||nameOf(k))}</b><span class="rs">${esc(p.brands.length)}개 광고주</span></div>${lines.join("")}<small style="color:var(--muted)">PC ${esc(p.devices.pc)} · 모바일 ${esc(p.devices.mobile)}건 · ${esc((p.keywords||[]).slice(0,3).join(", "))}</small></div>`;
   }).join(""):'<div class="empty">경쟁 소구 데이터 수집 전입니다(월·목 자동 수집).</div>';
+
+  // ── 이번 주 소재 플랜(우선순위 히트맵 + 담보 카드 + 엑셀) ──
+  const PL=D.plan||{},plan=PL.plan||[];
+  document.getElementById("dPlanWeek").textContent=PL.week?`${PL.week} 주`:"생성 전";
+  const ptier=v=>v>=70?"p0":v>=55?"p1":v>=40?"p2":"s4";
+  const heatP=[...main.map(p=>p.key),...Object.keys(PL.heat||{}).filter(k=>!mainKeys.has(k))].filter(k=>(PL.heat||{})[k]).slice(0,7);
+  document.getElementById("dPlanHeat").innerHTML=heatP.map(k=>`<div class="hr"><b>${esc(nameOf(k))}</b><div>${PL.heat[k].slice(0,6).map(c=>`<span class="hc ${ptier(c.score)}" title="수요 ${esc(c.demand)} · 경쟁 ${esc(c.competition)}">${esc(c.coverage)} <small>${esc(c.score)}</small></span>`).join("")}</div></div>`).join("");
+  const rvTag=r=>!r?"":`<i class="${r.blocking||!r.spec_ok?"bad":r.status==="auto_clear"?"ok":""}">${esc(r.spec_ok?r.label:"규격 미달")} · ${esc(r.length)}자</i>`;
+  document.getElementById("dPlan").innerHTML=plan.length?plan.map(p=>{
+    const rv=(p.sa&&p.sa.review)||[],k=p.keywords||{},f=p.factors||{};
+    const rt=rv.find(r=>r.field==="title");
+    return `<div class="ri"><div class="t"><b>${esc(p.rank)}. ${esc(p.product_name)} · ${esc(p.coverage)}</b><span class="rs ${p.score>=70?"hot":p.score>=55?"new":"up"}">${esc(p.score)}점</span></div>
+      <div class="fx"><span>수요 ${esc(p.demand_note||p.demand_status)}</span><span>경쟁 ${esc(p.competition.state)}</span>${p.season?`<span>${esc(p.season)}</span>`:""}</div>
+      <small><b>키워드</b> ${esc([...(k.main||[]).slice(0,4),...(k.rising||[]).map(x=>x+"↑")].join(", "))}</small>
+      <small><b>소구</b> ${esc(p.angle)}</small>
+      <div class="sa"><div><b>${esc(p.sa.title)}</b>${rvTag(rt)}</div>${(p.sa.descriptions||[]).map((d,i)=>`<div>${esc(d)}${rvTag(rv.filter(r=>r.field==="description")[i])}</div>`).join("")}</div>
+      <small><b>파워콘텐츠</b> ${esc(p.powercontent.title)}</small></div>`;
+  }).join(""):'<div class="empty">이번 주 소재 플랜이 아직 없습니다(매주 월요일 자동 생성).</div>';
+  const xb=document.getElementById("dPlanXlsx");
+  if(xb){xb.disabled=!plan.length;xb.onclick=()=>downloadPlanXlsx(PL);}
+}
+// 이번 주 소재 플랜 → 엑셀(xlsx, 무압축 zip). 외부 라이브러리 없이 시트 XML을 직접 만든다.
+function downloadPlanXlsx(PL){
+  const Z=globalThis.ModooZipStore;if(!Z||!(PL.plan||[]).length)return;
+  const x=s=>String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[m])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
+  const head=["순위","상품","담보","점수","수요","경쟁","시즌","검색 의도","키워드","급상승","상황 키워드","소구 방향","SA 제목","제목 검수","설명 1","설명 1 검수","설명 2","설명 2 검수","파워콘텐츠 주제"];
+  const rv=r=>r?`${r.spec_ok?r.label:"규격 미달"} (${r.length}자${r.rules.length?" · "+r.rules.join(","):""})`:"";
+  const rows=PL.plan.map(p=>{const v=p.sa.review||[],ds=v.filter(r=>r.field==="description"),k=p.keywords||{};
+    return [p.rank,p.product_name,p.coverage,p.score,p.demand_note||p.demand_status,p.competition.state,p.season||"",p.intent,(k.main||[]).join(", "),(k.rising||[]).join(", "),(k.situations||[]).join(", "),p.angle,p.sa.title,rv(v.find(r=>r.field==="title")),p.sa.descriptions[0]||"",rv(ds[0]),p.sa.descriptions[1]||"",rv(ds[1]),p.powercontent.title];});
+  const col=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26);}return s;};
+  const cell=(v,r,c)=>typeof v==="number"?`<c r="${col(c)}${r}"><v>${v}</v></c>`:`<c r="${col(c)}${r}" t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`;
+  const data=[head,...rows,[],["자동 검수는 심의 승인이 아닙니다 — 최신 상품자료·약관·준법감시인·손해보험협회 심의 후 집행. 검색량·입찰가는 광고 플랫폼에서 확정."]];
+  const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${data.map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>cell(v,ri+1,ci)).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  const enc=t=>new TextEncoder().encode(t);
+  const files=[
+    {name:"[Content_Types].xml",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>')},
+    {name:"_rels/.rels",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')},
+    {name:"xl/workbook.xml",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="소재플랜" sheetId="1" r:id="rId1"/></sheets></workbook>')},
+    {name:"xl/_rels/workbook.xml.rels",data:enc('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>')},
+    {name:"xl/worksheets/sheet1.xml",data:enc(sheet)},
+  ];
+  const blob=new Blob([Z.zipStore(files)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`소재플랜_${PL.week||"이번주"}.xlsx`;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
 }
 function show(id,sub){                                  // sub = 툴 내부 딥링크(#해시) 선택
   closeToolMenu();
