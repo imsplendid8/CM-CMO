@@ -281,6 +281,9 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-
 .heat .hr>b{font-size:12px;font-weight:800;padding-top:4px}
 .hc{display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:700;padding:4px 8px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink-2);margin:0 5px 5px 0}
 .hc small{font-size:10px;font-weight:800}
+.hc em{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;background:var(--surface);border:1px solid var(--line-2);color:var(--muted)}
+.hc em.gap{background:#e8f6ee;color:#17693b;border-color:#bfe5cd}.hc em.sat{background:#f1f1f4;color:#5b5b66}
+.radar .ri .cl{font-size:11px;line-height:1.55;color:var(--ink-2)}.radar .ri .cl b{font-weight:800;color:var(--ink)}
 .hc.s0{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.hc.s1{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.hc.s2{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}.hc.s4{opacity:.75}
 .radar-note{font-size:10.5px;color:var(--muted);margin-top:8px}
 .tools-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
@@ -533,6 +536,7 @@ function renderHome(){
       <section class="panel"><h2>뉴스 하이라이트 <button class="more" data-tool="news">전체 →</button></h2><ul class="news" id="dNews"></ul></section></div>
     <section class="panel" style="margin-bottom:12px"><h2>업계 트렌드 레이더 <span class="pill" id="dRadarAsof"></span></h2><div class="radar" id="dRadar"></div><div class="radar-note" id="dRadarNote">출시·배타적사용권·신담보 헤드라인과 검색광고 연관검색어에서 발견 → 네이버 데이터랩 주간 지수로 확인. 담보·판매 여부는 상품자료로 확인.</div></section>
     <section class="panel" style="margin-bottom:12px"><h2>담보별 수요 <span class="pill" id="dDemandAsof"></span></h2><div class="heat" id="dHeat"></div><div class="radar" id="dDemand"></div><div class="radar-note">네이버 데이터랩 일간 지수 · 최근 7일 vs 직전 4주. 작년 같은 시기에도 오른 상승은 '시즌 상승', 그 흐름을 넘어선 상승만 '예상 밖 급상승'. 키워드는 검색광고 연관검색어를 담보별로 정제(경쟁사·담당 외 상품 제외).</div></section>
+    <section class="panel" style="margin-bottom:12px"><h2>경쟁 소구 · 담보별 <span class="pill" id="dCovAsof"></span></h2><div class="radar" id="dCov"></div><div class="radar-note">월·목 네이버 PC·모바일 파워링크(상품 대표어 + 담보 상위 키워드)를 담보 사전으로 분류. 공백 = 검색 수요는 있는데 그 담보를 미는 경쟁사가 1곳 이하 · 포화 = 3곳 이상이 밀고 광고주 4곳 중 1곳 이상. 경쟁 문구는 판단 근거로만 쓰고 복제하지 않는다.</div></section>
     <div class="row3"><section class="panel"><h2>시즌·이벤트 레이더 <button class="more" data-tool="eventcal">캘린더 →</button></h2><div id="dSeason"></div></section>
       <section class="panel"><h2>경쟁 광고 변화 <button class="more" data-tool="serp">SERP →</button></h2><div class="comp" id="dComp"></div></section>
       <section class="panel"><h2>수요 신호</h2><div class="sigs" id="dSig"></div></section></div>
@@ -544,7 +548,7 @@ function renderHome(){
   loadDataHealth();
   loadDashboard();
 }
-const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json",radar:"data/trends/radar.json",demand:"data/trends/coverage-demand.json",cmap:"data/keywords/coverage-map.json"};
+const DASH_FILES={products:"data/products.json",history:"data/volume-history.json",trends:"data/trends.json",signals:"data/signals.json",reco:"data/events/recommendations.json",brief:"data/briefing/latest.json",ads:"serp/ad_analysis.json",seasonal:"data/seasonal.json",radar:"data/trends/radar.json",demand:"data/trends/coverage-demand.json",cmap:"data/keywords/coverage-map.json",comp:"data/trends/competitor-coverage.json"};
 const dnorm=s=>String(s||"").replace(/\s/g,"").toLowerCase();
 const fmt=n=>Number(n||0).toLocaleString("ko-KR");
 const safeUrl=u=>/^https?:\/\//i.test(String(u||""))?String(u):"#";
@@ -672,10 +676,13 @@ function drawDashboard(D){
   document.getElementById("dDemandAsof").textContent=D.demand.asof?`기준 ${D.demand.asof}`:"수집 전";
   const pct2=v=>v==null?"":`${v>0?"+":""}${Math.round(v)}%`;
   const heatKeys=[...main.map(p=>p.key),...Object.keys((D.cmap.products)||{}).filter(k=>!mainKeys.has(k))].filter(k=>dItems.some(i=>i.product===k)).slice(0,6);
+  const CC=(D.comp&&D.comp.products)||{};
+  const compOf=(k,cov)=>((CC[k]||{}).coverages||[]).find(c=>c.coverage===cov);
+  const compTag=c=>!c||c.state==="수요 적음"?"":c.state==="공백"?'<em class="gap">공백</em>':`<em class="${c.state==="포화"?"sat":""}">${c.brands.length}사</em>`;
   document.getElementById("dHeat").innerHTML=heatKeys.map(k=>{
     const rows=dItems.filter(i=>i.product===k&&i.tier==="담보").sort((a,b)=>(b.volume||0)-(a.volume||0));
     const all=dItems.find(i=>i.product===k&&i.tier==="상품");
-    return `<div class="hr"><b>${esc(nameOf(k))}${all?` <small style="color:var(--muted);font-weight:700">${esc(pct2(all.change_pct))}</small>`:""}</b><div>${rows.map(i=>`<span class="hc ${i.low_volume||i.status==="검색 없음"?"s4":`s${sIdx[i.status]??3}`}" title="${esc(i.status)} · 기대 대비 ${esc(i.surprise??"-")}배 · 월 ${fmt(i.volume)}회 · ${esc((i.keywords||[]).slice(0,4).join(", "))}">${esc(i.coverage)} <small>${esc(i.low_volume||i.status==="검색 없음"?"표본 적음":pct2(i.change_pct))}</small></span>`).join("")||'<span class="kw">담보 묶음 없음</span>'}</div></div>`;
+    return `<div class="hr"><b>${esc(nameOf(k))}${all?` <small style="color:var(--muted);font-weight:700">${esc(pct2(all.change_pct))}</small>`:""}</b><div>${rows.map(i=>`<span class="hc ${i.low_volume||i.status==="검색 없음"?"s4":`s${sIdx[i.status]??3}`}" title="${esc(i.status)} · 기대 대비 ${esc(i.surprise??"-")}배 · 월 ${fmt(i.volume)}회 · ${esc((i.keywords||[]).slice(0,4).join(", "))}${compOf(k,i.coverage)?` · 경쟁 ${esc(compOf(k,i.coverage).state)}(${esc(compOf(k,i.coverage).brands.join(", ")||"언급 없음")})`:""}">${esc(i.coverage)} <small>${esc(i.low_volume||i.status==="검색 없음"?"표본 적음":pct2(i.change_pct))}</small>${compTag(compOf(k,i.coverage))}</span>`).join("")||'<span class="kw">담보 묶음 없음</span>'}</div></div>`;
   }).join("")||'<div class="empty">담보별 수요 데이터 수집 전입니다.</div>';
   const hot0=dItems.filter(i=>!i.low_volume&&sIdx[i.status]<=2);
   const hot=hot0.filter(i=>!(i.tier==="키워드"&&hot0.some(j=>j.tier==="담보"&&j.product===i.product&&j.coverage===i.coverage&&j.status===i.status))).slice(0,6);
@@ -685,6 +692,26 @@ function drawDashboard(D){
       <small>${esc(i.product_name)} · ${esc(i.tier==="키워드"?`키워드 · ${i.coverage}`:i.tier==="상품"?"상품 전체":"담보")}</small>
       <small>최근 7일 ${esc(pct2(i.change_pct)||"신규")} · 작년 같은 시기 ${esc(pct2((i.season_factor-1)*100))} · 기대 대비 ${esc(i.surprise??"-")}배</small>
       <small style="color:var(--muted)">${esc((i.keywords||[]).slice(0,4).join(" · "))}${i.volume?` · 월 ${fmt(i.volume)}회`:""}</small></div>`).join(""):'<div class="empty">상승 중인 담보가 없습니다.</div>';
+
+  // ── 경쟁 소구(담보별 공백·포화 + 주간 변화) ──
+  document.getElementById("dCovAsof").textContent=D.comp&&D.comp.asof?`수집 ${D.comp.asof}`:"수집 전";
+  const ccKeys=[...main.map(p=>p.key),...Object.keys(CC).filter(k=>!mainKeys.has(k))].filter(k=>CC[k]).slice(0,6);
+  const pairs=(xs,f)=>(xs||[]).slice(0,4).map(f).join(" · ");
+  document.getElementById("dCov").innerHTML=ccKeys.length?ccKeys.map(k=>{
+    const p=CC[k],ch=p.changes;
+    const gaps=(p.coverages||[]).filter(c=>c.state==="공백"),sat=(p.coverages||[]).filter(c=>c.state==="포화");
+    const lines=[];
+    if(gaps.length)lines.push(`<div class="cl"><b>공백</b> ${esc(gaps.map(c=>`${c.coverage}(월 ${fmt(c.volume)}회${c.brands.length?` · ${c.brands[0]}만`:""})`).join(", "))}</div>`);
+    if(sat.length)lines.push(`<div class="cl"><b>포화</b> ${esc(sat.map(c=>`${c.coverage} ${c.brands.length}사`).join(", "))}</div>`);
+    if(ch){
+      if(ch.new_appeals.length)lines.push(`<div class="cl"><b>새 소구</b> ${esc(pairs(ch.new_appeals,a=>`${a.brand}→${a.coverage}`))}</div>`);
+      if(ch.new_offers.length)lines.push(`<div class="cl"><b>새 프로모션</b> ${esc(pairs(ch.new_offers,a=>`${a.brand} ${a.text}`))}</div>`);
+      if(ch.dropped_appeals.length)lines.push(`<div class="cl"><b>빠진 소구</b> ${esc(pairs(ch.dropped_appeals,a=>`${a.brand}→${a.coverage}`))}</div>`);
+      if(ch.new_brands.length)lines.push(`<div class="cl"><b>신규 광고주</b> ${esc(ch.new_brands.slice(0,4).join(", "))}</div>`);
+      if(!ch.new_appeals.length&&!ch.new_offers.length&&!ch.dropped_appeals.length&&!ch.new_brands.length)lines.push(`<small>${esc(p.baseline)} 대비 소구 변화 없음</small>`);
+    }else lines.push('<small>주간 비교는 다음 수집부터</small>');
+    return `<div class="ri"><div class="t"><b>${esc(p.name||nameOf(k))}</b><span class="rs">${esc(p.brands.length)}개 광고주</span></div>${lines.join("")}<small style="color:var(--muted)">PC ${esc(p.devices.pc)} · 모바일 ${esc(p.devices.mobile)}건 · ${esc((p.keywords||[]).slice(0,3).join(", "))}</small></div>`;
+  }).join(""):'<div class="empty">경쟁 소구 데이터 수집 전입니다(월·목 자동 수집).</div>';
 }
 function show(id,sub){                                  // sub = 툴 내부 딥링크(#해시) 선택
   closeToolMenu();

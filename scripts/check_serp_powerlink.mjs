@@ -38,7 +38,15 @@ try {
   assert.equal(raw[0].raw, true, "도메인이 붙은 마크업은 원문 줄 폴백");
   assert.ok(raw[0].lines.includes("가상생명 · virtual-life.co.kr 광고"));
 
-  console.log(`✔ 파워링크 추출기: 구조화 ${ads.length}건 · 원문 폴백 ${raw[0].lines.length}줄`);
+  await page.goto(fixture("naver_powerlink_mobile.html"));
+  const mobile = await extractPowerLinks(page);
+  assert.equal(mobile.length, 2, "모바일: 머리글 없이 adcr 링크 목록에서 광고 2건");
+  assert.deepEqual(mobile.map(a => a.domain), ["m.example-ins.co.kr", "m.sample-fire.com"]);
+  assert.equal(mobile[0].title, "가상다이렉트 공식 운전자보험");
+  assert.match(mobile[1].desc, /교통사고처리지원금/);
+  assert.ok(!mobile.some(a => a.domain === "blog.example.com"), "모바일 자연 검색결과는 광고가 아님");
+
+  console.log(`✔ 파워링크 추출기: 구조화 ${ads.length}건 · 원문 폴백 ${raw[0].lines.length}줄 · 모바일 ${mobile.length}건`);
 } finally {
   await browser.close();
 }

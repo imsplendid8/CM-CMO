@@ -25,6 +25,7 @@ PUBLIC_DATA = (
     "data/events/recommendations.json",
     "data/trends/radar.json",
     "data/trends/coverage-demand.json",
+    "data/trends/competitor-coverage.json",
     "data/keywords/coverage-map.json",
     "data/seo/faq-opportunities.json",
     "data/adcopy/powercontent-title-opportunities.json",

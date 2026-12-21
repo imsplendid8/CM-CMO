@@ -16,8 +16,16 @@ export async function extractPowerLinks(page) {
     const isAd=el=>/(^|\s)광고(\s|$)/.test(clean(el.innerText))||Boolean(el.querySelector('a[href*="adcr.naver"],a[href*="ader.naver"]'));
     // 파워링크 영역 머리글("○○ 관련 광고") — 상단·하단 영역 모두. '보험관련 광고이 정보가…' 같은 다른 박스는 제외
     const heads=[...root.querySelectorAll("h2,h3,strong,span,div")].filter(el=>{const t=clean(el.innerText);return t.length<=40&&/관련\s*광고(\s|$)/.test(t)});
-    if(!heads.length)return [];
     const sections=[];
+    if(!heads.length){
+      // 모바일 SERP(m.search.naver.com)는 '관련 광고' 머리글 없이 광고 클릭 링크(adcr/ader)가 든 목록으로 노출된다.
+      for(const a of root.querySelectorAll('a[href*="adcr.naver"],a[href*="ader.naver"]')){
+        const list=a.closest("ul,ol");
+        if(!list||!domainLeaves(list).length||sections.some(x=>x.contains(list)||list.contains(x)))continue;
+        sections.push(list);
+      }
+      if(!sections.length)return [];
+    }
     for(const head of heads){
       let section=head;
       // 머리글에서 가장 가까운, 광고 도메인을 품은 조상 = 영역(광고 1건뿐인 하단 영역도 잡힌다)
@@ -26,7 +34,7 @@ export async function extractPowerLinks(page) {
       if(sections.some(x=>x.contains(section)||section.contains(x)))continue;
       sections.push(section);
     }
-    if(!sections.length){
+    if(!sections.length&&heads.length){
       // 도메인이 광고주명과 한 텍스트에 붙어 있는 마크업 — 영역 원문 줄을 넘기고 Python 쪽에서 광고별로 나눈다.
       let box=heads[0];
       while(box.parentElement&&box.parentElement!==root&&clean(box.innerText).length<300)box=box.parentElement;
