@@ -10,7 +10,7 @@
 - 이 샌드박스는 외부망 차단 → 실행은 GitHub Actions(news-clip.yml). 로컬 미리보기는 --sample.
 - 공개 뉴스 헤드라인·링크만 저장(데이터 거버넌스).
 """
-import os, sys, json, re, datetime, urllib.parse, urllib.request
+import os, sys, json, re, time, datetime, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 try:
@@ -32,7 +32,8 @@ KEEP_DAYS = 30   # 아카이브 보관 기간 — 최신 30일치만 유지(이�
 def load_cats():
     p = json.load(open(os.path.join(ROOT, "data", "products.json"), encoding="utf-8"))
     items = p if isinstance(p, list) else p.get("products", [])
-    cats = [{"key": x["key"], "name": x["name"], "q": x.get("newsQuery") or x.get("serpKw") or x["name"]} for x in items]
+    cats = [{"key": x["key"], "name": x["name"], "q": x.get("newsQuery") or x.get("serpKw") or x["name"],
+             "special": x.get("special") or []} for x in items]
     cats += [
         {"key": "ind_biz", "name": "손보업계 전반", "q": "손해보험"},
         {"key": "ind_samsung", "name": "삼성화재", "q": "삼성화재"},
@@ -43,16 +44,85 @@ def load_cats():
     ]
     return cats
 
-def strip(s): return re.sub(r"<[^>]*>", "", str(s or "")).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&#39;", "'").strip()
+# ── 관련도 필터 ──
+# 네이버 뉴스 검색은 질의어를 느슨하게 맞춰('골프보험' → 골프코스 칼럼·무역 기사) 노이즈가 많다.
+# 제목·설명문에 카테고리 단어가 있고(상품은 보험 맥락 단어도 함께) 있어야 남긴다.
+FETCH = 40          # 필터 전에 넉넉히 받고
+KEEP = 10           # 걸러낸 뒤 카테고리당 이만큼만 저장
+INSURANCE_CTX = re.compile(r"보험|보장|특약|손보|보상|배상|청구|가입|담보|보험료|손해율")
+CAT_TERMS = {
+    "home": ["한화손해보험", "한화손보", "한화 손보"],
+    "autoins": ["자동차보험", "자동차 보험", "차보험", "車보험"],
+    "ind_biz": ["손해보험", "손보", "보험업계", "보험사"],
+    "ind_samsung": ["삼성화재"],
+    "ind_db": ["DB손해보험", "DB손보"],
+    "ind_hyundai": ["현대해상"],
+    "ind_kb": ["KB손해보험", "KB손보"],
+    "ind_meritz": ["메리츠화재", "메리츠"],
+}
+
+
+def relevance_terms(cat):
+    """카테고리별 관련 단어 — 상품은 키워드 규칙(include)·담보명·상품 특징어, 업계·경쟁사는 회사명."""
+    key = cat["key"]
+    if key in CAT_TERMS:
+        return CAT_TERMS[key]
+    terms = [cat["name"], *cat["q"].split()]
+    try:
+        rules = json.load(open(os.path.join(ROOT, "data", "keywords", "coverage-keyword-rules.json"), encoding="utf-8"))
+        terms += rules.get("products", {}).get(key, {}).get("include", [])
+    except (OSError, ValueError):
+        pass
+    try:
+        cov = json.load(open(os.path.join(ROOT, "data", "adcopy", "coverage-terms.json"), encoding="utf-8"))
+        terms += cov.get("terms", {}).get(key, [])
+    except (OSError, ValueError):
+        pass
+    terms += cat.get("special") or []
+    return list(dict.fromkeys(t for t in terms if t and len(t.replace(" ", "")) >= 2))
+
+
+def is_relevant(item, cat, terms=None):
+    terms = terms if terms is not None else relevance_terms(cat)
+    title, gist = item.get("t", ""), item.get("gist", "")
+    flat = lambda s: s.replace(" ", "")
+    hay = flat(title + " " + gist)
+    hit_title = any(flat(t) in flat(title) for t in terms)
+    hit_any = hit_title or any(flat(t) in hay for t in terms)
+    if not hit_any:
+        return False
+    if cat["key"].startswith("ind_") or cat["key"] in CAT_TERMS:
+        # 회사·업계 카테고리: 제목에 회사명이 있거나, 설명문에 있고 제목이 보험 기사일 때
+        return hit_title or bool(INSURANCE_CTX.search(title))
+    # 상품: 상품·담보 단어가 제목·설명문에 있고, 제목 자체가 보험 기사여야 한다
+    # (설명문만 보면 '자선 골프대회 … 건강보험 급여' 같은 제약 기사도 통과했다)
+    return bool(INSURANCE_CTX.search(title))
+
+
+def filter_items(items, cat, keep=KEEP):
+    terms = relevance_terms(cat)
+    kept = [it for it in items if is_relevant(it, cat, terms)]
+    return kept[:keep], len(items) - len(kept)
+
+
+def strip(s):
+    return re.sub(r"<[^>]*>", "", str(s or "")).replace("&quot;", '"').replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&#39;", "'").strip()
 def host(u):
     try: return urllib.parse.urlparse(u).hostname.replace("www.", "")
     except Exception: return ""
 
-def naver_news(q, display=10):
+def naver_news(q, display=FETCH, attempts=3):
     url = "https://openapi.naver.com/v1/search/news.json?" + urllib.parse.urlencode({"query": q, "display": display, "sort": "date"})
     req = urllib.request.Request(url, headers={"X-Naver-Client-Id": ID, "X-Naver-Client-Secret": SECRET})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        d = json.loads(r.read().decode("utf-8"))
+    for attempt in range(attempts):     # 초당 호출 한도(429)·일시 오류는 잠시 쉬고 다시
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                d = json.loads(r.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503) or attempt == attempts - 1:
+                raise
+            time.sleep(1.5 * (attempt + 1))
     out = []
     for it in d.get("items", []):
         u = it.get("link") or it.get("originallink")
@@ -81,13 +151,14 @@ def main():
         src = "sample"
     else:
         src = "naver"
-        with ThreadPoolExecutor(max_workers=6) as executor:
+        with ThreadPoolExecutor(max_workers=3) as executor:   # 6개 동시 호출은 초당 한도에 걸려 카테고리가 통째로 비었다
             futures = {executor.submit(naver_news, c["q"]): c for c in cats}
             for future in as_completed(futures):
                 c = futures[future]
                 try:
-                    items = future.result()
-                    if items: clip_cats[c["key"]] = {"name": c["name"], "q": c["q"], "items": items}
+                    raw = future.result()
+                    items, dropped = filter_items(raw, c)
+                    clip_cats[c["key"]] = {"name": c["name"], "q": c["q"], "items": items, "filtered": dropped}
                 except Exception as e:
                     clip_cats[c["key"]] = {"name": c["name"], "q": c["q"], "items": [], "error": str(e)[:100]}
 
@@ -97,12 +168,21 @@ def main():
     try: prev = json.load(open(fpath, encoding="utf-8"))
     except Exception: pass
     merged = prev.get("categories", {})
+    by_key = {c["key"]: c for c in cats}
     for k, v in clip_cats.items():
         base = merged.get(k, {"name": v["name"], "q": v["q"], "items": []})
+        if v.get("error"):
+            base["error"] = v["error"]          # 실패를 조용히 빈 카테고리로 남기지 않는다
+            print(f"  ⚠ {v['name']} 수집 실패: {v['error']}")
+        else:
+            base.pop("error", None)
+        base["filtered"] = base.get("filtered", 0) + v.get("filtered", 0)
         seen = {it["url"] for it in base["items"]}
         for it in v["items"]:
             if it["url"] not in seen: base["items"].append(it); seen.add(it["url"])
         base["items"].sort(key=lambda x: x.get("date", ""), reverse=True)
+        if k in by_key and src == "naver":       # 오전 실행분(필터 도입 전)까지 같은 기준으로 정리
+            base["items"] = [it for it in base["items"] if is_relevant(it, by_key[k])][:KEEP * 2]
         base["name"], base["q"] = v["name"], v["q"]
         merged[k] = base
 

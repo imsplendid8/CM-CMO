@@ -29,8 +29,10 @@ from datetime import date, datetime, timedelta, timezone
 
 try:
     import coverage_terms
+    import coverage_demand
 except ModuleNotFoundError:  # python -m scripts.event_engine
     from scripts import coverage_terms
+    from scripts import coverage_demand
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATERIAL_EXCLUDED_PRODUCTS = {"home"}
@@ -306,6 +308,43 @@ def _weather_kind(event_id):
 
 
 # ── 근거(확인된 사실) ─────────────────────────────────
+_RULES = {}
+
+
+def _keyword_rules():
+    if "v" not in _RULES:
+        try:
+            _RULES["v"] = coverage_demand.load_rules()
+        except (OSError, ValueError):
+            _RULES["v"] = {}
+    return _RULES["v"]
+
+
+def volume_evidence(bundle, ev, product_key):
+    """검색량 근거 키워드 — 경쟁사 브랜드·담당 외 상품 키워드(미래에셋생명 등)는 빼고,
+    이벤트 담보 키워드를 우선한다. 반환 (키워드, 월 검색량) 또는 None."""
+    vol = bundle.get("volume", {}).get(product_key, {}).get("keywords", {})
+    if not vol:
+        return None
+    rules = _keyword_rules()
+    total = {k: (v.get("pc", 0) or 0) + (v.get("mobile", 0) or 0) for k, v in vol.items() if isinstance(v, dict)}
+    if product_key in (rules.get("products") or {}):
+        ok = {k: n for k, n in total.items() if coverage_demand.relevant(product_key, k, rules)}
+    else:   # 규칙이 없는 상품(자동차·홈)은 경쟁사 브랜드만 거른다
+        brands = [coverage_demand._nospace(w) for w in rules.get("common_exclude", [])]
+        ok = {k: n for k, n in total.items() if not any(b and b in coverage_demand._nospace(k) for b in brands)}
+    if not ok:
+        return None
+    ins = {k: n for k, n in ok.items() if coverage_demand.INSURANCE_RE.search(k)}
+    ok = ins or ok                      # '화재' 같은 일반어보다 보험 검색어를 근거로
+    rider = _rider(ev, product_key)
+    if rider:
+        own = {k: n for k, n in ok.items() if coverage_demand.coverage_of(product_key, k, rules) == rider}
+        if own:
+            ok = own
+    return max(ok.items(), key=lambda kv: (kv[1], kv[0]))
+
+
 def gather_facts(ev, product_key, bundle):
     facts, used = [], []
     # 예정/계절
@@ -344,10 +383,9 @@ def gather_facts(ev, product_key, bundle):
             used.append("clips")
             break
     # 검색량
-    vol = bundle.get("volume", {}).get(product_key, {}).get("keywords", {})
-    if vol:
-        top = max(vol.items(), key=lambda kv: (kv[1].get("pc", 0) + kv[1].get("mobile", 0)))
-        facts.append(f"검색량: '{top[0]}' {top[1].get('pc',0)+top[1].get('mobile',0):,}회/월")
+    top = volume_evidence(bundle, ev, product_key)
+    if top:
+        facts.append(f"검색량: '{top[0]}' {top[1]:,}회/월")
         used.append("volume")
     return facts, sorted(set(used))
 

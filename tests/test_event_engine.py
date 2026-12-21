@@ -422,3 +422,27 @@ class TestCopyQuality(unittest.TestCase):
             _, desc, _ = ee._copy(ev_urgent, ee._pname(bundle, products[0]), "active", products[0])
             self.assertTrue(42 <= len(desc) <= 45, desc)
         self.assertGreater(checked, 0)
+
+
+class TestVolumeEvidence(unittest.TestCase):
+    """검색량 근거는 경쟁사 브랜드·일반어가 아니라 이벤트 담보의 보험 키워드여야 한다(가상 수치)."""
+    BUNDLE = {"volume": {
+        "dntl": {"keywords": {"미래에셋생명": {"pc": 30000, "mobile": 60000}, "라이나치아보험": {"pc": 5000, "mobile": 20000},
+                              "치아보험": {"pc": 5000, "mobile": 19000}, "충치치료비용": {"pc": 900, "mobile": 8000},
+                              "임플란트보험": {"pc": 500, "mobile": 1500}}},
+        "hrmf": {"keywords": {"화재": {"pc": 9000, "mobile": 30000}, "화재보험": {"pc": 4000, "mobile": 10000}}},
+        "autoins": {"keywords": {"삼성화재자동차보험": {"pc": 9000, "mobile": 9000}, "자동차보험": {"pc": 3000, "mobile": 5000}}},
+    }}
+
+    def test_excludes_competitor_brand_and_prefers_event_coverage(self):
+        ev = {"name": "방학 치과 성수기", "type": "계절", "keywords": ["치과"]}
+        self.assertEqual(ee._rider(ev, "dntl"), "보존치료")
+        self.assertEqual(ee.volume_evidence(self.BUNDLE, ev, "dntl"), ("충치치료비용", 8900))
+
+    def test_prefers_insurance_keyword_over_generic_word(self):
+        ev = {"name": "겨울 난방화재·동파", "type": "계절", "keywords": ["동파"]}
+        self.assertEqual(ee.volume_evidence(self.BUNDLE, ev, "hrmf")[0], "화재보험")
+
+    def test_products_without_rules_still_drop_brands(self):
+        self.assertEqual(ee.volume_evidence(self.BUNDLE, {"name": "겨울", "type": "계절"}, "autoins"), ("자동차보험", 8000))
+        self.assertIsNone(ee.volume_evidence(self.BUNDLE, {"name": "x", "type": "계절"}, "golf"))
