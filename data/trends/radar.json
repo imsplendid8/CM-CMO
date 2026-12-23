@@ -1,10 +1,101 @@
 {
  "_comment": "업계 트렌드 레이더(scripts/trend_radar.py) — 공개 뉴스·네이버 데이터랩·검색광고 집계. status: 신규 부상/급등/상승/평탄/검색 없음(데이터랩 확인), 관찰(뉴스만). 담보·판매 여부는 상품자료로 확인.",
- "asof": "2026-12-22",
- "articles": 1765,
+ "asof": "2026-12-23",
+ "articles": 1773,
  "queries": 23,
- "search_tracked": 1966,
+ "search_tracked": 1992,
  "items": [
+  {
+   "term": "실손보험료인상",
+   "channel": "검색",
+   "query_kws": [
+    "실손보험료인상"
+   ],
+   "score": 15.2,
+   "kind": "검색 급증",
+   "articles_14d": 0,
+   "sources": 0,
+   "triggers": 0,
+   "first_seen": "2026-12-19",
+   "known": false,
+   "growth": 2.31,
+   "seed_product": "chronic",
+   "searchad_now": 600,
+   "searchad_prev": 260,
+   "evidence": [],
+   "status": "급등",
+   "datalab": {
+    "status": "급등",
+    "latest": 100.0,
+    "baseline": 8.1,
+    "series": [
+     {
+      "week": "2026-10-05",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-10-12",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-10-19",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-10-26",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-02",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-09",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-16",
+      "ratio": 12.4
+     },
+     {
+      "week": "2026-11-23",
+      "ratio": 13.4
+     },
+     {
+      "week": "2026-11-30",
+      "ratio": 9.6
+     },
+     {
+      "week": "2026-12-07",
+      "ratio": 29.2
+     },
+     {
+      "week": "2026-12-14",
+      "ratio": 97.1
+     },
+     {
+      "week": "2026-12-21",
+      "ratio": 100.0
+     }
+    ]
+   },
+   "searchad": {
+    "keyword": "실손보험료인상",
+    "volume": 600,
+    "prev": 260,
+    "related": []
+   },
+   "products": [
+    {
+     "key": "chronic",
+     "name": "유병자 간편보험",
+     "score": 3
+    }
+   ],
+   "coverage": "",
+   "adjacent_coverage": "",
+   "related": []
+  },
   {
    "term": "신장",
    "channel": "뉴스",
@@ -87,17 +178,17 @@
      },
      {
       "week": "2026-12-21",
-      "ratio": 0.0
+      "ratio": 28.9
      }
     ]
    },
    "searchad": {
     "keyword": "신장보험",
-    "volume": 150,
+    "volume": 160,
     "related": [
      {
       "kw": "신장보험",
-      "vol": 150
+      "vol": 160
      },
      {
       "kw": "신장질환보험",
@@ -114,6 +205,38 @@
    ]
   },
   {
+   "term": "장기질환",
+   "channel": "뉴스",
+   "query_kws": [
+    "장기질환 보험",
+    "장기질환보험",
+    "장기질환 특약",
+    "장기질환 보장"
+   ],
+   "score": 10.0,
+   "articles_14d": 1,
+   "sources": 1,
+   "triggers": 1,
+   "first_seen": "2026-12-03",
+   "known": false,
+   "growth": 0.75,
+   "evidence": [
+    {
+     "t": "만성 장기질환 보장 경쟁력 입증…삼성화재, 신규 담보 2종 배타적사용...",
+     "src": "thefairnews.co.kr",
+     "date": "2026-12-21",
+     "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98274"
+    }
+   ],
+   "status": "관찰",
+   "datalab": null,
+   "searchad": null,
+   "products": [],
+   "coverage": "",
+   "adjacent_coverage": "",
+   "related": []
+  },
+  {
    "term": "반복치료",
    "channel": "뉴스",
    "query_kws": [
@@ -122,7 +245,7 @@
     "반복치료 특약",
     "반복치료 보장"
    ],
-   "score": 9.7,
+   "score": 5.7,
    "articles_14d": 1,
    "sources": 1,
    "triggers": 1,
@@ -245,6 +368,92 @@
      "score": 3
     }
    ],
+   "coverage": "",
+   "adjacent_coverage": "",
+   "related": []
+  },
+  {
+   "term": "의료비",
+   "channel": "뉴스",
+   "query_kws": [
+    "의료비 보험",
+    "의료비보험",
+    "의료비 특약",
+    "의료비 보장"
+   ],
+   "score": 10.5,
+   "articles_14d": 1,
+   "sources": 1,
+   "triggers": 1,
+   "first_seen": "2026-12-22",
+   "known": false,
+   "growth": 1.0,
+   "evidence": [
+    {
+     "t": "내년 공무원 단체실손도 5세대로⋯12만명 의료비 보장 달라진다",
+     "src": "etoday.co.kr",
+     "date": "2026-12-22",
+     "url": "https://www.etoday.co.kr/news/view/2664099"
+    }
+   ],
+   "status": "평탄",
+   "datalab": {
+    "status": "평탄",
+    "latest": 0.0,
+    "baseline": 0.0,
+    "series": [
+     {
+      "week": "2026-10-05",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-10-12",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-10-19",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-10-26",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-02",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-09",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-16",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-23",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-11-30",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-12-07",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-12-14",
+      "ratio": 0.0
+     },
+     {
+      "week": "2026-12-21",
+      "ratio": 0.0
+     }
+    ]
+   },
+   "searchad": null,
+   "products": [],
    "coverage": "",
    "adjacent_coverage": "",
    "related": []
@@ -621,92 +830,6 @@
      "src": "sisacast.kr",
      "date": "2026-12-21",
      "url": "http://www.sisacast.kr/news/articleView.html?idxno=103467"
-    }
-   ],
-   "status": "검색 없음",
-   "datalab": {
-    "status": "검색 없음",
-    "latest": 0,
-    "baseline": 0,
-    "series": [
-     {
-      "week": "2026-10-05",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-10-12",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-10-19",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-10-26",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-11-02",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-11-09",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-11-16",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-11-23",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-11-30",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-12-07",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-12-14",
-      "ratio": 0.0
-     },
-     {
-      "week": "2026-12-21",
-      "ratio": 0.0
-     }
-    ]
-   },
-   "searchad": null,
-   "products": [],
-   "coverage": "",
-   "adjacent_coverage": "",
-   "related": []
-  },
-  {
-   "term": "장기질환",
-   "channel": "뉴스",
-   "query_kws": [
-    "장기질환 보험",
-    "장기질환보험",
-    "장기질환 특약",
-    "장기질환 보장"
-   ],
-   "score": 10.0,
-   "articles_14d": 1,
-   "sources": 1,
-   "triggers": 1,
-   "first_seen": "2026-12-03",
-   "known": false,
-   "growth": 0.75,
-   "evidence": [
-    {
-     "t": "만성 장기질환 보장 경쟁력 입증…삼성화재, 신규 담보 2종 배타적사용...",
-     "src": "thefairnews.co.kr",
-     "date": "2026-12-21",
-     "url": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98274"
     }
    ],
    "status": "검색 없음",
