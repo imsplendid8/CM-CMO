@@ -1,21 +1,19 @@
 {
  "_comment": "경쟁사 검색광고 소재의 담보 단위 분석 — 상품 × 담보별 언급 경쟁사·포화/공백·주간 변화. competitor_coverage.py가 생성. 광고주·담보·짧은 프로모션 표현만 담는다(문구 복제 금지).",
- "generated": "2026-12-24",
- "asof": "2026-12-24",
+ "generated": "2026-12-28",
+ "asof": "2026-12-28",
  "products": {
   "birth": {
    "name": "임신·출산(태아)보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
-    "DB손해보험",
     "KB손해보험",
+    "love.childbohum.co.kr",
     "online.hdinsushop.kr",
-    "pugeun.com",
-    "뱅크샐러드",
     "보험비교",
-    "보험플랫폼",
     "삼성화재",
+    "암환자의보험이야기",
     "현대태아가입보험",
     "현대해상"
    ],
@@ -31,31 +29,29 @@
    "coverages": [
     {
      "coverage": "임신출산질환",
-     "volume": 3910,
+     "volume": 3150,
      "brands": [],
      "ads": 0,
      "devices": [],
      "state": "공백",
      "prev_brands": 1,
      "demand_status": "하락",
-     "demand_change_pct": -50.8
+     "demand_change_pct": -53.7
     },
     {
      "coverage": "미숙아",
-     "volume": 35,
+     "volume": 25,
      "brands": [
-      "KB손해보험",
       "현대해상"
      ],
-     "ads": 3,
+     "ads": 1,
      "devices": [
-      "mobile",
-      "pc"
+      "mobile"
      ],
      "state": "수요 적음",
      "prev_brands": 1,
      "demand_status": "평탄",
-     "demand_change_pct": -8.4
+     "demand_change_pct": -10.6
     },
     {
      "coverage": "선천이상",
@@ -86,6 +82,10 @@
     ],
     "dropped_appeals": [
      {
+      "brand": "KB손해보험",
+      "coverage": "미숙아"
+     },
+     {
       "brand": "삼성화재",
       "coverage": "임신출산질환"
      }
@@ -98,12 +98,14 @@
     ],
     "dropped_offers": [],
     "new_brands": [
+     "love.childbohum.co.kr",
      "online.hdinsushop.kr",
-     "pugeun.com",
-     "보험플랫폼"
+     "암환자의보험이야기"
     ],
     "dropped_brands": [
+     "DB손해보험",
      "well.hdinsushop.kr",
+     "뱅크샐러드",
      "소중한우리아이보험",
      "톡톡"
     ]
@@ -111,7 +113,7 @@
   },
   "chronic": {
    "name": "유병자 간편보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "AIA생명",
@@ -137,8 +139,9 @@
      "brands": [
       "라이나생명"
      ],
-     "ads": 1,
+     "ads": 2,
      "devices": [
+      "mobile",
       "pc"
      ],
      "state": "수요 적음",
@@ -160,6 +163,10 @@
      {
       "brand": "KB손해보험",
       "text": "월 9,000원 이상"
+     },
+     {
+      "brand": "현대해상",
+      "text": "5% 할인"
      }
     ],
     "dropped_offers": [],
@@ -173,83 +180,40 @@
   },
   "cncr": {
    "name": "암보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "AIA생명",
     "DB생명",
     "DB손해보험",
     "KB손해보험",
-    "ttoam.samolife.co.kr",
     "교보생명",
     "굿리치",
     "라이나생명",
-    "보험비교",
-    "보험셀프비교사이트",
-    "보험클리닉",
+    "보험비교견적몰",
     "삼성생명",
     "삼성화재",
     "암보험비교사이트",
-    "우체국보험",
     "하나손해보험",
     "현대해상"
    ],
-   "ads": 53,
+   "ads": 56,
    "devices": {
-    "pc": 34,
-    "mobile": 19
+    "pc": 41,
+    "mobile": 15
    },
    "keywords": [
     "갑상선암보험",
     "암보험",
     "암진단비보험",
     "표적항암치료보험",
-    "표적항암치료비용"
+    "항암치료비용"
    ],
    "coverages": [
     {
-     "coverage": "암진단비",
-     "volume": 5965,
-     "brands": [
-      "AIA생명",
-      "DB손해보험",
-      "라이나생명"
-     ],
-     "ads": 8,
-     "devices": [
-      "mobile",
-      "pc"
-     ],
-     "state": "경쟁 보통",
-     "prev_brands": 4,
-     "demand_status": "평탄",
-     "demand_change_pct": 5.9
-    },
-    {
-     "coverage": "유사암진단비",
-     "volume": 1835,
-     "brands": [
-      "AIA생명",
-      "DB손해보험",
-      "라이나생명",
-      "암보험비교사이트"
-     ],
-     "ads": 9,
-     "devices": [
-      "mobile",
-      "pc"
-     ],
-     "state": "경쟁 보통",
-     "prev_brands": 3,
-     "demand_status": "평탄",
-     "demand_change_pct": 9.9
-    },
-    {
      "coverage": "표적항암약물치료비",
-     "volume": 1255,
+     "volume": 1310,
      "brands": [
-      "ttoam.samolife.co.kr",
-      "보험비교",
       "암보험비교사이트"
      ],
      "ads": 4,
@@ -257,14 +221,69 @@
       "mobile",
       "pc"
      ],
-     "state": "경쟁 보통",
+     "state": "공백",
      "prev_brands": 4,
-     "demand_status": "상승",
-     "demand_change_pct": 32.0
+     "demand_status": "평탄",
+     "demand_change_pct": 0.9
+    },
+    {
+     "coverage": "암치료비",
+     "volume": 9660,
+     "brands": [
+      "DB손해보험",
+      "라이나생명",
+      "현대해상"
+     ],
+     "ads": 3,
+     "devices": [
+      "pc"
+     ],
+     "state": "경쟁 보통",
+     "prev_brands": 5,
+     "demand_status": "평탄",
+     "demand_change_pct": -9.0
+    },
+    {
+     "coverage": "암진단비",
+     "volume": 5870,
+     "brands": [
+      "AIA생명",
+      "DB손해보험",
+      "라이나생명",
+      "암보험비교사이트"
+     ],
+     "ads": 12,
+     "devices": [
+      "mobile",
+      "pc"
+     ],
+     "state": "포화",
+     "prev_brands": 4,
+     "demand_status": "평탄",
+     "demand_change_pct": -14.1
+    },
+    {
+     "coverage": "유사암진단비",
+     "volume": 1760,
+     "brands": [
+      "AIA생명",
+      "DB손해보험",
+      "라이나생명",
+      "암보험비교사이트"
+     ],
+     "ads": 7,
+     "devices": [
+      "mobile",
+      "pc"
+     ],
+     "state": "포화",
+     "prev_brands": 3,
+     "demand_status": "평탄",
+     "demand_change_pct": -10.0
     },
     {
      "coverage": "항암방사선치료비",
-     "volume": 130,
+     "volume": 180,
      "brands": [
       "DB생명",
       "DB손해보험",
@@ -276,36 +295,19 @@
       "mobile",
       "pc"
      ],
-     "state": "경쟁 보통",
+     "state": "포화",
      "prev_brands": 4,
      "demand_status": "상승",
-     "demand_change_pct": 456.1
-    },
-    {
-     "coverage": "암치료비",
-     "volume": 9625,
-     "brands": [
-      "AIA생명",
-      "DB손해보험",
-      "ttoam.samolife.co.kr",
-      "라이나생명",
-      "보험셀프비교사이트",
-      "현대해상"
-     ],
-     "ads": 7,
-     "devices": [
-      "mobile",
-      "pc"
-     ],
-     "state": "포화",
-     "prev_brands": 5,
-     "demand_status": "평탄",
-     "demand_change_pct": 7.7
+     "demand_change_pct": 275.8
     }
    ],
-   "gaps": [],
+   "gaps": [
+    "표적항암약물치료비"
+   ],
    "saturated": [
-    "암치료비"
+    "암진단비",
+    "유사암진단비",
+    "항암방사선치료비"
    ],
    "changes": {
     "new_appeals": [
@@ -320,8 +322,8 @@
     ],
     "dropped_appeals": [
      {
-      "brand": "암보험비교사이트",
-      "coverage": "암진단비"
+      "brand": "AIA생명",
+      "coverage": "암치료비"
      }
     ],
     "new_offers": [
@@ -334,32 +336,24 @@
       "text": "상품권 최대 3만원"
      }
     ],
-    "dropped_offers": [
-     {
-      "brand": "ttoam.samolife.co.kr",
-      "text": "월 19,220원"
-     },
-     {
-      "brand": "라이나생명",
-      "text": "신세계상품권 최대 3만원"
-     }
-    ],
+    "dropped_offers": [],
     "new_brands": [
-     "보험셀프비교사이트",
-     "보험클리닉",
+     "보험비교견적몰",
      "삼성화재"
     ],
     "dropped_brands": [
-     "보험사이트"
+     "ttoam.samolife.co.kr",
+     "보험비교",
+     "보험사이트",
+     "우체국보험"
     ]
    }
   },
   "dntl": {
    "name": "치아보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
-    "ABL인터넷보험",
     "AIA생명",
     "DB생명",
     "DB손해보험",
@@ -369,14 +363,13 @@
     "보험견적비교사이트",
     "삼성화재",
     "치아보험비교",
-    "치아보험비교몰",
     "하나손해보험",
     "현대해상"
    ],
-   "ads": 56,
+   "ads": 55,
    "devices": {
-    "pc": 37,
-    "mobile": 19
+    "pc": 35,
+    "mobile": 20
    },
    "keywords": [
     "스케일링보험",
@@ -386,42 +379,6 @@
     "크라운치료비용"
    ],
    "coverages": [
-    {
-     "coverage": "스케일링",
-     "volume": 7435,
-     "brands": [
-      "AIA생명",
-      "DB손해보험",
-      "ins-dental.com"
-     ],
-     "ads": 5,
-     "devices": [
-      "mobile",
-      "pc"
-     ],
-     "state": "경쟁 보통",
-     "prev_brands": 4,
-     "demand_status": "평탄",
-     "demand_change_pct": 23.9
-    },
-    {
-     "coverage": "크라운",
-     "volume": 2055,
-     "brands": [
-      "DB생명",
-      "라이나생명",
-      "하나손해보험"
-     ],
-     "ads": 11,
-     "devices": [
-      "mobile",
-      "pc"
-     ],
-     "state": "경쟁 보통",
-     "prev_brands": 5,
-     "demand_status": "평탄",
-     "demand_change_pct": -15.2
-    },
     {
      "coverage": "틀니",
      "volume": 170,
@@ -437,18 +394,19 @@
      "state": "경쟁 보통",
      "prev_brands": 2,
      "demand_status": "평탄",
-     "demand_change_pct": -2.7
+     "demand_change_pct": -7.4
     },
     {
      "coverage": "보존치료",
-     "volume": 14875,
+     "volume": 14565,
      "brands": [
       "AIA생명",
       "DB생명",
+      "DB손해보험",
       "라이나생명",
-      "치아보험비교몰"
+      "치아보험비교"
      ],
-     "ads": 8,
+     "ads": 7,
      "devices": [
       "mobile",
       "pc"
@@ -456,23 +414,43 @@
      "state": "포화",
      "prev_brands": 6,
      "demand_status": "평탄",
-     "demand_change_pct": 4.3
+     "demand_change_pct": -15.2
+    },
+    {
+     "coverage": "스케일링",
+     "volume": 8055,
+     "brands": [
+      "AIA생명",
+      "DB손해보험",
+      "ins-dental.com",
+      "삼성화재"
+     ],
+     "ads": 8,
+     "devices": [
+      "mobile",
+      "pc"
+     ],
+     "state": "포화",
+     "prev_brands": 4,
+     "demand_status": "평탄",
+     "demand_change_pct": 11.0
     },
     {
      "coverage": "임플란트",
-     "volume": 5275,
+     "volume": 5085,
      "brands": [
       "AIA생명",
       "DB생명",
+      "DB손해보험",
       "ins-dental.com",
       "라이나생명",
       "보험견적비교사이트",
       "삼성화재",
-      "치아보험비교몰",
+      "치아보험비교",
       "하나손해보험",
       "현대해상"
      ],
-     "ads": 20,
+     "ads": 21,
      "devices": [
       "mobile",
       "pc"
@@ -480,11 +458,31 @@
      "state": "포화",
      "prev_brands": 9,
      "demand_status": "평탄",
-     "demand_change_pct": -9.7
+     "demand_change_pct": -15.8
+    },
+    {
+     "coverage": "크라운",
+     "volume": 1990,
+     "brands": [
+      "DB생명",
+      "DB손해보험",
+      "라이나생명",
+      "치아보험비교",
+      "하나손해보험"
+     ],
+     "ads": 13,
+     "devices": [
+      "mobile",
+      "pc"
+     ],
+     "state": "포화",
+     "prev_brands": 5,
+     "demand_status": "평탄",
+     "demand_change_pct": -18.2
     },
     {
      "coverage": "보철치료",
-     "volume": 45,
+     "volume": 35,
      "brands": [
       "AIA생명",
       "DB생명",
@@ -492,7 +490,7 @@
       "삼성화재",
       "치아보험비교"
      ],
-     "ads": 11,
+     "ads": 7,
      "devices": [
       "mobile",
       "pc"
@@ -511,7 +509,7 @@
       "라이나생명",
       "하나손해보험"
      ],
-     "ads": 12,
+     "ads": 10,
      "devices": [
       "mobile",
       "pc"
@@ -525,12 +523,18 @@
    "gaps": [],
    "saturated": [
     "보존치료",
+    "스케일링",
     "임플란트",
+    "크라운",
     "보철치료",
     "충전치료"
    ],
    "changes": {
     "new_appeals": [
+     {
+      "brand": "DB손해보험",
+      "coverage": "보존치료"
+     },
      {
       "brand": "DB손해보험",
       "coverage": "보철치료"
@@ -541,7 +545,15 @@
      },
      {
       "brand": "DB손해보험",
+      "coverage": "임플란트"
+     },
+     {
+      "brand": "DB손해보험",
       "coverage": "충전치료"
+     },
+     {
+      "brand": "DB손해보험",
+      "coverage": "크라운"
      },
      {
       "brand": "삼성화재",
@@ -564,40 +576,28 @@
      {
       "brand": "삼성화재",
       "coverage": "보존치료"
-     },
-     {
-      "brand": "삼성화재",
-      "coverage": "스케일링"
-     },
-     {
-      "brand": "치아보험비교",
-      "coverage": "보존치료"
-     },
-     {
-      "brand": "치아보험비교",
-      "coverage": "임플란트"
-     },
-     {
-      "brand": "치아보험비교",
-      "coverage": "크라운"
      }
     ],
     "new_offers": [
+     {
+      "brand": "DB손해보험",
+      "text": "3% 할인"
+     },
      {
       "brand": "라이나생명",
       "text": "가입이벤트"
      }
     ],
     "dropped_offers": [],
-    "new_brands": [
-     "ABL인터넷보험"
-    ],
-    "dropped_brands": []
+    "new_brands": [],
+    "dropped_brands": [
+     "치아보험비교몰"
+    ]
    }
   },
   "driver": {
    "name": "운전자보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "DB손해보험",
@@ -606,52 +606,66 @@
     "로펌마중교통보험센터",
     "보험비교견적몰",
     "삼성화재",
-    "온율손해사정",
-    "운전자보험비교",
     "카다이렉트운전자보험",
-    "현대해상",
-    "흥국화재"
+    "현대해상"
    ],
-   "ads": 39,
+   "ads": 42,
    "devices": {
-    "pc": 26,
-    "mobile": 13
+    "pc": 27,
+    "mobile": 15
    },
    "keywords": [
     "교통사고처리지원금",
     "교통사고형사합의금",
+    "변호사선임비용",
     "운전자보험",
     "운전자보험벌금"
    ],
    "coverages": [
     {
-     "coverage": "벌금",
-     "volume": 215,
+     "coverage": "형사합의금",
+     "volume": 1575,
      "brands": [
-      "삼성화재",
-      "카다이렉트운전자보험"
+      "insulink.co.kr",
+      "로펌마중교통보험센터"
      ],
-     "ads": 2,
+     "ads": 3,
+     "devices": [
+      "mobile",
+      "pc"
+     ],
+     "state": "경쟁 보통",
+     "prev_brands": 2,
+     "demand_status": "하락",
+     "demand_change_pct": -35.5
+    },
+    {
+     "coverage": "교통사고처리지원금",
+     "volume": 870,
+     "brands": [
+      "DB손해보험",
+      "삼성화재"
+     ],
+     "ads": 3,
      "devices": [
       "mobile",
       "pc"
      ],
      "state": "경쟁 보통",
      "prev_brands": 3,
-     "demand_status": "하락",
-     "demand_change_pct": -26.8
+     "demand_status": "평탄",
+     "demand_change_pct": -2.1
     },
     {
      "coverage": "변호사선임비용",
-     "volume": 4545,
+     "volume": 4325,
      "brands": [
       "DB손해보험",
       "KB손해보험",
       "insulink.co.kr",
-      "삼성화재",
       "현대해상"
      ],
-     "ads": 8,
+     "ads": 11,
      "devices": [
       "mobile",
       "pc"
@@ -659,42 +673,24 @@
      "state": "포화",
      "prev_brands": 6,
      "demand_status": "평탄",
-     "demand_change_pct": 7.5
+     "demand_change_pct": -11.6
     },
     {
-     "coverage": "형사합의금",
-     "volume": 1685,
+     "coverage": "벌금",
+     "volume": 235,
      "brands": [
+      "KB손해보험",
       "insulink.co.kr",
-      "로펌마중교통보험센터",
-      "현대해상"
+      "카다이렉트운전자보험"
      ],
-     "ads": 5,
-     "devices": [
-      "mobile",
-      "pc"
-     ],
-     "state": "포화",
-     "prev_brands": 2,
-     "demand_status": "평탄",
-     "demand_change_pct": -1.6
-    },
-    {
-     "coverage": "교통사고처리지원금",
-     "volume": 880,
-     "brands": [
-      "삼성화재",
-      "온율손해사정",
-      "현대해상"
-     ],
-     "ads": 4,
+     "ads": 3,
      "devices": [
       "pc"
      ],
      "state": "포화",
      "prev_brands": 3,
-     "demand_status": "평탄",
-     "demand_change_pct": 4.5
+     "demand_status": "하락",
+     "demand_change_pct": -100.0
     },
     {
      "coverage": "보복운전피해보장",
@@ -702,7 +698,7 @@
      "brands": [
       "DB손해보험"
      ],
-     "ads": 2,
+     "ads": 5,
      "devices": [
       "mobile",
       "pc"
@@ -716,8 +712,7 @@
    "gaps": [],
    "saturated": [
     "변호사선임비용",
-    "형사합의금",
-    "교통사고처리지원금"
+    "벌금"
    ],
    "changes": {
     "new_appeals": [
@@ -726,24 +721,16 @@
       "coverage": "보복운전피해보장"
      },
      {
-      "brand": "삼성화재",
+      "brand": "KB손해보험",
       "coverage": "벌금"
      },
      {
-      "brand": "삼성화재",
-      "coverage": "변호사선임비용"
-     },
-     {
-      "brand": "현대해상",
-      "coverage": "형사합의금"
+      "brand": "insulink.co.kr",
+      "coverage": "벌금"
      }
     ],
     "dropped_appeals": [
      {
-      "brand": "DB손해보험",
-      "coverage": "교통사고처리지원금"
-     },
-     {
       "brand": "보험비교견적몰",
       "coverage": "벌금"
      },
@@ -756,15 +743,15 @@
       "coverage": "형사합의금"
      },
      {
-      "brand": "운전자보험비교",
-      "coverage": "벌금"
-     },
-     {
-      "brand": "운전자보험비교",
-      "coverage": "변호사선임비용"
+      "brand": "현대해상",
+      "coverage": "교통사고처리지원금"
      }
     ],
     "new_offers": [
+     {
+      "brand": "삼성화재",
+      "text": "판매수수료 0원"
+     },
      {
       "brand": "현대해상",
       "text": "19% 할인"
@@ -773,35 +760,34 @@
     "dropped_offers": [],
     "new_brands": [
      "로펌마중교통보험센터",
-     "온율손해사정",
-     "카다이렉트운전자보험",
-     "흥국화재"
+     "카다이렉트운전자보험"
     ],
     "dropped_brands": [
-     "운전자보험zip"
+     "운전자보험zip",
+     "운전자보험비교"
     ]
    }
   },
   "event": {
    "name": "행사배상책임보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "KB손해보험",
     "bkkorea.co.kr",
-    "blog.naver.com",
     "evins",
     "proins.co.kr",
+    "기업보험전문견적센터",
     "비즈밸리",
     "온인스",
     "올인슈",
     "이투엘보험",
     "중소기업보험"
    ],
-   "ads": 24,
+   "ads": 27,
    "devices": {
-    "pc": 16,
-    "mobile": 8
+    "pc": 18,
+    "mobile": 9
    },
    "keywords": [
     "단체행사보험",
@@ -810,14 +796,14 @@
    "coverages": [
     {
      "coverage": "행사배상책임",
-     "volume": 1285,
+     "volume": 1170,
      "brands": [],
      "ads": 0,
      "devices": [],
      "state": "공백",
      "prev_brands": 0,
      "demand_status": "하락",
-     "demand_change_pct": -49.3
+     "demand_change_pct": -72.6
     }
    ],
    "gaps": [
@@ -830,34 +816,30 @@
     "new_offers": [],
     "dropped_offers": [],
     "new_brands": [
-     "blog.naver.com",
      "이투엘보험"
     ],
-    "dropped_brands": [
-     "기업보험전문견적센터"
-    ]
+    "dropped_brands": []
    }
   },
   "golf": {
    "name": "골프보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "DB손해보험",
     "KB손해보험",
     "caddy-tpakorea-ins.com",
-    "proins.co.kr",
     "teddy10.com",
     "롯데손해보험",
-    "뱅크샐러드",
     "보험닷컴",
     "이다이렉트",
+    "쿠팡",
     "탑보험닷컴"
    ],
-   "ads": 17,
+   "ads": 13,
    "devices": {
-    "pc": 13,
-    "mobile": 4
+    "pc": 10,
+    "mobile": 3
    },
    "keywords": [
     "골프보험",
@@ -867,14 +849,16 @@
    "coverages": [
     {
      "coverage": "홀인원비용",
-     "volume": 320,
+     "volume": 275,
      "brands": [
       "DB손해보험",
       "KB손해보험",
       "teddy10.com",
+      "롯데손해보험",
+      "쿠팡",
       "탑보험닷컴"
      ],
-     "ads": 7,
+     "ads": 8,
      "devices": [
       "mobile",
       "pc"
@@ -882,14 +866,18 @@
      "state": "포화",
      "prev_brands": 4,
      "demand_status": "하락",
-     "demand_change_pct": -100.0
+     "demand_change_pct": -73.8
     },
     {
      "coverage": "골프용품손해",
-     "volume": 80,
-     "brands": [],
-     "ads": 0,
-     "devices": [],
+     "volume": 85,
+     "brands": [
+      "쿠팡"
+     ],
+     "ads": 1,
+     "devices": [
+      "pc"
+     ],
      "state": "수요 적음",
      "prev_brands": 0,
      "demand_status": "검색 없음",
@@ -897,14 +885,14 @@
     },
     {
      "coverage": "스크린홀인원비용",
-     "volume": 25,
+     "volume": 35,
      "brands": [],
      "ads": 0,
      "devices": [],
      "state": "수요 적음",
      "prev_brands": 0,
-     "demand_status": "하락",
-     "demand_change_pct": -100.0
+     "demand_status": "검색 없음",
+     "demand_change_pct": null
     },
     {
      "coverage": "골프배상책임",
@@ -923,39 +911,43 @@
     "홀인원비용"
    ],
    "changes": {
-    "new_appeals": [],
+    "new_appeals": [
+     {
+      "brand": "롯데손해보험",
+      "coverage": "홀인원비용"
+     }
+    ],
     "dropped_appeals": [],
     "new_offers": [],
     "dropped_offers": [],
     "new_brands": [
      "caddy-tpakorea-ins.com",
-     "proins.co.kr",
      "teddy10.com",
-     "보험닷컴"
+     "보험닷컴",
+     "쿠팡"
     ],
     "dropped_brands": [
+     "뱅크샐러드",
      "삼성화재"
     ]
    }
   },
   "holeinone": {
    "name": "홀인원보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "DB손해보험",
     "KB손해보험",
     "내보험",
     "롯데손해보험",
-    "뱅크샐러드",
-    "보험닷컴",
     "삼성화재",
     "탑보험닷컴"
    ],
    "ads": 11,
    "devices": {
-    "pc": 7,
-    "mobile": 4
+    "pc": 3,
+    "mobile": 8
    },
    "keywords": [
     "일일홀인원보험",
@@ -964,14 +956,15 @@
    "coverages": [
     {
      "coverage": "홀인원비용",
-     "volume": 10135,
+     "volume": 8380,
      "brands": [
       "DB손해보험",
-      "뱅크샐러드",
+      "KB손해보험",
+      "롯데손해보험",
       "삼성화재",
       "탑보험닷컴"
      ],
-     "ads": 5,
+     "ads": 8,
      "devices": [
       "mobile",
       "pc"
@@ -979,7 +972,7 @@
      "state": "포화",
      "prev_brands": 6,
      "demand_status": "하락",
-     "demand_change_pct": -44.0
+     "demand_change_pct": -43.4
     }
    ],
    "gaps": [],
@@ -987,14 +980,19 @@
     "홀인원비용"
    ],
    "changes": {
-    "new_appeals": [],
-    "dropped_appeals": [
+    "new_appeals": [
      {
-      "brand": "내보험",
+      "brand": "KB손해보험",
       "coverage": "홀인원비용"
      },
      {
-      "brand": "보험닷컴",
+      "brand": "롯데손해보험",
+      "coverage": "홀인원비용"
+     }
+    ],
+    "dropped_appeals": [
+     {
+      "brand": "내보험",
       "coverage": "홀인원비용"
      }
     ],
@@ -1002,19 +1000,21 @@
     "dropped_offers": [],
     "new_brands": [],
     "dropped_brands": [
+     "뱅크샐러드",
+     "보험닷컴",
      "운전자보험zip"
     ]
    }
   },
   "hrmf": {
    "name": "주택화재보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "DB손해보험",
     "KB손해보험",
     "insulink.co.kr",
-    "뱅크샐러드",
+    "글로벌인슈",
     "보험견적비교사이트",
     "보험비교견적몰",
     "삼성화재",
@@ -1022,13 +1022,12 @@
     "아파트화재비교사이트",
     "이다이렉트",
     "탑보험닷컴",
-    "현대해상",
-    "화재보험바로비교"
+    "현대해상"
    ],
-   "ads": 54,
+   "ads": 56,
    "devices": {
-    "pc": 34,
-    "mobile": 20
+    "pc": 35,
+    "mobile": 21
    },
    "keywords": [
     "아파트누수보험",
@@ -1040,31 +1039,31 @@
    "coverages": [
     {
      "coverage": "풍수재",
-     "volume": 210,
+     "volume": 205,
      "brands": [
       "KB손해보험",
       "현대해상"
      ],
-     "ads": 3,
+     "ads": 2,
      "devices": [
       "pc"
      ],
      "state": "경쟁 보통",
      "prev_brands": 1,
      "demand_status": "하락",
-     "demand_change_pct": -60.4
+     "demand_change_pct": -50.9
     },
     {
      "coverage": "화재손해",
-     "volume": 50495,
+     "volume": 50060,
      "brands": [
       "DB손해보험",
       "KB손해보험",
       "삼성화재",
-      "현대해상",
-      "화재보험바로비교"
+      "신한EZ손해보험",
+      "현대해상"
      ],
-     "ads": 19,
+     "ads": 23,
      "devices": [
       "mobile",
       "pc"
@@ -1072,17 +1071,16 @@
      "state": "포화",
      "prev_brands": 5,
      "demand_status": "평탄",
-     "demand_change_pct": 0.6
+     "demand_change_pct": -6.4
     },
     {
      "coverage": "일상배상책임",
-     "volume": 20695,
+     "volume": 19800,
      "brands": [
       "DB손해보험",
       "KB손해보험",
-      "insulink.co.kr",
       "삼성화재",
-      "아파트화재비교사이트",
+      "신한EZ손해보험",
       "현대해상"
      ],
      "ads": 16,
@@ -1093,20 +1091,19 @@
      "state": "포화",
      "prev_brands": 8,
      "demand_status": "평탄",
-     "demand_change_pct": -9.9
+     "demand_change_pct": -17.4
     },
     {
      "coverage": "급배수시설누수손해",
-     "volume": 16120,
+     "volume": 15640,
      "brands": [
       "DB손해보험",
       "KB손해보험",
       "아파트화재비교사이트",
       "이다이렉트",
-      "현대해상",
-      "화재보험바로비교"
+      "현대해상"
      ],
-     "ads": 18,
+     "ads": 16,
      "devices": [
       "mobile",
       "pc"
@@ -1114,7 +1111,7 @@
      "state": "포화",
      "prev_brands": 6,
      "demand_status": "평탄",
-     "demand_change_pct": -3.1
+     "demand_change_pct": -15.7
     },
     {
      "coverage": "도난손해",
@@ -1138,7 +1135,7 @@
       "KB손해보험",
       "현대해상"
      ],
-     "ads": 5,
+     "ads": 6,
      "devices": [
       "mobile",
       "pc"
@@ -1172,16 +1169,16 @@
     ],
     "dropped_appeals": [
      {
+      "brand": "insulink.co.kr",
+      "coverage": "일상배상책임"
+     },
+     {
       "brand": "삼성화재",
       "coverage": "급배수시설누수손해"
      },
      {
-      "brand": "신한EZ손해보험",
+      "brand": "아파트화재비교사이트",
       "coverage": "일상배상책임"
-     },
-     {
-      "brand": "신한EZ손해보험",
-      "coverage": "화재손해"
      },
      {
       "brand": "아파트화재비교사이트",
@@ -1194,18 +1191,9 @@
       "text": "신세계상품권 최대 3만원"
      }
     ],
-    "dropped_offers": [
-     {
-      "brand": "신한EZ손해보험",
-      "text": "10% 할인"
-     }
-    ],
-    "new_brands": [
-     "뱅크샐러드",
-     "화재보험바로비교"
-    ],
+    "dropped_offers": [],
+    "new_brands": [],
     "dropped_brands": [
-     "글로벌인슈",
      "보험마켓",
      "키움에셋플래너"
     ]
@@ -1213,26 +1201,23 @@
   },
   "overseas": {
    "name": "해외여행보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "DB손해보험",
     "KB손해보험",
-    "travel-partner2.com",
-    "구오플레이",
     "롯데손해보험",
-    "뱅크샐러드",
     "삼성화재",
     "신한EZ손해보험",
-    "인슈플러스여행자보험",
+    "엘코코",
     "처브라이프",
     "트래블로버",
     "현대해상"
    ],
-   "ads": 24,
+   "ads": 19,
    "devices": {
-    "pc": 18,
-    "mobile": 6
+    "pc": 14,
+    "mobile": 5
    },
    "keywords": [
     "여행자보험분실물보상",
@@ -1242,7 +1227,7 @@
    "coverages": [
     {
      "coverage": "항공기지연비용",
-     "volume": 3535,
+     "volume": 3810,
      "brands": [
       "KB손해보험",
       "롯데손해보험",
@@ -1256,19 +1241,19 @@
      ],
      "state": "포화",
      "prev_brands": 4,
-     "demand_status": "하락",
-     "demand_change_pct": -26.8
+     "demand_status": "평탄",
+     "demand_change_pct": 19.0
     },
     {
      "coverage": "휴대품손해",
-     "volume": 735,
+     "volume": 700,
      "brands": [
       "DB손해보험",
       "KB손해보험",
       "롯데손해보험",
       "현대해상"
      ],
-     "ads": 11,
+     "ads": 9,
      "devices": [
       "mobile",
       "pc"
@@ -1276,7 +1261,7 @@
      "state": "포화",
      "prev_brands": 4,
      "demand_status": "하락",
-     "demand_change_pct": -61.0
+     "demand_change_pct": -72.8
     }
    ],
    "gaps": [],
@@ -1289,51 +1274,42 @@
     "dropped_appeals": [],
     "new_offers": [
      {
+      "brand": "삼성화재",
+      "text": "5% 할인"
+     },
+     {
       "brand": "현대해상",
       "text": "10% 할인"
      }
     ],
-    "dropped_offers": [
-     {
-      "brand": "롯데손해보험",
-      "text": "10% 할인"
-     },
-     {
-      "brand": "트래블로버",
-      "text": "제휴혜택"
-     },
-     {
-      "brand": "트래블로버",
-      "text": "할인프로모션"
-     }
-    ],
+    "dropped_offers": [],
     "new_brands": [
-     "구오플레이",
-     "뱅크샐러드",
-     "인슈플러스여행자보험"
+     "엘코코"
     ],
     "dropped_brands": [
-     "hana.tourinsurance.kr"
+     "hana.tourinsurance.kr",
+     "travel-partner2.com"
     ]
    }
   },
   "overseaslong": {
    "name": "해외장기체류보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "DB손해보험",
     "KB손해보험",
     "신한EZ손해보험",
+    "엘코코",
     "인슈플러스여행자보험",
     "처브라이프",
     "투어밸리여행자보험",
     "트래블로버",
     "현대해상"
    ],
-   "ads": 23,
+   "ads": 24,
    "devices": {
-    "pc": 15,
+    "pc": 16,
     "mobile": 8
    },
    "keywords": [
@@ -1343,16 +1319,16 @@
    "coverages": [
     {
      "coverage": "해외의료비",
-     "volume": 1655,
+     "volume": 1810,
      "brands": [
       "KB손해보험",
       "신한EZ손해보험",
+      "엘코코",
       "인슈플러스여행자보험",
-      "처브라이프",
       "투어밸리여행자보험",
       "현대해상"
      ],
-     "ads": 13,
+     "ads": 14,
      "devices": [
       "mobile",
       "pc"
@@ -1360,7 +1336,7 @@
      "state": "포화",
      "prev_brands": 7,
      "demand_status": "시즌 상승",
-     "demand_change_pct": 62.6
+     "demand_change_pct": 46.3
     },
     {
      "coverage": "구조송환비용",
@@ -1370,7 +1346,7 @@
      ],
      "ads": 1,
      "devices": [
-      "pc"
+      "mobile"
      ],
      "state": "수요 적음",
      "prev_brands": 0,
@@ -1386,6 +1362,21 @@
      "state": "수요 적음",
      "prev_brands": 0,
      "demand_status": "검색 없음",
+     "demand_change_pct": null
+    },
+    {
+     "coverage": "배상책임",
+     "volume": 0,
+     "brands": [
+      "신한EZ손해보험"
+     ],
+     "ads": 1,
+     "devices": [
+      "mobile"
+     ],
+     "state": "수요 적음",
+     "prev_brands": 1,
+     "demand_status": "",
      "demand_change_pct": null
     }
    ],
@@ -1406,8 +1397,8 @@
     ],
     "dropped_appeals": [
      {
-      "brand": "신한EZ손해보험",
-      "coverage": "배상책임"
+      "brand": "처브라이프",
+      "coverage": "해외의료비"
      },
      {
       "brand": "트래블로버",
@@ -1416,7 +1407,9 @@
     ],
     "new_offers": [],
     "dropped_offers": [],
-    "new_brands": [],
+    "new_brands": [
+     "엘코코"
+    ],
     "dropped_brands": [
      "bkkorea.co.kr"
     ]
@@ -1424,31 +1417,31 @@
   },
   "woman": {
    "name": "여성건강보험",
-   "latest": "2026-12-24",
+   "latest": "2026-12-28",
    "baseline": "2026-12-21",
    "brands": [
     "AIA생명",
     "DB생명",
     "DB손해보험",
     "KB손해보험",
-    "insulink.co.kr",
+    "love.childbohum.co.kr",
     "online.hdinsushop.kr",
     "건강보험마켓",
     "굿리치",
     "라이나생명",
     "롯데손해보험",
-    "바로비교",
     "보험비교",
     "보험플랫폼",
     "삼성생명",
+    "수술비보험",
     "하나손해보험",
     "현대태아가입보험",
     "현대해상"
    ],
-   "ads": 42,
+   "ads": 49,
    "devices": {
-    "pc": 28,
-    "mobile": 14
+    "pc": 32,
+    "mobile": 17
    },
    "keywords": [
     "여성건강보험",
@@ -1458,34 +1451,23 @@
    ],
    "coverages": [
     {
-     "coverage": "수술비",
-     "volume": 400,
+     "coverage": "자궁난소질환수술비",
+     "volume": 340,
      "brands": [
-      "라이나생명"
+      "수술비보험"
      ],
      "ads": 1,
      "devices": [
       "pc"
      ],
      "state": "공백",
-     "prev_brands": 3,
-     "demand_status": "평탄",
-     "demand_change_pct": -10.5
-    },
-    {
-     "coverage": "자궁난소질환수술비",
-     "volume": 360,
-     "brands": [],
-     "ads": 0,
-     "devices": [],
-     "state": "공백",
      "prev_brands": 1,
-     "demand_status": "평탄",
-     "demand_change_pct": -10.5
+     "demand_status": "하락",
+     "demand_change_pct": -39.1
     },
     {
      "coverage": "임신출산질환",
-     "volume": 3870,
+     "volume": 3110,
      "brands": [
       "online.hdinsushop.kr",
       "현대태아가입보험",
@@ -1499,7 +1481,26 @@
      "state": "경쟁 보통",
      "prev_brands": 4,
      "demand_status": "하락",
-     "demand_change_pct": -50.7
+     "demand_change_pct": -53.6
+    },
+    {
+     "coverage": "수술비",
+     "volume": 380,
+     "brands": [
+      "AIA생명",
+      "굿리치",
+      "라이나생명",
+      "보험플랫폼"
+     ],
+     "ads": 5,
+     "devices": [
+      "mobile",
+      "pc"
+     ],
+     "state": "경쟁 보통",
+     "prev_brands": 3,
+     "demand_status": "평탄",
+     "demand_change_pct": -14.9
     },
     {
      "coverage": "여성암진단비",
@@ -1519,12 +1520,16 @@
     }
    ],
    "gaps": [
-    "수술비",
     "자궁난소질환수술비"
    ],
    "saturated": [],
    "changes": {
-    "new_appeals": [],
+    "new_appeals": [
+     {
+      "brand": "AIA생명",
+      "coverage": "수술비"
+     }
+    ],
     "dropped_appeals": [
      {
       "brand": "라이나생명",
@@ -1539,13 +1544,17 @@
     ],
     "dropped_offers": [],
     "new_brands": [
+     "love.childbohum.co.kr",
      "online.hdinsushop.kr",
      "굿리치",
      "롯데손해보험",
-     "보험플랫폼"
+     "보험플랫폼",
+     "수술비보험"
     ],
     "dropped_brands": [
+     "insulink.co.kr",
      "well.hdinsushop.kr",
+     "바로비교",
      "보험비교견적몰",
      "소중한우리아이보험",
      "우체국보험",
