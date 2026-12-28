@@ -122,6 +122,53 @@ class TestScoring(unittest.TestCase):
         self.assertEqual([c["product"] for c in wp.pick(cands, top_n=3, per_product=2)], ["a", "a", "b"])
 
 
+class TestRotation(unittest.TestCase):
+    def test_history_from_previous_plan(self):
+        prev = {"week": "2026-12-14", "plan": [{"product": "driver", "coverage": "형사합의금"}],
+                "history": [{"week": "2026-12-07", "items": ["hrmf|화재손해"]}]}
+        h = wp.history_from(prev, "2026-12-21")
+        self.assertEqual([x["week"] for x in h], ["2026-12-14", "2026-12-07"])
+        self.assertEqual(h[0]["items"], ["driver|형사합의금"])
+        # 같은 주 재실행이면 이번 주 자신은 기준에 넣지 않는다
+        same = wp.history_from({"week": "2026-12-21", "plan": prev["plan"], "history": h}, "2026-12-21")
+        self.assertEqual([x["week"] for x in same], ["2026-12-14", "2026-12-07"])
+
+    def test_fatigue_lowers_repeat_but_not_surge(self):
+        fresh = {(c["product"], c["coverage"]): c for c in build()}
+        hist = [{"week": "2026-12-14", "items": ["driver|형사합의금", "hrmf|급배수시설누수손해"]},
+                {"week": "2026-12-07", "items": ["driver|형사합의금"]}]
+        tired = {(c["product"], c["coverage"]): c
+                 for c in wp.candidates(CMAP, DEMAND, COMP, {}, SEASONAL, PRODUCTS, TODAY, hist)}
+        k = ("driver", "형사합의금")
+        self.assertLess(tired[k]["score"], fresh[k]["score"])
+        self.assertEqual(tired[k]["factors"]["fatigue"], wp.FATIGUE[2])
+        self.assertEqual(tired[k]["rotation"]["status"], "3주 연속")
+        s = ("hrmf", "급배수시설누수손해")
+        self.assertEqual(tired[s]["score"], fresh[s]["score"], "예상 밖 급상승은 감점하지 않는다")
+        self.assertEqual(fresh[k]["rotation"]["status"], "신규")
+        back = [{"week": "2026-12-14", "items": []}, {"week": "2026-12-07", "items": ["driver|형사합의금"]}]
+        again = {(c["product"], c["coverage"]): c
+                 for c in wp.candidates(CMAP, DEMAND, COMP, {}, SEASONAL, PRODUCTS, TODAY, back)}
+        self.assertEqual(again[k]["rotation"]["status"], "재등장")
+
+    def test_pick_main_quota_and_top3(self):
+        cands = ([{"product": f"x{i}", "score": 90 - i} for i in range(6)]
+                 + [{"product": "m1", "score": 40}, {"product": "m2", "score": 30}])
+        out = wp.pick(cands, top_n=5, per_product=2, main=["m1", "m2", "m3"])
+        prods = [c["product"] for c in out]
+        self.assertIn("m1", prods)
+        self.assertIn("m2", prods, "메인 상품은 점수가 낮아도 1자리")
+        self.assertEqual(len(out), 5)
+        self.assertLessEqual(sum(1 for p in prods[:3] if not p.startswith("m")), wp.TOP_NONMAIN_MAX)
+        self.assertEqual(prods[:3], ["x0", "m1", "m2"])
+
+    def test_changes_vs_last_week(self):
+        plan = [{"product": "driver", "coverage": "형사합의금"}, {"product": "hrmf", "coverage": "화재손해"}]
+        ch = wp.changes_vs(plan, [{"week": "2026-12-14", "items": ["driver|형사합의금", "golf|홀인원비용"]}])
+        self.assertEqual((ch["new"], ch["kept"], ch["dropped"]), (["화재손해"], ["형사합의금"], ["홀인원비용"]))
+        self.assertEqual(wp.changes_vs(plan, [])["since"], "")
+
+
 class TestCopy(unittest.TestCase):
     def test_sa_spec_rider_marks_and_short_name(self):
         sa = wp.sa_for("birth", "태아보험", "임신출산질환", "신년 가족계획", [])

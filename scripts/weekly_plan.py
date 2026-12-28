@@ -50,6 +50,10 @@ SEASON_LOOKAHEAD_DAYS = 28
 WEIGHTS = {"demand": 0.4, "gap": 0.3, "season": 0.3}
 SURGE_STATUSES = ("예상 밖 급상승", "급등", "신규 부상")
 SURGE_BONUS = 0.1
+# 순환 — 같은 담보가 매주 굳지 않게. 직전 주에 나왔으면 ×0.88, 2주 이상 연속이면 ×0.75(급상승은 예외).
+FATIGUE = {1: 0.88, 2: 0.75}
+HISTORY_WEEKS = 4
+TOP_NONMAIN_MAX = 1            # 상위 3위 안의 메인 외 상품 수 상한(메인 3종 비중 우선)
 DEMAND_SCORE = {"신규 부상": 1.0, "급등": 1.0, "예상 밖 급상승": 1.0, "시즌 상승": 0.8, "상승": 0.65,
                 "평탄": 0.35, "하락": 0.15, "검색 없음": 0.1}
 GAP_SCORE = {"공백": 1.0, "경쟁 보통": 0.6, "수요 적음": 0.5, "포화": 0.3}
@@ -233,7 +237,33 @@ def topic_for(cov, intent, kws, season_tag, situations=()):
 
 
 # ── 우선순위 ──────────────────────────────────────────────
-def candidates(cmap, demand, comp, radar, seasonal, products, today):
+def plan_key(c):
+    return f"{c['product']}|{c['coverage']}"
+
+
+def history_from(prev, week):
+    """직전 플랜 파일에서 지난 주들의 담보 목록(최근 주가 앞). 같은 주 재실행이면 그 주는 넣지 않는다."""
+    hist = [h for h in (prev.get("history") or []) if h.get("week") and h.get("week") < week]
+    if prev.get("week") and prev["week"] < week and prev.get("plan"):
+        hist = [{"week": prev["week"], "items": [plan_key(p) for p in prev["plan"]]}] + hist
+    seen, out = set(), []
+    for h in sorted(hist, key=lambda h: h["week"], reverse=True):
+        if h["week"] not in seen:
+            seen.add(h["week"])
+            out.append({"week": h["week"], "items": list(h.get("items") or [])})
+    return out[:HISTORY_WEEKS]
+
+
+def streak_of(key, history):
+    n = 0
+    for h in history:
+        if key not in h["items"]:
+            break
+        n += 1
+    return n
+
+
+def candidates(cmap, demand, comp, radar, seasonal, products, today, history=()):
     names = {p.get("key"): p.get("name") for p in products.get("products", [])}
     # 문구용 짧은 상품명(임신·출산(태아)보험 → 태아보험): 검색 대표어가 '…보험'이고 더 짧으면 그것을 쓴다
     short = {p.get("key"): (p.get("serpKw") if str(p.get("serpKw") or "").endswith("보험")
@@ -265,12 +295,19 @@ def candidates(cmap, demand, comp, radar, seasonal, products, today):
                 score += SURGE_BONUS              # 갑작스러운 급상승은 이번 주에 바로 대응
             if pk in main:
                 score *= MAIN_BONUS
+            streak = streak_of(f"{pk}|{cov}", history)
+            fatigue = 1.0 if d_st in SURGE_STATUSES else FATIGUE.get(min(streak, 2), 1.0)
+            score *= fatigue
+            seen_before = any(f"{pk}|{cov}" in h["items"] for h in history)
             kws = keywords_for(row, hot)
             intent = top_intent(row)
             out.append({
                 "product": pk, "product_name": pname, "copy_name": short.get(pk) or pname, "coverage": cov, "main": pk in main,
                 "score": round(min(score, 1.0) * 100), "volume": vol,
-                "factors": {"demand": round(demand_sc, 2), "gap": g_sc, "season": round(s_sc, 2), "own": True},
+                "factors": {"demand": round(demand_sc, 2), "gap": g_sc, "season": round(s_sc, 2), "own": True,
+                            "fatigue": fatigue},
+                "rotation": {"streak": streak,
+                             "status": f"{streak + 1}주 연속" if streak else ("재등장" if seen_before else "신규")},
                 "demand_status": d_st or "평탄", "demand_note": d_note,
                 "competition": {"state": (c_row or {}).get("state", "미수집"), "brands": (c_row or {}).get("brands") or []},
                 "season": s_tag, "intent": intent, "keywords": kws,
@@ -280,16 +317,36 @@ def candidates(cmap, demand, comp, radar, seasonal, products, today):
     return out
 
 
-def pick(cands, top_n=TOP_N, per_product=PER_PRODUCT):
+def pick(cands, top_n=TOP_N, per_product=PER_PRODUCT, main=()):
+    """상위 top_n. 메인 상품은 후보가 있으면 1자리씩 보장하고, 상위 3위 안의 메인 외 상품은 TOP_NONMAIN_MAX까지."""
+    main = set(main)
     chosen, per = [], {}
-    for c in cands:
-        if per.get(c["product"], 0) >= per_product:
-            continue
+
+    def take(c):
         chosen.append(c)
         per[c["product"]] = per.get(c["product"], 0) + 1
+
+    for pk in [m for m in dict.fromkeys(c["product"] for c in cands) if m in main]:
+        if len(chosen) < top_n:
+            take(next(c for c in cands if c["product"] == pk))
+    for c in cands:
         if len(chosen) >= top_n:
             break
-    return chosen
+        if c in chosen or per.get(c["product"], 0) >= per_product:
+            continue
+        take(c)
+    pool = sorted(chosen, key=lambda c: cands.index(c))
+    if not main:
+        return pool
+    out = []
+    while pool:
+        nonmain_top = sum(1 for c in out if c["product"] not in main)
+        c = pool[0]
+        if len(out) < 3 and c["product"] not in main and nonmain_top >= TOP_NONMAIN_MAX:
+            c = next((x for x in pool if x["product"] in main), c)
+        out.append(c)
+        pool.remove(c)
+    return out
 
 
 def build(root=ROOT, today=None):
@@ -300,9 +357,11 @@ def build(root=ROOT, today=None):
     radar = _load(RADAR_REL, {}, root)
     seasonal = _load(SEASONAL_REL, {}, root)
     products = _load(PRODUCTS_REL, {}, root)
-    cands = candidates(cmap, demand, comp, radar, seasonal, products, today)
+    week = week_start(today).isoformat()
+    history = history_from(_load(OUT_REL, {}, root), week)
+    cands = candidates(cmap, demand, comp, radar, seasonal, products, today, history)
     plan = []
-    for rank, c in enumerate(pick(cands), 1):
+    for rank, c in enumerate(pick(cands, main=products.get("main") or []), 1):
         offers = c.pop("_offers")
         # 문구 맥락용 상황어 — 담보명이 들어 있으면 (특약) 표기가 단어 중간에 끼고 담보를 되풀이하므로 뺀다
         sit = [w for w in c["keywords"]["situations"]
@@ -326,13 +385,28 @@ def build(root=ROOT, today=None):
                     "결과(review)를 붙이며 심의 승인이 아니다 — 최신 상품자료·약관·준법감시인·손해보험협회 심의 필수. "
                     "검색량·입찰가는 광고 플랫폼에서 확정. 경쟁사 문구는 근거로만 쓰고 복제하지 않는다.",
         "generated": today.isoformat(),
-        "week": week_start(today).isoformat(),
+        "week": week,
         "inputs": {"demand": demand.get("asof", ""), "competitor": comp.get("asof", ""),
                    "map": cmap.get("asof", ""), "radar": radar.get("asof", "")},
         "weights": WEIGHTS,
         "plan": plan,
+        "changes": changes_vs(plan, history),
+        "history": history,
         "heat": heat,
     }
+
+
+def changes_vs(plan, history):
+    """지난주 플랜 대비 새로 들어온·계속 유지·빠진 담보."""
+    if not history:
+        return {"since": "", "new": [], "kept": [], "dropped": []}
+    last = history[0]["items"]
+    now = [plan_key(p) for p in plan]
+    label = lambda k: k.split("|", 1)[1]   # noqa: E731
+    return {"since": history[0]["week"],
+            "new": [label(k) for k in now if k not in last],
+            "kept": [label(k) for k in now if k in last],
+            "dropped": [label(k) for k in last if k not in now]}
 
 
 # ── 텔레그램 요약 ─────────────────────────────────────────
@@ -342,9 +416,15 @@ REVIEW_MARK = {"auto_clear": "✅", "manual_review": "👀", "needs_disclosure":
 def format_telegram(result):
     e = html.escape
     lines = [f"<b>📋 이번 주 소재 플랜</b> ({e(result['week'])} 주)", ""]
+    ch = result.get("changes") or {}
+    if ch.get("since"):
+        lines.append(e(f"지난주 대비 신규 {len(ch['new'])} · 유지 {len(ch['kept'])} · 빠짐 {len(ch['dropped'])}"))
+        lines.append("")
     for p in result["plan"][:6]:
         comp = p["competition"]
-        lines.append(f"<b>{p['rank']}. {e(p['product_name'])} · {e(p['coverage'])}</b> ({p['score']}점)")
+        rot = (p.get("rotation") or {}).get("status", "")
+        mark = " 🆕" if rot == "신규" else (f" ↻{rot}" if rot.endswith("연속") else "")
+        lines.append(f"<b>{p['rank']}. {e(p['product_name'])} · {e(p['coverage'])}</b> ({p['score']}점){e(mark)}")
         bits = [p.get("demand_note") or p["demand_status"], f"경쟁 {comp['state'].replace('경쟁 ', '')}"]
         if p.get("season"):
             bits.append(p["season"])

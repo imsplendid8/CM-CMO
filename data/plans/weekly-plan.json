@@ -16,100 +16,6 @@
  "plan": [
   {
    "rank": 1,
-   "product": "event",
-   "product_name": "행사배상책임보험",
-   "copy_name": "행사보험",
-   "coverage": "행사배상책임",
-   "main": false,
-   "score": 73,
-   "volume": 1170,
-   "factors": {
-    "demand": 0.33,
-    "gap": 1,
-    "season": 1,
-    "own": true
-   },
-   "demand_status": "평탄",
-   "demand_note": "'행사주최자배상책임보험' 평탄 +8%",
-   "competition": {
-    "state": "공백",
-    "brands": []
-   },
-   "season": "연말 행사·공연",
-   "intent": "정보",
-   "keywords": {
-    "main": [
-     "행사보험",
-     "단체행사보험",
-     "행사주최자배상책임보험",
-     "행사배상책임보험",
-     "행사보험가입"
-    ],
-    "rising": [],
-    "situations": [
-     "행사배상책임"
-    ]
-   },
-   "angle": "경쟁사가 거의 다루지 않는 행사배상책임 — 제목에 담보명을 직접 노출 · 연말 행사·공연 시기와 연결",
-   "sa": {
-    "title": "행사보험 행사배상책임(특약)",
-    "descriptions": [
-     "연말 행사 시기에 필요한 행사배상책임 보장(특약)을 행사보험으로 준비할 수 있어요",
-     "행사보험에 행사배상책임 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요"
-    ],
-    "review": [
-     {
-      "field": "description",
-      "text": "연말 행사 시기에 필요한 행사배상책임 보장(특약)을 행사보험으로 준비할 수 있어요",
-      "length": 45,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "description",
-      "text": "행사보험에 행사배상책임 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요",
-      "length": 44,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "title",
-      "text": "행사보험 행사배상책임(특약)",
-      "length": 15,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     }
-    ]
-   },
-   "powercontent": {
-    "title": "연말 행사·공연 | 행사배상책임이 필요한 순간과 보장 범위 정리",
-    "intent": "정보",
-    "season": "연말 행사·공연",
-    "outline": [
-     "행사배상책임이 필요한 상황",
-     "보장 조건·제외 사항(약관 기준)",
-     "자주 묻는 질문",
-     "가입·청구 절차"
-    ]
-   }
-  },
-  {
-   "rank": 2,
    "product": "driver",
    "product_name": "운전자보험",
    "copy_name": "운전자보험",
@@ -121,7 +27,12 @@
     "demand": 0.92,
     "gap": 0.3,
     "season": 0.2,
-    "own": true
+    "own": true,
+    "fatigue": 1
+   },
+   "rotation": {
+    "streak": 0,
+    "status": "신규"
    },
    "demand_status": "예상 밖 급상승",
    "demand_note": "'변호사선임비' 예상 밖 급상승 +80%",
@@ -212,19 +123,123 @@
    }
   },
   {
+   "rank": 2,
+   "product": "event",
+   "product_name": "행사배상책임보험",
+   "copy_name": "행사보험",
+   "coverage": "행사배상책임",
+   "main": false,
+   "score": 64,
+   "volume": 1170,
+   "factors": {
+    "demand": 0.33,
+    "gap": 1,
+    "season": 1,
+    "own": true,
+    "fatigue": 0.88
+   },
+   "rotation": {
+    "streak": 1,
+    "status": "2주 연속"
+   },
+   "demand_status": "평탄",
+   "demand_note": "'행사주최자배상책임보험' 평탄 +8%",
+   "competition": {
+    "state": "공백",
+    "brands": []
+   },
+   "season": "연말 행사·공연",
+   "intent": "정보",
+   "keywords": {
+    "main": [
+     "행사보험",
+     "단체행사보험",
+     "행사주최자배상책임보험",
+     "행사배상책임보험",
+     "행사보험가입"
+    ],
+    "rising": [],
+    "situations": [
+     "행사배상책임"
+    ]
+   },
+   "angle": "경쟁사가 거의 다루지 않는 행사배상책임 — 제목에 담보명을 직접 노출 · 연말 행사·공연 시기와 연결",
+   "sa": {
+    "title": "행사보험 행사배상책임(특약)",
+    "descriptions": [
+     "연말 행사 시기에 필요한 행사배상책임 보장(특약)을 행사보험으로 준비할 수 있어요",
+     "행사보험에 행사배상책임 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요"
+    ],
+    "review": [
+     {
+      "field": "description",
+      "text": "연말 행사 시기에 필요한 행사배상책임 보장(특약)을 행사보험으로 준비할 수 있어요",
+      "length": 45,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "description",
+      "text": "행사보험에 행사배상책임 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요",
+      "length": 44,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "title",
+      "text": "행사보험 행사배상책임(특약)",
+      "length": 15,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     }
+    ]
+   },
+   "powercontent": {
+    "title": "연말 행사·공연 | 행사배상책임이 필요한 순간과 보장 범위 정리",
+    "intent": "정보",
+    "season": "연말 행사·공연",
+    "outline": [
+     "행사배상책임이 필요한 상황",
+     "보장 조건·제외 사항(약관 기준)",
+     "자주 묻는 질문",
+     "가입·청구 절차"
+    ]
+   }
+  },
+  {
    "rank": 3,
    "product": "hrmf",
    "product_name": "주택화재보험",
    "copy_name": "주택화재보험",
    "coverage": "화재손해",
    "main": true,
-   "score": 69,
+   "score": 61,
    "volume": 50060,
    "factors": {
     "demand": 0.53,
     "gap": 0.3,
     "season": 1,
-    "own": true
+    "own": true,
+    "fatigue": 0.88
+   },
+   "rotation": {
+    "streak": 1,
+    "status": "2주 연속"
    },
    "demand_status": "평탄",
    "demand_note": "평탄 -5%",
@@ -314,292 +329,6 @@
   },
   {
    "rank": 4,
-   "product": "driver",
-   "product_name": "운전자보험",
-   "copy_name": "운전자보험",
-   "coverage": "형사합의금",
-   "main": true,
-   "score": 69,
-   "volume": 1575,
-   "factors": {
-    "demand": 0.3,
-    "gap": 0.6,
-    "season": 1,
-    "own": true
-   },
-   "demand_status": "하락",
-   "demand_note": "하락 -38%",
-   "competition": {
-    "state": "경쟁 보통",
-    "brands": [
-     "insulink.co.kr",
-     "로펌마중교통보험센터"
-    ]
-   },
-   "season": "겨울 빙판·눈길",
-   "intent": "정보",
-   "keywords": {
-    "main": [
-     "교통사고형사합의금",
-     "형사합의금",
-     "운전자보험형사합의금",
-     "운전자보험음주운전"
-    ],
-    "rising": [],
-    "situations": []
-   },
-   "angle": "형사합의금을 '이 담보가 필요한 생활 속 상황' 각도로 · 겨울 빙판·눈길 시기와 연결 · 경쟁 경품·할인(판매수수료 0원) 경쟁 대신 보장 내용으로",
-   "sa": {
-    "title": "운전자보험 형사합의금(특약)",
-    "descriptions": [
-     "겨울 빙판 시기에 필요한 형사합의금 보장(특약)을 운전자보험으로 준비할 수 있어요",
-     "운전자보험에 형사합의금 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요"
-    ],
-    "review": [
-     {
-      "field": "description",
-      "text": "겨울 빙판 시기에 필요한 형사합의금 보장(특약)을 운전자보험으로 준비할 수 있어요",
-      "length": 45,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "description",
-      "text": "운전자보험에 형사합의금 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요",
-      "length": 44,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "title",
-      "text": "운전자보험 형사합의금(특약)",
-      "length": 15,
-      "spec_ok": true,
-      "status": "auto_clear",
-      "label": "자동 위험표현 없음",
-      "blocking": false,
-      "rules": []
-     }
-    ]
-   },
-   "powercontent": {
-    "title": "겨울 빙판·눈길 | 형사합의금이 필요한 순간과 보장 범위 정리",
-    "intent": "정보",
-    "season": "겨울 빙판·눈길",
-    "outline": [
-     "형사합의금이 필요한 상황",
-     "보장 조건·제외 사항(약관 기준)",
-     "자주 묻는 질문",
-     "가입·청구 절차"
-    ]
-   }
-  },
-  {
-   "rank": 5,
-   "product": "birth",
-   "product_name": "임신·출산(태아)보험",
-   "copy_name": "태아보험",
-   "coverage": "임신출산질환",
-   "main": false,
-   "score": 64,
-   "volume": 3150,
-   "factors": {
-    "demand": 0.31,
-    "gap": 1,
-    "season": 0.7,
-    "own": true
-   },
-   "demand_status": "하락",
-   "demand_note": "'임신출산보험' 하락 -54%",
-   "competition": {
-    "state": "공백",
-    "brands": []
-   },
-   "season": "신년 가족계획",
-   "intent": "정보",
-   "keywords": {
-    "main": [
-     "출산보험",
-     "임신출산보험",
-     "임신보험",
-     "임신준비보험",
-     "태아보험출산지원금"
-    ],
-    "rising": [],
-    "situations": [
-     "임신",
-     "임신출산질환"
-    ]
-   },
-   "angle": "경쟁사가 거의 다루지 않는 임신출산질환 — 제목에 담보명을 직접 노출 · 신년 가족계획 시기와 연결 · 경쟁 경품·할인(판매수수료 0원) 경쟁 대신 보장 내용으로",
-   "sa": {
-    "title": "태아보험 임신출산질환(특약)",
-    "descriptions": [
-     "신년 가족계획 시기에 필요한 임신출산질환 보장(특약)을 미리 준비할 수 있어요",
-     "태아보험에 임신출산질환 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요"
-    ],
-    "review": [
-     {
-      "field": "description",
-      "text": "신년 가족계획 시기에 필요한 임신출산질환 보장(특약)을 미리 준비할 수 있어요",
-      "length": 43,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "description",
-      "text": "태아보험에 임신출산질환 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요",
-      "length": 44,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "title",
-      "text": "태아보험 임신출산질환(특약)",
-      "length": 15,
-      "spec_ok": true,
-      "status": "auto_clear",
-      "label": "자동 위험표현 없음",
-      "blocking": false,
-      "rules": []
-     }
-    ]
-   },
-   "powercontent": {
-    "title": "신년 가족계획 | 임신출산질환이 필요한 순간과 보장 범위 정리",
-    "intent": "정보",
-    "season": "신년 가족계획",
-    "outline": [
-     "임신출산질환이 필요한 상황",
-     "보장 조건·제외 사항(약관 기준)",
-     "자주 묻는 질문",
-     "가입·청구 절차"
-    ]
-   }
-  },
-  {
-   "rank": 6,
-   "product": "hrmf",
-   "product_name": "주택화재보험",
-   "copy_name": "주택화재보험",
-   "coverage": "급배수시설누수손해",
-   "main": true,
-   "score": 63,
-   "volume": 15640,
-   "factors": {
-    "demand": 0.5,
-    "gap": 0.3,
-    "season": 0.85,
-    "own": true
-   },
-   "demand_status": "평탄",
-   "demand_note": "'아랫집누수보상' 평탄 -13%",
-   "competition": {
-    "state": "포화",
-    "brands": [
-     "DB손해보험",
-     "KB손해보험",
-     "아파트화재비교사이트",
-     "이다이렉트",
-     "현대해상"
-    ]
-   },
-   "season": "겨울 난방화재·동파",
-   "intent": "정보",
-   "keywords": {
-    "main": [
-     "아파트누수보험",
-     "아랫집누수보상",
-     "누수보험",
-     "일상배상책임보험누수",
-     "집누수보험"
-    ],
-    "rising": [],
-    "situations": [
-     "화장실누수",
-     "빗물누수",
-     "아파트누수비용",
-     "아랫집누수"
-    ]
-   },
-   "angle": "급배수시설누수손해는 5개 사가 미는 중 — 담보명만 반복하지 말고 '이 담보가 필요한 생활 속 상황' 각도로 차별 · 겨울 난방화재·동파 시기와 연결 · 상황 키워드(화장실누수, 빗물누수)로 공감 · 경쟁 경품·할인(신세계상품권 최대 3만원) 경쟁 대신 보장 내용으로",
-   "sa": {
-    "title": "급배수시설누수손해(특약)",
-    "descriptions": [
-     "겨울 난방화재 시기에 필요한 급배수시설누수손해 보장(특약)을 준비할 수 있어요",
-     "화장실누수 걱정될 때 급배수시설누수손해 보장(특약)을 지금 바로 더할 수 있어요"
-    ],
-    "review": [
-     {
-      "field": "description",
-      "text": "겨울 난방화재 시기에 필요한 급배수시설누수손해 보장(특약)을 준비할 수 있어요",
-      "length": 43,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "description",
-      "text": "화장실누수 걱정될 때 급배수시설누수손해 보장(특약)을 지금 바로 더할 수 있어요",
-      "length": 44,
-      "spec_ok": true,
-      "status": "manual_review",
-      "label": "사람 심의 필요",
-      "blocking": false,
-      "rules": [
-       "FCPA-22-PRODUCT-CLAIM"
-      ]
-     },
-     {
-      "field": "title",
-      "text": "급배수시설누수손해(특약)",
-      "length": 13,
-      "spec_ok": true,
-      "status": "auto_clear",
-      "label": "자동 위험표현 없음",
-      "blocking": false,
-      "rules": []
-     }
-    ]
-   },
-   "powercontent": {
-    "title": "겨울 난방화재·동파 | 화장실누수 상황, 급배수시설누수손해가 필요한 이유와 보장 범위",
-    "intent": "정보",
-    "season": "겨울 난방화재·동파",
-    "outline": [
-     "급배수시설누수손해가 필요한 상황",
-     "보장 조건·제외 사항(약관 기준)",
-     "자주 묻는 질문",
-     "가입·청구 절차"
-    ]
-   }
-  },
-  {
-   "rank": 7,
    "product": "overseas",
    "product_name": "해외여행보험",
    "copy_name": "해외여행보험",
@@ -611,7 +340,12 @@
     "demand": 0.91,
     "gap": 0.3,
     "season": 0.2,
-    "own": true
+    "own": true,
+    "fatigue": 1
+   },
+   "rotation": {
+    "streak": 0,
+    "status": "신규"
    },
    "demand_status": "예상 밖 급상승",
    "demand_note": "'비행기결항보험' 예상 밖 급상승 +652%",
@@ -702,7 +436,104 @@
    }
   },
   {
-   "rank": 8,
+   "rank": 5,
+   "product": "driver",
+   "product_name": "운전자보험",
+   "copy_name": "운전자보험",
+   "coverage": "형사합의금",
+   "main": true,
+   "score": 61,
+   "volume": 1575,
+   "factors": {
+    "demand": 0.3,
+    "gap": 0.6,
+    "season": 1,
+    "own": true,
+    "fatigue": 0.88
+   },
+   "rotation": {
+    "streak": 1,
+    "status": "2주 연속"
+   },
+   "demand_status": "하락",
+   "demand_note": "하락 -38%",
+   "competition": {
+    "state": "경쟁 보통",
+    "brands": [
+     "insulink.co.kr",
+     "로펌마중교통보험센터"
+    ]
+   },
+   "season": "겨울 빙판·눈길",
+   "intent": "정보",
+   "keywords": {
+    "main": [
+     "교통사고형사합의금",
+     "형사합의금",
+     "운전자보험형사합의금",
+     "운전자보험음주운전"
+    ],
+    "rising": [],
+    "situations": []
+   },
+   "angle": "형사합의금을 '이 담보가 필요한 생활 속 상황' 각도로 · 겨울 빙판·눈길 시기와 연결 · 경쟁 경품·할인(판매수수료 0원) 경쟁 대신 보장 내용으로",
+   "sa": {
+    "title": "운전자보험 형사합의금(특약)",
+    "descriptions": [
+     "겨울 빙판 시기에 필요한 형사합의금 보장(특약)을 운전자보험으로 준비할 수 있어요",
+     "운전자보험에 형사합의금 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요"
+    ],
+    "review": [
+     {
+      "field": "description",
+      "text": "겨울 빙판 시기에 필요한 형사합의금 보장(특약)을 운전자보험으로 준비할 수 있어요",
+      "length": 45,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "description",
+      "text": "운전자보험에 형사합의금 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요",
+      "length": 44,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "title",
+      "text": "운전자보험 형사합의금(특약)",
+      "length": 15,
+      "spec_ok": true,
+      "status": "auto_clear",
+      "label": "자동 위험표현 없음",
+      "blocking": false,
+      "rules": []
+     }
+    ]
+   },
+   "powercontent": {
+    "title": "겨울 빙판·눈길 | 형사합의금이 필요한 순간과 보장 범위 정리",
+    "intent": "정보",
+    "season": "겨울 빙판·눈길",
+    "outline": [
+     "형사합의금이 필요한 상황",
+     "보장 조건·제외 사항(약관 기준)",
+     "자주 묻는 질문",
+     "가입·청구 절차"
+    ]
+   }
+  },
+  {
+   "rank": 6,
    "product": "cncr",
    "product_name": "암보험",
    "copy_name": "암보험",
@@ -714,7 +545,12 @@
     "demand": 0.84,
     "gap": 0.3,
     "season": 0.2,
-    "own": true
+    "own": true,
+    "fatigue": 1
+   },
+   "rotation": {
+    "streak": 0,
+    "status": "신규"
    },
    "demand_status": "예상 밖 급상승",
    "demand_note": "'항암방사선치료비' 예상 밖 급상승 +342%",
@@ -795,17 +631,244 @@
      "가입·청구 절차"
     ]
    }
+  },
+  {
+   "rank": 7,
+   "product": "birth",
+   "product_name": "임신·출산(태아)보험",
+   "copy_name": "태아보험",
+   "coverage": "임신출산질환",
+   "main": false,
+   "score": 56,
+   "volume": 3150,
+   "factors": {
+    "demand": 0.31,
+    "gap": 1,
+    "season": 0.7,
+    "own": true,
+    "fatigue": 0.88
+   },
+   "rotation": {
+    "streak": 1,
+    "status": "2주 연속"
+   },
+   "demand_status": "하락",
+   "demand_note": "'임신출산보험' 하락 -54%",
+   "competition": {
+    "state": "공백",
+    "brands": []
+   },
+   "season": "신년 가족계획",
+   "intent": "정보",
+   "keywords": {
+    "main": [
+     "출산보험",
+     "임신출산보험",
+     "임신보험",
+     "임신준비보험",
+     "태아보험출산지원금"
+    ],
+    "rising": [],
+    "situations": [
+     "임신",
+     "임신출산질환"
+    ]
+   },
+   "angle": "경쟁사가 거의 다루지 않는 임신출산질환 — 제목에 담보명을 직접 노출 · 신년 가족계획 시기와 연결 · 경쟁 경품·할인(판매수수료 0원) 경쟁 대신 보장 내용으로",
+   "sa": {
+    "title": "태아보험 임신출산질환(특약)",
+    "descriptions": [
+     "신년 가족계획 시기에 필요한 임신출산질환 보장(특약)을 미리 준비할 수 있어요",
+     "태아보험에 임신출산질환 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요"
+    ],
+    "review": [
+     {
+      "field": "description",
+      "text": "신년 가족계획 시기에 필요한 임신출산질환 보장(특약)을 미리 준비할 수 있어요",
+      "length": 43,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "description",
+      "text": "태아보험에 임신출산질환 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요",
+      "length": 44,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "title",
+      "text": "태아보험 임신출산질환(특약)",
+      "length": 15,
+      "spec_ok": true,
+      "status": "auto_clear",
+      "label": "자동 위험표현 없음",
+      "blocking": false,
+      "rules": []
+     }
+    ]
+   },
+   "powercontent": {
+    "title": "신년 가족계획 | 임신출산질환이 필요한 순간과 보장 범위 정리",
+    "intent": "정보",
+    "season": "신년 가족계획",
+    "outline": [
+     "임신출산질환이 필요한 상황",
+     "보장 조건·제외 사항(약관 기준)",
+     "자주 묻는 질문",
+     "가입·청구 절차"
+    ]
+   }
+  },
+  {
+   "rank": 8,
+   "product": "golf",
+   "product_name": "골프보험",
+   "copy_name": "골프보험",
+   "coverage": "홀인원비용",
+   "main": true,
+   "score": 45,
+   "volume": 275,
+   "factors": {
+    "demand": 0.25,
+    "gap": 0.3,
+    "season": 0.85,
+    "own": true,
+    "fatigue": 0.88
+   },
+   "rotation": {
+    "streak": 1,
+    "status": "2주 연속"
+   },
+   "demand_status": "하락",
+   "demand_note": "'골프홀인원보험' 하락 -70%",
+   "competition": {
+    "state": "포화",
+    "brands": [
+     "DB손해보험",
+     "KB손해보험",
+     "teddy10.com",
+     "롯데손해보험",
+     "쿠팡",
+     "탑보험닷컴"
+    ]
+   },
+   "season": "겨울 스크린골프",
+   "intent": "정보",
+   "keywords": {
+    "main": [
+     "골프홀인원보험",
+     "스크린골프홀인원보험",
+     "홀인원골프보험",
+     "골프존홀인원보험",
+     "원라운딩골프보험"
+    ],
+    "rising": [],
+    "situations": []
+   },
+   "angle": "홀인원비용은 6개 사가 미는 중 — 담보명만 반복하지 말고 '이 담보가 필요한 생활 속 상황' 각도로 차별 · 겨울 스크린골프 시기와 연결",
+   "sa": {
+    "title": "골프보험 홀인원비용(특약)",
+    "descriptions": [
+     "겨울 스크린골프 시기에 필요한 홀인원비용 보장(특약)을 미리 준비할 수 있어요",
+     "골프보험에 홀인원비용 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요"
+    ],
+    "review": [
+     {
+      "field": "description",
+      "text": "겨울 스크린골프 시기에 필요한 홀인원비용 보장(특약)을 미리 준비할 수 있어요",
+      "length": 43,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "description",
+      "text": "골프보험에 홀인원비용 보장(특약)을 더해 필요한 순간에 미리 대비할 수 있어요",
+      "length": 43,
+      "spec_ok": true,
+      "status": "manual_review",
+      "label": "사람 심의 필요",
+      "blocking": false,
+      "rules": [
+       "FCPA-22-PRODUCT-CLAIM"
+      ]
+     },
+     {
+      "field": "title",
+      "text": "골프보험 홀인원비용(특약)",
+      "length": 14,
+      "spec_ok": true,
+      "status": "auto_clear",
+      "label": "자동 위험표현 없음",
+      "blocking": false,
+      "rules": []
+     }
+    ]
+   },
+   "powercontent": {
+    "title": "겨울 스크린골프 | 홀인원비용이 필요한 순간과 보장 범위 정리",
+    "intent": "정보",
+    "season": "겨울 스크린골프",
+    "outline": [
+     "홀인원비용이 필요한 상황",
+     "보장 조건·제외 사항(약관 기준)",
+     "자주 묻는 질문",
+     "가입·청구 절차"
+    ]
+   }
+  }
+ ],
+ "changes": {
+  "since": "2026-12-21",
+  "new": [
+   "변호사선임비용",
+   "항공기지연비용",
+   "항암방사선치료비"
+  ],
+  "kept": [
+   "행사배상책임",
+   "화재손해",
+   "형사합의금",
+   "임신출산질환",
+   "홀인원비용"
+  ],
+  "dropped": [
+   "급배수시설누수손해",
+   "자궁난소질환수술비",
+   "임플란트"
+  ]
+ },
+ "history": [
+  {
+   "week": "2026-12-21",
+   "items": [
+    "event|행사배상책임",
+    "driver|형사합의금",
+    "hrmf|화재손해",
+    "birth|임신출산질환",
+    "hrmf|급배수시설누수손해",
+    "woman|자궁난소질환수술비",
+    "golf|홀인원비용",
+    "dntl|임플란트"
+   ]
   }
  ],
  "heat": {
-  "event": [
-   {
-    "coverage": "행사배상책임",
-    "score": 73,
-    "competition": "공백",
-    "demand": "평탄"
-   }
-  ],
   "driver": [
    {
     "coverage": "변호사선임비용",
@@ -815,7 +878,7 @@
    },
    {
     "coverage": "형사합의금",
-    "score": 69,
+    "score": 61,
     "competition": "경쟁 보통",
     "demand": "하락"
    },
@@ -832,38 +895,12 @@
     "demand": "하락"
    }
   ],
-  "hrmf": [
+  "event": [
    {
-    "coverage": "화재손해",
-    "score": 69,
-    "competition": "포화",
-    "demand": "평탄"
-   },
-   {
-    "coverage": "급배수시설누수손해",
-    "score": 63,
-    "competition": "포화",
-    "demand": "평탄"
-   },
-   {
-    "coverage": "일상배상책임",
-    "score": 40,
-    "competition": "포화",
-    "demand": "평탄"
-   },
-   {
-    "coverage": "풍수재",
-    "score": 39,
-    "competition": "경쟁 보통",
-    "demand": "하락"
-   }
-  ],
-  "birth": [
-   {
-    "coverage": "임신출산질환",
+    "coverage": "행사배상책임",
     "score": 64,
     "competition": "공백",
-    "demand": "하락"
+    "demand": "평탄"
    }
   ],
   "overseas": [
@@ -877,6 +914,32 @@
     "coverage": "휴대품손해",
     "score": 26,
     "competition": "포화",
+    "demand": "하락"
+   }
+  ],
+  "hrmf": [
+   {
+    "coverage": "화재손해",
+    "score": 61,
+    "competition": "포화",
+    "demand": "평탄"
+   },
+   {
+    "coverage": "급배수시설누수손해",
+    "score": 55,
+    "competition": "포화",
+    "demand": "평탄"
+   },
+   {
+    "coverage": "일상배상책임",
+    "score": 40,
+    "competition": "포화",
+    "demand": "평탄"
+   },
+   {
+    "coverage": "풍수재",
+    "score": 39,
+    "competition": "경쟁 보통",
     "demand": "하락"
    }
   ],
@@ -912,11 +975,11 @@
     "demand": "평탄"
    }
   ],
-  "golf": [
+  "birth": [
    {
-    "coverage": "홀인원비용",
-    "score": 51,
-    "competition": "포화",
+    "coverage": "임신출산질환",
+    "score": 56,
+    "competition": "공백",
     "demand": "하락"
    }
   ],
@@ -929,7 +992,7 @@
    },
    {
     "coverage": "임플란트",
-    "score": 46,
+    "score": 40,
     "competition": "포화",
     "demand": "평탄"
    },
@@ -952,10 +1015,26 @@
     "demand": "평탄"
    }
   ],
+  "overseaslong": [
+   {
+    "coverage": "해외의료비",
+    "score": 45,
+    "competition": "포화",
+    "demand": "시즌 상승"
+   }
+  ],
+  "golf": [
+   {
+    "coverage": "홀인원비용",
+    "score": 45,
+    "competition": "포화",
+    "demand": "하락"
+   }
+  ],
   "woman": [
    {
     "coverage": "자궁난소질환수술비",
-    "score": 46,
+    "score": 41,
     "competition": "공백",
     "demand": "하락"
    },
@@ -970,14 +1049,6 @@
     "score": 36,
     "competition": "경쟁 보통",
     "demand": "평탄"
-   }
-  ],
-  "overseaslong": [
-   {
-    "coverage": "해외의료비",
-    "score": 45,
-    "competition": "포화",
-    "demand": "시즌 상승"
    }
   ],
   "holeinone": [

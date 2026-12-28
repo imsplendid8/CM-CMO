@@ -540,7 +540,7 @@ function renderHome(){
     <div class="pboard" id="dBoard"></div>
     <div class="row2"><section class="panel"><h2>지금 할 일 <button class="more" data-tool="adcopy">소재 만들기 →</button></h2><ul class="todo" id="dTodo"><li><div class="skel" style="width:100%"></div></li></ul></section>
       <section class="panel"><h2>뉴스 하이라이트 <button class="more" data-tool="news">전체 →</button></h2><ul class="news" id="dNews"></ul></section></div>
-    <section class="panel plan" style="margin-bottom:12px"><h2>이번 주 소재 플랜 <span class="pill" id="dPlanWeek"></span><button class="more" id="dPlanXlsx" type="button">엑셀 받기 ↓</button></h2><div class="heat" id="dPlanHeat"></div><div class="radar" id="dPlan"></div><div class="radar-note">우선순위 = 수요(담보별 수요·트렌드 레이더) × 경쟁 공백(경쟁 소구) × 시즌 적합 × 자사 담보, 메인 상품 가산. SA 후보는 설명 42~45자·담보명 뒤 (특약) 기준이며 자동 검수 결과는 심의 승인이 아닙니다 — 최신 상품자료·약관·준법감시인·손해보험협회 심의 후 집행. 검색량·입찰가는 광고 플랫폼에서 확정.</div></section>
+    <section class="panel plan" style="margin-bottom:12px"><h2>이번 주 소재 플랜 <span class="pill" id="dPlanWeek"></span><button class="more" id="dPlanXlsx" type="button">엑셀 받기 ↓</button></h2><div class="heat" id="dPlanHeat"></div><div class="radar" id="dPlan"></div><div class="radar-note">우선순위 = 수요(담보별 수요·트렌드 레이더) × 경쟁 공백(경쟁 소구) × 시즌 적합 × 자사 담보, 메인 상품 가산. 지난주에 나온 담보는 감점(급상승 예외), 메인 상품은 매주 1자리 이상·상위 3위 우선. SA 후보는 설명 42~45자·담보명 뒤 (특약) 기준이며 자동 검수 결과는 심의 승인이 아닙니다 — 최신 상품자료·약관·준법감시인·손해보험협회 심의 후 집행. 검색량·입찰가는 광고 플랫폼에서 확정.</div></section>
     <section class="panel" style="margin-bottom:12px"><h2>업계 트렌드 레이더 <span class="pill" id="dRadarAsof"></span></h2><div class="radar" id="dRadar"></div><div class="radar-note" id="dRadarNote">출시·배타적사용권·신담보 헤드라인과 검색광고 연관검색어에서 발견 → 네이버 데이터랩 주간 지수로 확인. 담보·판매 여부는 상품자료로 확인.</div></section>
     <section class="panel" style="margin-bottom:12px"><h2>담보별 수요 <span class="pill" id="dDemandAsof"></span></h2><div class="heat" id="dHeat"></div><div class="radar" id="dDemand"></div><div class="radar-note">네이버 데이터랩 일간 지수 · 최근 7일 vs 직전 4주. 작년 같은 시기에도 오른 상승은 '시즌 상승', 그 흐름을 넘어선 상승만 '예상 밖 급상승'. 키워드는 검색광고 연관검색어를 담보별로 정제(경쟁사·담당 외 상품 제외).</div></section>
     <section class="panel" style="margin-bottom:12px"><h2>경쟁 소구 · 담보별 <span class="pill" id="dCovAsof"></span></h2><div class="radar" id="dCov"></div><div class="radar-note">월·목 네이버 PC·모바일 파워링크(상품 대표어 + 담보 상위 키워드)를 담보 사전으로 분류. 공백 = 검색 수요는 있는데 그 담보를 미는 경쟁사가 1곳 이하 · 포화 = 3곳 이상이 밀고 광고주 4곳 중 1곳 이상. 경쟁 문구는 판단 근거로만 쓰고 복제하지 않는다.</div></section>
@@ -722,7 +722,9 @@ function drawDashboard(D){
 
   // ── 이번 주 소재 플랜(우선순위 히트맵 + 담보 카드 + 엑셀) ──
   const PL=D.plan||{},plan=PL.plan||[];
-  document.getElementById("dPlanWeek").textContent=PL.week?`${PL.week} 주`:"생성 전";
+  const CH=PL.changes||{};
+  document.getElementById("dPlanWeek").textContent=PL.week?`${PL.week} 주`+(CH.since?` · 신규 ${(CH.new||[]).length} · 유지 ${(CH.kept||[]).length}`:""):"생성 전";
+  document.getElementById("dPlanWeek").title=CH.since?`지난주(${CH.since}) 대비 빠짐: ${(CH.dropped||[]).join(", ")||"없음"}`:"";
   const ptier=v=>v>=70?"p0":v>=55?"p1":v>=40?"p2":"s4";
   const heatP=[...main.map(p=>p.key),...Object.keys(PL.heat||{}).filter(k=>!mainKeys.has(k))].filter(k=>(PL.heat||{})[k]).slice(0,7);
   document.getElementById("dPlanHeat").innerHTML=heatP.map(k=>`<div class="hr"><b>${esc(nameOf(k))}</b><div>${PL.heat[k].slice(0,6).map(c=>`<span class="hc ${ptier(c.score)}" title="수요 ${esc(c.demand)} · 경쟁 ${esc(c.competition)}">${esc(c.coverage)} <small>${esc(c.score)}</small></span>`).join("")}</div></div>`).join("");
@@ -730,7 +732,8 @@ function drawDashboard(D){
   document.getElementById("dPlan").innerHTML=plan.length?plan.map(p=>{
     const rv=(p.sa&&p.sa.review)||[],k=p.keywords||{},f=p.factors||{};
     const rt=rv.find(r=>r.field==="title");
-    return `<div class="ri"><div class="t"><b>${esc(p.rank)}. ${esc(p.product_name)} · ${esc(p.coverage)}</b><span class="rs ${p.score>=70?"hot":p.score>=55?"new":"up"}">${esc(p.score)}점</span></div>
+    const rot=(p.rotation||{}).status||"";
+    return `<div class="ri"><div class="t"><b>${esc(p.rank)}. ${esc(p.product_name)} · ${esc(p.coverage)}</b>${rot?`<span class="rs ${rot==="신규"?"new":"up"}" title="지난 플랜 대비">${esc(rot)}</span>`:""}<span class="rs ${p.score>=70?"hot":p.score>=55?"new":"up"}">${esc(p.score)}점</span></div>
       <div class="fx"><span>수요 ${esc(p.demand_note||p.demand_status)}</span><span>경쟁 ${esc(p.competition.state)}</span>${p.season?`<span>${esc(p.season)}</span>`:""}</div>
       <small><b>키워드</b> ${esc([...(k.main||[]).slice(0,4),...(k.rising||[]).map(x=>x+"↑")].join(", "))}</small>
       <small><b>소구</b> ${esc(p.angle)}</small>
