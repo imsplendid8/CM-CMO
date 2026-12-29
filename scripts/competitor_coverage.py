@@ -39,6 +39,13 @@ PLAN_MIN_VOL = 50             # 담보 월 검색량이 이보다 작으면 수�
 BASELINE_GAP_DAYS = 6         # 주간 비교 기준: 최신 수집보다 6일 이상 앞선 가장 최근 수집
 SATURATED_BRANDS = 3
 TEXT_MAX = 90
+# 텔레그램 알림 — 광고 로테이션 노이즈를 거르려고 '최근 14일 어느 수집에도 없던' 주요 보험사 소구·프로모션만,
+# 같은 항목은 14일에 한 번.
+ALERT_LOOKBACK_DAYS = 14
+ALERT_MIN_PRIOR_RUNS = 2
+ALERT_COOLDOWN_DAYS = 14
+ALERT_PER_PRODUCT = 3
+HUB = "https://imsplendid8.github.io/CM-CMO/"
 
 # 보험사·보험 비교 광고만 소구 분석에 쓴다(형사합의금 키워드의 법무법인 광고 등 제외).
 INSURER_RE = re.compile(r"보험|손보|화재|생명|insur|라이프|life|fire|다이렉트|direct", re.I)
@@ -355,6 +362,71 @@ def analyze(rows, cmap, demand, products):
     return {"asof": asof, "products": out}
 
 
+# ── 경쟁 변화 알림 ─────────────────────────────────────────
+MAJOR_BRANDS = {name for _, name in BRAND_CANON}
+
+
+def alerts_of(rows, products, main=(), own_terms=None, log=None, today=None,
+              lookback=ALERT_LOOKBACK_DAYS, cooldown=ALERT_COOLDOWN_DAYS):
+    """주요 보험사가 최근 lookback일 어느 수집에도 없던 담보 소구·프로모션을 새로 띄웠을 때만 알림 후보.
+
+    반환 (alerts, log) — log는 {키: 마지막 알림일}이며 cooldown일 안의 같은 키는 다시 알리지 않는다.
+    자사 담보(coverage_terms)에 없는 담보 소구는 대응할 수 없으므로 뺀다.
+    """
+    today = today or _today()
+    own_terms = own_terms if own_terms is not None else coverage_terms.load().get("terms", {})
+    names = {p.get("key"): p.get("name") for p in products}
+    log = {k: v for k, v in (log or {}).items() if (today - _d(v)).days < cooldown}
+    out = []
+    for pk in sorted({o["product"] for o in rows}, key=lambda k: (k not in main, k)):
+        dates = _runs(rows, pk)
+        latest = dates[-1]
+        prior = [d for d in dates[:-1] if (_d(latest) - _d(d)).days <= lookback]
+        if len(prior) < ALERT_MIN_PRIOR_RUNS:
+            continue
+        cur = [o for o in rows if o["product"] == pk and o["date"] == latest and o["brand"] in MAJOR_BRANDS]
+        old = [o for o in rows if o["product"] == pk and o["date"] in prior]
+        own = set(own_terms.get(pk, []))
+        items = []
+        for b, c in sorted(_appeals(cur) - _appeals(old)):
+            if c in own:
+                items.append({"kind": "소구", "brand": b, "coverage": c, "key": f"{pk}|소구|{b}|{c}"})
+        for b, t in sorted(_offers(cur) - _offers(old)):
+            items.append({"kind": "프로모션", "brand": b, "text": t, "key": f"{pk}|프로모션|{b}|{t}"})
+        fresh = [i for i in items if i["key"] not in log]
+        picked = ([i for i in fresh if i["kind"] == "소구"][:ALERT_PER_PRODUCT]
+                  + [i for i in fresh if i["kind"] == "프로모션"][:ALERT_PER_PRODUCT])
+        for i in picked:
+            log[i["key"]] = today.isoformat()
+        if picked:
+            out.append({"product": pk, "name": names.get(pk) or pk, "main": pk in main, "date": latest,
+                        "items": [{k: v for k, v in i.items() if k != "key"} for i in picked]})
+    return out, dict(sorted(log.items()))
+
+
+def format_telegram(result):
+    import html
+    e = html.escape
+    alerts = result.get("alerts") or []
+    if not alerts:
+        return ""
+    cov_state = {(pk, c["coverage"]): c for pk, p in (result.get("products") or {}).items() for c in p.get("coverages") or []}
+    lines = [f"<b>🥊 경쟁 소구 변화</b> ({e(result.get('asof') or '')} 수집)", ""]
+    for a in alerts:
+        lines.append(f"<b>{'⭐ ' if a.get('main') else ''}{e(a['name'])}</b>")
+        for i in a["items"]:
+            if i["kind"] == "소구":
+                st = cov_state.get((a["product"], i["coverage"])) or {}
+                tail = f" (지금 {len(st.get('brands') or [])}개 사 · {st.get('state', '')})" if st else ""
+                lines.append(f"  • {e(i['brand'])} — {e(i['coverage'])} 소구 시작{e(tail)}")
+            else:
+                lines.append(f"  • {e(i['brand'])} — 프로모션 '{e(i['text'])}'")
+        lines.append("")
+    lines.append("최근 14일 수집에 없던 주요 보험사 항목만. 경쟁 문구는 판단 근거로만 쓰고 복제하지 않습니다.")
+    lines.append(f'<a href="{HUB}">대시보드 · 경쟁 소구 담보별</a>')
+    return "\n".join(lines)
+
+
 # ── 파일 입출력 ───────────────────────────────────────────
 def _write_obs(path, obj):
     rows = obj.get("observations") or []
@@ -387,10 +459,17 @@ def run(root=ROOT, ingest=None, today=None):
             "keep_days": KEEP_DAYS, "observations": rows,
         })
     result = analyze(rows, cmap, _load(cd.DEMAND_REL, {}, root), products)
+    prev_out = _load(OUT_REL, {}, root)
+    if ingest and added:
+        alerts, log = alerts_of(rows, products, main=_load(PRODUCTS_REL, {}, root).get("main") or [],
+                                log=prev_out.get("alert_log"), today=today)
+    else:   # 새 수집이 없으면 알림 상태를 그대로 둔다(재실행으로 같은 알림이 다시 나가지 않게)
+        alerts, log = [], prev_out.get("alert_log") or {}
     result = {
         "_comment": "경쟁사 검색광고 소재의 담보 단위 분석 — 상품 × 담보별 언급 경쟁사·포화/공백·주간 변화. "
                     "competitor_coverage.py가 생성. 광고주·담보·짧은 프로모션 표현만 담는다(문구 복제 금지).",
         "generated": today.isoformat(), **result,
+        "alerts": alerts, "alert_log": log,
     }
     with open(os.path.join(root, OUT_REL), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
@@ -402,7 +481,19 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--plan", action="store_true", help="수집 키워드 목록(JSON) 출력")
     ap.add_argument("--ingest", help="capture_coverage_serp.mjs 수집 결과 파일")
+    ap.add_argument("--telegram", action="store_true", help="새 경쟁 변화 알림 발송(COMP_ALERT_SEND=1일 때만 실제 발송)")
     args = ap.parse_args(argv)
+    if args.telegram:
+        msg = format_telegram(_load(OUT_REL, {}))
+        if not msg:
+            print("새 경쟁 변화 없음 — 발송 생략")
+        elif os.environ.get("COMP_ALERT_SEND") == "1":
+            import trend_radar as tr
+            print("텔레그램 발송", "완료" if tr.send_telegram(msg) else "실패")
+        else:
+            print(msg)
+            print("(dry-run — COMP_ALERT_SEND=1일 때 발송)")
+        return 0
     if args.plan:
         products = _load(PRODUCTS_REL, {}).get("products", [])
         print(json.dumps(plan(_load(cd.MAP_REL, {}), products), ensure_ascii=False))

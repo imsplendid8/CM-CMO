@@ -234,3 +234,27 @@ class TestBuild(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHandoff(unittest.TestCase):
+    """플랜 카드 → SA 소재·파워콘텐츠 도구 이동 계약."""
+
+    def read(self, rel):
+        with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+            return f.read()
+
+    def test_tools_load_handoff_and_dashboard_links(self):
+        for tool, mode in (("adcopy-tool.html", "sa"), ("powercontent-tool.html", "pc")):
+            html = self.read(tool)
+            self.assertIn('<script src="shared/plan-handoff.js"></script>', html)
+            self.assertIn('id="planHandoff" hidden', html)
+            self.assertIn(f'ModooPlanHandoff?.mount("{mode}","#planHandoff")', html)
+        self.assertIn('"weekly_plan"', self.read("powercontent-tool.html"), "플랜 주제를 파워콘텐츠 첫 후보로")
+        index = self.read("index.html")
+        self.assertIn('adcopy-tool.html${q}', index)
+        self.assertIn('powercontent-tool.html${q}', index)
+        js = self.read("shared/plan-handoff.js")
+        self.assertIn("data/plans/weekly-plan.json", js)
+        self.assertIn("심의 승인이 아닙니다", js)
+        self.assertNotIn("innerHTML = item", js)
+        self.assertIn("node --check shared/plan-handoff.js", self.read(".github/workflows/ci.yml"))

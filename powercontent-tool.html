@@ -39,6 +39,7 @@
 <script src="shared/humanize-ko.js"></script>
 <script src="shared/naver-material-specs.js"></script>
 <script src="shared/insurance-ad-review.js"></script>
+<script src="shared/plan-handoff.js"></script>
 <script src="shared/ui-icons.js" defer></script>
 </head>
 <body>
@@ -60,6 +61,7 @@
         <button class="icon-btn" id="themeBtn" type="button" aria-label="테마 전환"></button>
       </div>
     </header>
+    <div class="content ph-host" id="planHandoff" hidden></div>
     <div class="content" id="content" aria-live="polite"></div>
   </main>
 </div>
@@ -100,6 +102,7 @@ const CONTENT_KEYWORD_MODIFIERS=[
 const COVERAGE_KEYWORD_MODIFIERS=["특약","보장","보장범위","지급사유","가입 전 확인"];
 let DATA={volume:{products:{}},seasonal:{seasonal:{}},titles:{products:[],sources:{}},serp:{products:[],planning_month:""},history:{entries:[]},autocomplete:{products:{}},guide:{}};
 let currentKey="driver",selectedId="",month=PLANNING.getMonth();
+{const hk=globalThis.ModooPlanHandoff?.product;if(hk&&PRODUCTS.some(p=>p.key===hk))currentKey=hk;} // 이번 주 소재 플랜 카드에서 넘어온 상품
 const product=()=>PRODUCTS.find(p=>p.key===currentKey)||PRODUCTS[0];
 const nextMonth=()=>PLANNING.nextMonth(month);
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("show"),1700)}
@@ -118,6 +121,7 @@ function historyRows(p){const active=serpPlan(p)?.month||DATA.serp?.planning_mon
 function candidateCannibalization(p,c){const title=String(c?.title||"").replace(/[^0-9a-z가-힣]/gi,"").toLowerCase(),query=String(c?.target_query||"").replace(/[^0-9a-z가-힣]/gi,"").toLowerCase();for(const old of historyRows(p)){const oldTitle=String(old.title||"").replace(/[^0-9a-z가-힣]/gi,"").toLowerCase(),oldQuery=String(old.target_query||"").replace(/[^0-9a-z가-힣]/gi,"").toLowerCase(),score=overlap(topicText(c),topicText(old));if(title&&title===oldTitle)return{reason:"동일 제목",score:1,match:old};if(query&&query===oldQuery&&score>=.86)return{reason:"같은 검색의도·본문 각도",score,match:old};if(score>=.9)return{reason:"유사 주제",score,match:old}}return null}
 function sameCurrentTopic(a,b){const queryA=String(a?.target_query||"").replace(/\s/g,""),queryB=String(b?.target_query||"").replace(/\s/g,""),score=overlap(topicText(a),topicText(b));return score>=.72||(queryA&&queryA===queryB&&score>=.5)}
 function titlePool(p){const row=DATA.titles.products?.find(x=>x.product_key===p.key),monthly=serpPlan(p),demand=volumeRows(p),head=demand[0]?.kw||p.serpKw,issue=activeIssue(p),specialDemand=demand.find(x=>x.kw.includes(p.special[0])),pool=[];
+  const hand=globalThis.ModooPlanHandoff?.item;if(hand&&hand.product===p.key&&hand.powercontent?.title){const q=(hand.keywords?.main||[])[0]||head,hit=demand.find(x=>x.kw.replace(/\s/g,"")===String(q).replace(/\s/g,""));pool.push({id:`${p.key}-plan`,title:hand.powercontent.title,target_query:q,pattern:"weekly_plan",angle:hand.angle||"",focus:hand.coverage,our_coverage:`${hand.coverage} 보장 범위 안내`,search_demand:hit?.total||hand.volume||0,competition:hit?.comp||"-",source:"이번 주 소재 플랜",basis:hand.angle||"이번 주 소재 플랜",decision:"priority"})} /* 플랜 카드에서 넘어온 주제를 첫 후보로 */
   (monthly?.power_content_topics||[]).forEach(c=>{const hit=demand.find(x=>x.kw.replace(/\s/g,"")===String(c.target_query||"").replace(/\s/g,""));let title=c.title;if(c.angle&&c.our_coverage){title=`${c.title} – ${c.angle.split("→")[0]}`}if(c.customer_pain){title+=` (고객 질문: ${c.customer_pain})`}pool.push({...c,title,search_demand:hit?.total||0,competition:hit?.comp||"미측정",source:`${monthly.month||DATA.serp?.planning_month||"이번 달"} SERP`,basis:c.angle||c.why_now||"운영소재",our_coverage:c.our_coverage,competitor_gap:c.competitor_gap,decision:"priority"})});
   (row?.candidates||[]).filter(c=>c.decision!=="rejected_cannibalization").forEach(c=>pool.push({...c,source:"검색 수요 기반 기획"}));
   if((monthly?.power_content_topics||[]).length>=3)return pool;
@@ -227,6 +231,7 @@ function csvCell(value){return `"${String(value??"").replace(/"/g,'""')}"`}
 function exportCsv(){const p=product(),c=titleCandidates(p).find(x=>x.id===selectedId)||titleCandidates(p)[0];if(!c)return;const b=contentBriefFor(p,c),k=b.keywords,a=b.article,v=b.visuals,rows=[["상품","기준월","검색 의도","대표 키워드","월검색량","연관 키워드","본문 보조 키워드","시즌 키워드","콘텐츠 태그","콘텐츠 제목","콘텐츠 각도","도입부·광고 설명","발행형 본문 글자 수","발행형 본문","FAQ 초안","대표 이미지","중간 이미지 1","중간 이미지 2","중간 이미지 3","이미지 제작 규칙","사례 카드 예시","하단 배너 문구","하단 배너 버튼","하단 배너 연결 URL","관련 글","심의정보 입력란"]];rows.push([p.name,`${month}월`,b.intent,k.primary.kw,k.primary.total,k.related.map(x=>x.kw).join(" · "),k.support.map(x=>x.kw).join(" · "),k.seasonal.map(x=>x.kw).join(" · "),a.tags.join(" "),c.title,b.angle,b.intro,a.bodyCharCount,[b.intro,...b.draft.map((x,i)=>`${i+1}. ${x.heading}\n${x.body}`)].join("\n\n"),b.faq.map((x,i)=>`${i+1}. ${x.q}\n${x.a}`).join("\n\n"),`${v.hero.scene} · ${v.hero.asset}`,...v.mid.map(x=>`${x.scene} · ${x.asset}`),v.rule,`${a.caseExample.title}\n${a.caseExample.fields.join(" · ")}`,`${a.banner.headline}\n${a.banner.subline}`,a.banner.button,a.banner.url,a.related.join(" · "),a.reviewFooter]);const blob=new Blob(["\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),link=document.createElement("a");link.href=URL.createObjectURL(blob);link.download=`${p.name}_파워콘텐츠_발행패키지_${new Date().toISOString().slice(0,10)}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500);toast("원고·이미지·배너 발행 패키지를 내보냈습니다")}
 function exportKeywordExcel(){const p=product(),rows=contentKeywordSet(p),date=new Date().toISOString().slice(0,10),columns=[["우선순위","priority"],["구분","category"],["키워드","keyword"],["검색 의도","intent"],["월 PC 검색량","pc"],["월 모바일 검색량","mobile"],["월 검색량 합계","total"],["경쟁도","competition"],["출처","source"],["추천 활용 위치","use"],["선정 근거","basis"],["검토 상태","status"]],e=v=>esc(v??"");const body=rows.map(row=>`<tr>${columns.map(([label,key])=>`<td>${key==="pc"||key==="mobile"||key==="total"?(row.measured?Number(row[key]||0).toLocaleString("ko-KR"):""):e(row[key])}</td>`).join("")}</tr>`).join(""),html=`<html><head><meta charset="utf-8"><style>body{font-family:'맑은 고딕',sans-serif;font-size:10pt}h1{font-size:16pt}p{color:#555}table{border-collapse:collapse;width:100%}th,td{border:1px solid #777;padding:5px;vertical-align:top}th{background:#6657d9;color:#fff;white-space:nowrap}td:nth-child(1),td:nth-child(5),td:nth-child(6),td:nth-child(7){text-align:center}.note{background:#f0eefe;padding:8px}</style></head><body><h1>${e(p.name)} 파워콘텐츠 전체 키워드셋</h1><p>생성일 ${date} · ${rows.length}개 · SearchAd 실측 연관어 + 대표어 + 담보·상황 + 의사결정 + 질문형 + 시즌형</p><p class="note">경쟁사 브랜드, 자동차보험, 원데이·단기·렌트카 운전자 검색어와 담당 상품 범위 밖 키워드는 제외했습니다. 키워드 활용 전 최신 상품자료·약관·준법·광고심의를 확인하세요.</p><table><thead><tr>${columns.map(c=>`<th>${e(c[0])}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></body></html>`,blob=new Blob(["\ufeff"+html],{type:"application/vnd.ms-excel;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`${p.name}_파워콘텐츠_전체키워드셋_${date}.xls`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(`${p.name} 전체 키워드셋 ${rows.length}개를 Excel로 내보냈습니다`)}
 document.addEventListener("click",e=>{const p=e.target.closest("[data-product]");if(p){currentKey=p.dataset.product;selectedId="";render();window.scrollTo({top:0})}const c=e.target.closest("[data-candidate]");if(c){selectedId=c.dataset.candidate;render()}const cp=e.target.closest("[data-copy]");if(cp)copyText(cp.dataset.copy)});
+globalThis.ModooPlanHandoff?.mount("pc","#planHandoff")?.then(item=>{if(item){selectedId=`${currentKey}-plan`;render()}});
 $("#planMonth").innerHTML=PLANNING.optionMarkup(month);$("#planMonth").addEventListener("change",e=>{month=PLANNING.setMonth(e.target.value);selectedId="";render()});
 $("#copyBrief").addEventListener("click",()=>copyText(fullBrief()));
 $("#exportKeywords").addEventListener("click",exportKeywordExcel);

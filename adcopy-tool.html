@@ -244,6 +244,7 @@ table.sheet .cp:hover{border-color:var(--brand);color:var(--brand-600);}
 <script src="shared/naver-material-specs.js"></script>
 <script src="shared/insurance-ad-review.js"></script>
 <script src="shared/zip-store.js"></script>
+<script src="shared/plan-handoff.js"></script>
 <script src="shared/ui-icons.js" defer></script>
 </head>
 <body>
@@ -260,6 +261,7 @@ table.sheet .cp:hover{border-color:var(--brand);color:var(--brand-600);}
       <div><div id="pt">검색광고 문구 소재</div><div id="pts"></div></div>
       <div class="tr"><label class="month-picker"><span>플랜 기준월</span><select id="planMonth" aria-label="소재 기준월"></select></label><button class="icon-btn" id="themeBtn" type="button" aria-label="테마 전환"></button></div>
     </header>
+    <div class="content ph-host" id="planHandoff" hidden></div>
     <div class="content" id="content"></div>
   </main>
 </div>
@@ -425,6 +427,7 @@ const EVIDENCE={
 };
 
 let curKey=PRODUCTS[0].key;
+{const hk=globalThis.ModooPlanHandoff?.product;if(hk&&PRODUCTS.some(p=>p.key===hk))curKey=hk;} // 이번 주 소재 플랜 카드에서 넘어온 상품
 let AD_ANALYSIS={},AD_META={asof:"",window_days:35}; // 실측 관측 소재 분석(serp/ad_analysis.json · serp-tool과 공유)
 let SERP_AGENT={}; // SERP diff·검색량·상품 마스터를 결합한 주간 분석 산출물
 /* 담보명 바로 뒤 '(특약)' 표기(data/adcopy/coverage-terms.json · 에이전트와 같은 목록) + 설명 42~45자 맞춤 */
@@ -1275,6 +1278,7 @@ document.addEventListener("click",e=>{
   }
 });
 $("#themeBtn").addEventListener("click",()=>{const c=document.documentElement.getAttribute("data-theme");const d=c?c==="dark":matchMedia("(prefers-color-scheme:dark)").matches;document.documentElement.setAttribute("data-theme",d?"light":"dark");try{localStorage.setItem("mf_theme",d?"light":"dark")}catch(_){};});
+globalThis.ModooPlanHandoff?.mount("sa","#planHandoff");
 $("#planMonth").innerHTML=PLANNING.optionMarkup(PLANM);
 $("#planMonth").addEventListener("change",e=>{PLANM=PLANNING.setMonth(e.target.value);render();});
 render();

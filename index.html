@@ -288,7 +288,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-
 .plan .ri .sa{border-top:1px dashed var(--line-2);padding-top:6px;display:flex;flex-direction:column;gap:4px}
 .plan .ri .sa div{font-size:11.5px;line-height:1.5;color:var(--ink)}.plan .ri .sa i{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;margin-left:4px;background:var(--surface);border:1px solid var(--line-2);color:var(--muted)}
 .plan .ri .sa i.bad{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.plan .ri .sa i.ok{background:#e8f6ee;color:#17693b;border-color:#bfe5cd}
-.plan .fx{display:flex;gap:4px;flex-wrap:wrap}.plan .fx span{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2)}
+.plan .fx{display:flex;gap:4px;flex-wrap:wrap}.plan .fx a{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--brand-50,#eef2ff);color:var(--brand-600,#334);text-decoration:none}.plan .fx span{font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink-2)}
 .hc.s0{background:#fcecec;color:#b4242a;border-color:#f3c9cb}.hc.s1{background:#fdf0e1;color:#9a5a06;border-color:#f4d7ae}.hc.s2{background:#eaf2fe;color:#1d4fa3;border-color:#cfe0fb}.hc.s4{opacity:.75}
 .radar-note{font-size:10.5px;color:var(--muted);margin-top:8px}
 .tools-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
@@ -738,7 +738,8 @@ function drawDashboard(D){
       <small><b>키워드</b> ${esc([...(k.main||[]).slice(0,4),...(k.rising||[]).map(x=>x+"↑")].join(", "))}</small>
       <small><b>소구</b> ${esc(p.angle)}</small>
       <div class="sa"><div><b>${esc(p.sa.title)}</b>${rvTag(rt)}</div>${(p.sa.descriptions||[]).map((d,i)=>`<div>${esc(d)}${rvTag(rv.filter(r=>r.field==="description")[i])}</div>`).join("")}</div>
-      <small><b>파워콘텐츠</b> ${esc(p.powercontent.title)}</small></div>`;
+      <small><b>파워콘텐츠</b> ${esc(p.powercontent.title)}</small>
+      <div class="fx">${(()=>{const q=`?product=${encodeURIComponent(p.product)}&coverage=${encodeURIComponent(p.coverage)}`;return `<a href="adcopy-tool.html${q}">SA 소재 도구로 열기 →</a><a href="powercontent-tool.html${q}">파워콘텐츠 브리프로 열기 →</a>`;})()}</div></div>`;
   }).join(""):'<div class="empty">이번 주 소재 플랜이 아직 없습니다(매주 월요일 자동 생성).</div>';
   const xb=document.getElementById("dPlanXlsx");
   if(xb){xb.disabled=!plan.length;xb.onclick=()=>downloadPlanXlsx(PL);}

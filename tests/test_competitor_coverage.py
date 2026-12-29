@@ -176,3 +176,48 @@ class TestRun(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAlerts(unittest.TestCase):
+    OWN = {"driver": ["형사합의금", "변호사선임비용"]}
+    MAIN = ["driver"]
+
+    def rows(self):
+        return [
+            obs("2026-12-14", "KB손해보험", ["형사합의금"]),
+            obs("2026-12-17", "KB손해보험", ["변호사선임비용"]),
+            obs("2026-12-21", "KB손해보험", ["형사합의금", "변호사선임비용"]),      # 로테이션 — 14일 안에 본 소구
+            obs("2026-12-21", "삼성화재", ["형사합의금", "보복운전피해보장"], offers=["상품권 최대 3만원"]),
+            obs("2026-12-21", "가상비교몰", ["형사합의금"], offers=["10% 할인"]),     # 주요 보험사 아님
+        ]
+
+    def test_only_new_major_insurer_items_on_own_coverages(self):
+        alerts, log = cc.alerts_of(self.rows(), PRODUCTS, main=self.MAIN, own_terms=self.OWN,
+                                   today=dt.date(2026, 12, 21))
+        self.assertEqual(len(alerts), 1)
+        items = alerts[0]["items"]
+        self.assertEqual([(i["kind"], i["brand"], i.get("coverage") or i.get("text")) for i in items],
+                         [("소구", "삼성화재", "형사합의금"), ("프로모션", "삼성화재", "상품권 최대 3만원")])
+        self.assertTrue(alerts[0]["main"])
+        self.assertEqual(len(log), 2)
+
+    def test_cooldown_and_min_prior_runs(self):
+        _, log = cc.alerts_of(self.rows(), PRODUCTS, own_terms=self.OWN, today=dt.date(2026, 12, 21))
+        again, _ = cc.alerts_of(self.rows(), PRODUCTS, own_terms=self.OWN, log=log, today=dt.date(2026, 12, 24))
+        self.assertEqual(again, [], "같은 항목은 14일 안에 다시 알리지 않는다")
+        later, _ = cc.alerts_of(self.rows(), PRODUCTS, own_terms=self.OWN, log=log, today=dt.date(2027, 1, 6))
+        self.assertEqual(len(later), 1, "쿨다운이 지나면 다시 후보")
+        first = [r for r in self.rows() if r["date"] != "2026-12-14"]
+        none, _ = cc.alerts_of(first, PRODUCTS, own_terms=self.OWN, today=dt.date(2026, 12, 21))
+        self.assertEqual(none, [], "앞선 수집이 2회 미만이면 비교하지 않는다")
+
+    def test_format_telegram(self):
+        alerts, _ = cc.alerts_of(self.rows(), PRODUCTS, main=self.MAIN, own_terms=self.OWN,
+                                 today=dt.date(2026, 12, 21))
+        res = {"asof": "2026-12-21", "alerts": alerts, "products": {"driver": {"coverages": [
+            {"coverage": "형사합의금", "brands": ["삼성화재", "KB손해보험", "가상비교몰"], "state": "포화"}]}}}
+        msg = cc.format_telegram(res)
+        self.assertIn("⭐ 운전자보험", msg)
+        self.assertIn("삼성화재 — 형사합의금 소구 시작 (지금 3개 사 · 포화)", msg)
+        self.assertIn("복제하지 않습니다", msg)
+        self.assertEqual(cc.format_telegram({"alerts": []}), "")

@@ -46,6 +46,16 @@ jobs:
           python3 scripts/competitor_coverage.py --ingest "$RUNNER_TEMP/coverage_dom.json" | tee -a "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # 최근 14일 수집에 없던 주요 보험사 소구·프로모션만(같은 항목 14일에 한 번). 끄려면 저장소 Variable COMP_ALERT_SEND=0
+      - name: Telegram alert (new competitor appeals/offers)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TREND_TELEGRAM_CHAT_IDS: ${{ secrets.TREND_TELEGRAM_CHAT_IDS }}
+          TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMP_ALERT_SEND: ${{ vars.COMP_ALERT_SEND || '1' }}
+        run: python3 scripts/competitor_coverage.py --telegram
+
       - name: Commit competitor coverage
         run: |
           git config user.name  "github-actions[bot]"
