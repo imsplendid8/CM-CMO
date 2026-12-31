@@ -1,36 +1,33 @@
 {
-  "asof": "2026-12-30",
+  "asof": "2026-12-31",
   "source": "data.go.kr",
   "weather": {
     "active": [
+      "강풍",
       "한파"
     ]
   },
   "travel": {
-    "overseas_ratio": 83.4,
-    "period": "2026-12-29",
-    "avg": 75.8,
+    "overseas_ratio": 82.0,
+    "period": "2026-12-30",
+    "avg": 76.0,
     "peak": 100,
     "basis": "최근 7일 평균 vs 90일"
   },
   "exit_tour": {
-    "outbound_count": 2640967,
-    "inbound_foreign": 2209120,
-    "period": "202610",
+    "outbound_count": 2454042,
+    "inbound_foreign": 1925829,
+    "period": "202611",
     "source": "moj-exit-api",
     "basis": "법무부 출입국심사 월별 통계",
-    "file_month": "202610",
+    "file_month": "202611",
     "trend": {
-      "growth_3m": 12.3,
-      "growth_6m": 15.1,
+      "growth_3m": -0.0,
+      "growth_6m": 4.3,
       "direction": "up",
       "strength": "moderate"
     },
     "series": [
-      {
-        "period": "202605",
-        "outbound_korean": 2341867
-      },
       {
         "period": "202606",
         "outbound_korean": 2006078
@@ -50,6 +47,10 @@
       {
         "period": "202610",
         "outbound_korean": 2640967
+      },
+      {
+        "period": "202611",
+        "outbound_korean": 2454042
       }
     ]
   },
@@ -110,6 +111,7 @@
       "level": "high",
       "note": "대설·강풍·한파 특보 → 빙판·사고 위험·운전자보험 관심↑ / 자동차 등록대수(누적, 202610) 26,726,209대 · 전월 대비 +20,086대 → 운전자보험 잠재 수요 참고",
       "kinds": [
+        "강풍",
         "한파"
       ],
       "basis": [
@@ -118,8 +120,7 @@
     },
     "overseas": {
       "level": "high",
-      "note": "출국 국민 264만 명(202610 · 3개월 +12.3%) → 해외여행보험 출국수요 대응",
-      "basis": "법무부 출입국심사 월별 통계"
+      "note": "‘여행자보험’ 검색수요 상승(2026-12-30 지수 82.0/평균 76.0) → 성수기 해외여행보험 대응"
     }
   }
 }
